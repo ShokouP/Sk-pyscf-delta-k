@@ -6,6 +6,10 @@ Source files are linked in the first column of each table. Times are in seconds.
 
 | Geometry | XC | Basis | Target | Grid | AO | Runs | Native | Grid only | Trial | vs native | vs grid | Max abs ΔE (Eh) | Max gradient | Fallback | Disabled |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [toluene](results/basis-1.json) | PBE0 | cc-pvdz | df | 3 | 138 | 2 | 9.661 | — | 5.441 | 1.78 | — | 1.25e-12 | 1.49e-06 | 0 | 0 |
+| [toluene](results/basis-2.json) | PBE0 | 6-31g(d) | df | 3 | 114 | 2 | 7.578 | — | 4.153 | 1.82 | — | 4.55e-13 | 1.14e-06 | 0 | 0 |
+| [toluene](results/basis-3.json) | PBE0 | 6-31+g(d) | df | 3 | 142 | 2 | 9.935 | — | 5.461 | 1.82 | — | 2.05e-12 | 1.74e-06 | 0 | 0 |
+| [toluene](results/basis-4.json) | PBE0 | def2-tzvp | df | 3 | 265 | 2 | 18.871 | — | 11.074 | 1.70 | — | 1.02e-12 | 1.99e-06 | 0 | 0 |
 | [salicylaldehyde-in](results/contacts-1.json) | PBE0 | def2-svp | df | 2 | 156 | 1 | 9.643 | — | 5.704 | 1.69 | — | 7.39e-12 | 1.64e-06 | 0 | 0 |
 | [salicylaldehyde-in • trace](results/contacts-1.json) | PBE0 | def2-svp | df | 2 | 156 | 1 | 9.643 | — | 5.957 | 1.62 | — | 8.64e-12 | 1.50e-06 | 0 | 0 |
 | [salicylaldehyde-out](results/contacts-2.json) | PBE0 | def2-svp | df | 2 | 156 | 1 | 9.821 | — | 6.190 | 1.59 | — | 1.18e-11 | 1.59e-06 | 0 | 0 |
@@ -19,6 +23,8 @@ Source files are linked in the first column of each table. Times are in seconds.
 | [aspirin](results/core-3.json) | PBE0 | cc-pvdz | df | 3 | 222 | 3 | 34.387 | 22.015 | 16.745 | 2.05 | 1.31 | 1.86e-11 | 1.74e-06 | 0 | 0 |
 | [caffeine](results/core-4.json) | PBE0 | def2-svp | df | 3 | 246 | 3 | 41.535 | 29.490 | 20.721 | 2.00 | 1.42 | 2.14e-11 | 1.57e-06 | 0 | 0 |
 | [anthracene](results/core-5.json) | B3LYP | def2-svp | df | 3 | 246 | 3 | 32.898 | 24.854 | 18.683 | 1.76 | 1.33 | 5.91e-12 | 7.26e-07 | 0 | 0 |
+| [toluene](results/eri-1.json) | PBE0 | def2-svp | eri | 3 | 138 | 2 | 10.591 | — | 5.975 | 1.77 | — | 1.59e-12 | 1.42e-06 | 0 | 0 |
+| [naphthalene](results/eri-2.json) | PBE0 | def2-svp | eri | 3 | 180 | 2 | 41.133 | — | 19.726 | 2.09 | — | 2.61e-12 | 1.41e-06 | 0 | 0 |
 | [iodobenzene](results/functionals-1.json) | CAM-B3LYP | def2-svp | df | 2 | 135 | 1 | 7.570 | — | 5.006 | 1.51 | — | 1.75e-11 | 1.10e-06 | 0 | 0 |
 | [p-nitroaniline](results/functionals-2.json) | WB97X | def2-svp | df | 2 | 170 | 1 | 15.432 | — | 9.118 | 1.69 | — | 1.71e-12 | 3.02e-06 | 0 | 0 |
 | [p-nitroaniline](results/functionals-3.json) | M06-2X | def2-svp | df | 2 | 170 | 1 | 24.517 | — | 23.560 | 1.04 | — | 1.09e-11 | 6.45e-06 | 1 | 0 |
@@ -44,6 +50,10 @@ Source files are linked in the first column of each table. Times are in seconds.
 
 | Geometry | XC | Basis | Target | Max ΔP (F) | Max Δμ (D) | Max abs Δq (e) | K cache (MB) | Long-range cache (MB) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [toluene](results/basis-1.json) | PBE0 | cc-pvdz | df | 8.54e-07 | 6.05e-06 | 7.12e-07 | 51.3 | — |
+| [toluene](results/basis-2.json) | PBE0 | 6-31g(d) | df | 6.97e-07 | 3.38e-06 | 7.20e-07 | 35.0 | — |
+| [toluene](results/basis-3.json) | PBE0 | 6-31+g(d) | df | 1.53e-06 | 6.67e-06 | 7.77e-07 | 63.4 | — |
+| [toluene](results/basis-4.json) | PBE0 | def2-tzvp | df | 1.78e-06 | 2.49e-05 | 1.09e-06 | 187.9 | — |
 | [salicylaldehyde-in](results/contacts-1.json) | PBE0 | def2-svp | df | 3.12e-06 | 8.48e-06 | 2.61e-06 | 76.6 | — |
 | [salicylaldehyde-in • trace](results/contacts-1.json) | PBE0 | def2-svp | df | 3.16e-06 | 1.03e-05 | 2.82e-06 | 76.6 | — |
 | [salicylaldehyde-out](results/contacts-2.json) | PBE0 | def2-svp | df | 3.76e-06 | 4.81e-05 | 2.34e-06 | 76.6 | — |
@@ -57,6 +67,8 @@ Source files are linked in the first column of each table. Times are in seconds.
 | [aspirin](results/core-3.json) | PBE0 | cc-pvdz | df | 3.81e-06 | 2.07e-05 | — | 215.7 | — |
 | [caffeine](results/core-4.json) | PBE0 | def2-svp | df | 3.62e-06 | 4.07e-05 | — | 300.6 | — |
 | [anthracene](results/core-5.json) | B3LYP | def2-svp | df | 4.08e-06 | 5.74e-06 | — | 297.7 | — |
+| [toluene](results/eri-1.json) | PBE0 | def2-svp | eri | 8.02e-07 | 5.75e-06 | 7.23e-07 | 51.0 | — |
+| [naphthalene](results/eri-2.json) | PBE0 | def2-svp | eri | 4.74e-06 | 2.96e-06 | 5.57e-07 | 115.9 | — |
 | [iodobenzene](results/functionals-1.json) | CAM-B3LYP | def2-svp | df | 6.29e-06 | 1.71e-05 | 4.58e-06 | 55.3 | 30.0 |
 | [p-nitroaniline](results/functionals-2.json) | WB97X | def2-svp | df | 4.05e-06 | 1.02e-05 | 1.26e-06 | 100.1 | 48.8 |
 | [p-nitroaniline](results/functionals-3.json) | M06-2X | def2-svp | df | 5.09e-06 | 3.03e-05 | 3.12e-06 | 100.1 | — |
@@ -139,12 +151,18 @@ Source files are linked in the first column of each table. Times are in seconds.
 | Source | Closure (Eh) | Gradient | Electron number error | ΔE vs tight (Eh) | ΔP vs tight | Rel weighted K | Δμ vs tight (D) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [check-delta-core-1](results/check-delta-core-1.json) | 0.00e+00 | 1.44e-06 | 7.11e-14 | 1.14e-12 | 6.21e-07 | 4.49e-08 | 4.26e-06 |
+| [check-delta-core-4](results/check-delta-core-4.json) | 4.55e-13 | 1.57e-06 | 9.95e-14 | 2.96e-12 | 6.59e-07 | 3.25e-08 | 6.78e-07 |
+| [check-delta-eri-2](results/check-delta-eri-2.json) | 0.00e+00 | 1.41e-06 | 0.00e+00 | 4.77e-12 | 6.41e-07 | 3.90e-08 | 2.30e-06 |
 | [check-delta-functionals-1](results/check-delta-functionals-1.json) | 0.00e+00 | 1.10e-06 | 2.84e-14 | 6.82e-13 | 4.96e-07 | 3.12e-08 | 1.96e-06 |
 
 ## One frozen-Fock step, calculated from each recorded gradient and block gap
 
 | Geometry | XC | Basis | Target | Min gap (Eh) | Max projector bound (F) | Max linear drop bound (Eh) |
 |---|---:|---:|---:|---:|---:|---:|
+| [toluene](results/basis-1.json) | PBE0 | cc-pvdz | df | 0.2513 | 4.19e-06 | 4.41e-12 |
+| [toluene](results/basis-2.json) | PBE0 | 6-31g(d) | df | 0.2547 | 3.15e-06 | 2.53e-12 |
+| [toluene](results/basis-3.json) | PBE0 | 6-31+g(d) | df | 0.2472 | 4.99e-06 | 6.15e-12 |
+| [toluene](results/basis-4.json) | PBE0 | def2-tzvp | df | 0.2467 | 5.71e-06 | 8.05e-12 |
 | [salicylaldehyde-in](results/contacts-1.json) | PBE0 | def2-svp | df | 0.1803 | 6.43e-06 | 7.45e-12 |
 | [salicylaldehyde-in • trace](results/contacts-1.json) | PBE0 | def2-svp | df | 0.1803 | 5.89e-06 | 6.25e-12 |
 | [salicylaldehyde-out](results/contacts-2.json) | PBE0 | def2-svp | df | 0.1948 | 5.78e-06 | 6.52e-12 |
@@ -158,6 +176,8 @@ Source files are linked in the first column of each table. Times are in seconds.
 | [aspirin](results/core-3.json) | PBE0 | cc-pvdz | df | 0.2191 | 5.61e-06 | 6.90e-12 |
 | [caffeine](results/core-4.json) | PBE0 | def2-svp | df | 0.2028 | 5.48e-06 | 6.09e-12 |
 | [anthracene](results/core-5.json) | B3LYP | def2-svp | df | 0.1182 | 4.34e-06 | 2.23e-12 |
+| [toluene](results/eri-1.json) | PBE0 | def2-svp | eri | 0.2516 | 3.98e-06 | 3.99e-12 |
+| [naphthalene](results/eri-2.json) | PBE0 | def2-svp | eri | 0.1791 | 5.58e-06 | 5.58e-12 |
 | [iodobenzene](results/functionals-1.json) | CAM-B3LYP | def2-svp | df | 0.3145 | 2.47e-06 | 1.91e-12 |
 | [p-nitroaniline](results/functionals-2.json) | WB97X | def2-svp | df | 0.3255 | 6.55e-06 | 1.40e-11 |
 | [p-nitroaniline](results/functionals-3.json) | M06-2X | def2-svp | df | 0.2461 | 1.85e-05 | 8.45e-11 |
@@ -178,6 +198,8 @@ These diagnostics concern a fixed matrix. They do not bound the self-consistent 
 | Source | Measured ΔP | Bound on ΔP | Linear drop (Eh) | Bound on drop (Eh) |
 |---|---:|---:|---:|---:|
 | [check-delta-core-1](results/check-delta-core-1.json) | 1.36e-06 | 4.04e-06 | 1.06e-12 | 4.11e-12 |
+| [check-delta-core-4](results/check-delta-core-4.json) | 9.46e-07 | 5.48e-06 | 8.53e-13 | 6.09e-12 |
+| [check-delta-eri-2](results/check-delta-eri-2.json) | 1.27e-06 | 5.58e-06 | 9.77e-13 | 5.58e-12 |
 | [check-delta-functionals-1](results/check-delta-functionals-1.json) | 1.02e-06 | 2.47e-06 | 6.74e-13 | 1.91e-12 |
 
 ## S66 interaction energies in kcal/mol, no counterpoise

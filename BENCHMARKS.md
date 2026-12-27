@@ -33,7 +33,16 @@ python bench.py --suite large --data-dir inputs --level 2 --memory 3200 --cap-mb
 
 The core suite uses grid level 3. The larger suite uses level 2 and 6-31G(d), as implemented by PySCF with spherical d functions. The three large-molecule cases are single PubChem conformers. Their total energies have different compositions and cannot be compared as relative stabilities. The first five data files predate the addition of per-atom charge differences to the driver. Their missing fields are shown as dashes.
 
-### Other basis sets and functionals
+### Basis sets and conventional four-center comparisons
+
+~~~bash
+python bench.py --suite basis --level 3 --out runs --warmup 0 --repeat 2 --pair
+python bench.py --suite eri --out runs --pair --level 3 --warmup 0 --repeat 2
+~~~
+
+The first suite changes toluene's orbital basis. The second gives both methods the same four-center final target. See `fine_backend` in each run. PySCF can choose in-core or direct contraction depending on available memory. The reported error always refers to the native value within that case.
+
+### Other functionals
 
 ~~~bash
 python bench.py --suite functionals --out runs --level 2 --pair --warmup 0 --repeat 1 --memory 1450 --cap-mb 520
@@ -89,6 +98,7 @@ The separate [audit script](audit.py) solves the problem again and independently
 
 ~~~bash
 python audit.py runs/core-1.json runs/functionals-1.json --out runs
+python audit.py runs/core-4.json runs/eri-2.json --out runs
 ~~~
 
 ### Excited states

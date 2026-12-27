@@ -27,11 +27,28 @@ The maximum intermediate relative Frobenius errors of delta K were 5.61e-6 and 4
 
 Each entry uses one fixed PubChem conformer, no solvent and no formal charges in the input record. Different protonation states can have different properties. Atomic charges here use the Löwdin population convention and are not observables. The cache column excludes the original DF factors, other arrays and runtime overhead.
 
+## What changes when the basis or integral target changes?
+
+We fixed the toluene geometry, PBE0 and level-3 grid. The following timings use two runs in reversed order without warm-up. Each density-fitted (DF) comparison uses PySCF's corresponding auxiliary basis. The comparisons in the last two rows instead use conventional four-center integrals for the fine evaluations in **both** solvers. The accelerated path still uses DF for trial iterations.
+
+| Molecule and basis | Fine J/K | AOs | Native (s) | Delta (s) | Speedup | Max absolute ΔE (Hartree) |
+|---|---|---:|---:|---:|---:|---:|
+| [Toluene, cc-pVDZ](results/basis-1.json) | DF | 138 | 9.66 | 5.44 | 1.78× | 1.25e-12 |
+| [Toluene, 6-31G(d)](results/basis-2.json) | DF | 114 | 7.58 | 4.15 | 1.82× | 4.55e-13 |
+| [Toluene, 6-31+G(d)](results/basis-3.json) | DF | 142 | 9.93 | 5.46 | 1.82× | 2.05e-12 |
+| [Toluene, def2-TZVP](results/basis-4.json) | DF | 265 | 18.87 | 11.07 | 1.70× | 1.02e-12 |
+| [Toluene, def2-SVP](results/eri-1.json) | Four-center in-core | 138 | 10.59 | 5.98 | 1.77× | 1.59e-12 |
+| [Naphthalene, def2-SVP](results/eri-2.json) | Four-center direct | 180 | 41.13 | 19.73 | 2.09× | 2.61e-12 |
+
+The two direct naphthalene ratios were 2.10 and 2.07. No case here required fallback. A basis change changes the physical model. These errors compare the algorithms within a row. They do not measure proximity to the complete-basis limit or the energy change from replacing DF by four-center integrals.
+
 ## Rechecking the density outside the timed code
 
 We passed each returned AO density to a fresh PySCF object without the orbital tags used to accelerate exchange. On [toluene](results/check-delta-core-1.json) and [iodobenzene with CAM-B3LYP and a scalar ECP](results/check-delta-functionals-1.json) the resulting total energies matched the returned values to the stored precision. Relative to a separate PySCF SCF at tighter tolerances, the respective differences were 1.14e-12 and 6.82e-13 Hartree. The relative Frobenius differences of the functional-weighted exchange matrix at the two final densities were 4.49e-8 and 3.12e-8. These comparisons include differences in the converged density. They do not measure the rounding error of one K update.
 
 The observed projector displacements after a single fresh diagonalization were 1.36e-6 and 1.02e-6, below the corresponding frozen-Fock bounds of 4.04e-6 and 2.47e-6. These bounds only concern a fixed Fock matrix. The [audit](audit.py) uses the same electronic-structure package throughout.
+
+A separate [caffeine audit](results/check-delta-core-4.json) gave a 2.96e-12 Hartree difference from the tighter SCF. [Naphthalene with four-center integrals](results/check-delta-eri-2.json) gave 4.77e-12 Hartree. The latter's freshly measured native orbital gradient was 1.21e-7 after PySCF's extra cycle. The tighter input gradient parameter was 1e-7, while the audit requires a measured native value below 1e-6.
 
 ## Hydrogen bonding, charge separation and stacking
 

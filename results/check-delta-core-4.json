@@ -1,0 +1,71 @@
+{
+  "benchmark": "core-4.json",
+  "xyz_sha256": "d0817d3235e4da12fa7241c1b443d8ad54528158f7c865cbd2406032e450b026",
+  "environment": {
+    "deltak": "0.1.0",
+    "python": "3.12.10",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "threads": 1,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 1
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "checks": {
+    "rechecked_E_Eh": -679.1323285084067,
+    "rechecked_grad": 1.5709934876993088e-06,
+    "frozen_gap_Eh": 0.2027934124633803,
+    "frozen_change_F": 9.455652831012232e-07,
+    "frozen_drop_Eh": 8.534140190905755e-13,
+    "frozen_bounds": {
+      "projector_F": 5.477792112102336e-06,
+      "sin_theta_max": 3.873383948397743e-06,
+      "linear_drop_Eh": 6.085060995683365e-12
+    },
+    "trace_error": 9.947598300641403e-14,
+    "idempotency_F": 3.5553174415958294e-13,
+    "min_overlap": 0.0005890959530545763,
+    "points": 294800,
+    "energy_closure_Eh": 4.547473508864641e-13,
+    "grad_closure": -9.653439047004682e-15,
+    "tight_E_Eh": -679.1323285084096,
+    "tight_grad": 3.4345534767803966e-08,
+    "delta_tight_Eh": 2.9558577807620168e-12,
+    "delta_P_F": 6.585377907299286e-07,
+    "delta_weighted_K_F": 3.8175545285905993e-07,
+    "relative_weighted_K_F": 3.253845947701185e-08,
+    "delta_dipole_D": 6.777139263351084e-07,
+    "same_energy_window": true,
+    "accepted": "matched",
+    "method": "delta",
+    "vs_benchmark_native_Eh": -1.6825651982799172e-11
+  }
+}

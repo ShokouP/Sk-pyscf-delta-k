@@ -1,0 +1,746 @@
+{
+  "environment": {
+    "deltak": "0.1.0",
+    "python": "3.12.10",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "threads": 1,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 1
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "settings": {
+    "suite": "basis",
+    "repeat": 2,
+    "warmup": 0,
+    "level": 3,
+    "cheap": 0,
+    "tail": 8e-05,
+    "grad": 1e-05,
+    "defect": 1e-07,
+    "steps": 2,
+    "memory": 850,
+    "cap_mb": 384.0,
+    "pair": true,
+    "witness": false
+  },
+  "index": 2,
+  "case": {
+    "name": "toluene",
+    "xyz_sha256": "59f8412f3f694d3c917e88888a444fa92cd3cac557e928db79826e4afca98c89",
+    "basis": "6-31g*",
+    "xc": "PBE0",
+    "target": "df",
+    "atoms": 15,
+    "electrons": 50,
+    "nao": 114,
+    "ecp": {},
+    "min_overlap": 0.00048567150777464456,
+    "max_overlap": 5.651208639045361,
+    "methods": [
+      "native",
+      "delta"
+    ],
+    "warmup_seconds": [],
+    "summary": {
+      "native": {
+        "median_s": 7.577820850001444,
+        "min_s": 7.381714600000123,
+        "max_s": 7.773927100002766,
+        "jk_median_s": 0.5105822499899659,
+        "speedup_native": 1.0,
+        "vs_grid": null,
+        "max_abs_dE_Eh": 0.0,
+        "max_abs_dP_F": 0.0,
+        "max_dipole_D": 0.0,
+        "max_grad": 1.4054087101892436e-06,
+        "fallback": 0,
+        "disabled": 0,
+        "native_speeds_paired": [
+          1.0,
+          1.0
+        ]
+      },
+      "delta": {
+        "median_s": 4.152509550000104,
+        "min_s": 4.146219800000836,
+        "max_s": 4.158799299999373,
+        "jk_median_s": 0.6215474999808066,
+        "speedup_native": 1.8248774045567828,
+        "vs_grid": null,
+        "max_abs_dE_Eh": 4.547473508864641e-13,
+        "max_abs_dP_F": 6.974388128524639e-07,
+        "max_dipole_D": 3.379129556790231e-06,
+        "max_grad": 1.135836355436641e-06,
+        "fallback": 0,
+        "disabled": 0,
+        "native_speeds_paired": [
+          1.8749433158370423,
+          1.774962932210082
+        ]
+      }
+    },
+    "runs": [
+      {
+        "method": "native",
+        "target": "df",
+        "accepted": "native",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.2292538633504,
+        "grad": 1.4054087101892436e-06,
+        "gap": 0.25467638052840336,
+        "frozen_fock": {
+          "projector_F": 3.902105202106171e-06,
+          "sin_theta_max": 2.759205049312577e-06,
+          "linear_drop_Eh": 3.877810809502037e-12
+        },
+        "nao": 114,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": null,
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "native",
+            "cycles": 10,
+            "converged": true
+          }
+        ],
+        "coarse_points": 0,
+        "disabled_reason": null,
+        "fine_calls": 11,
+        "coarse_calls": 0,
+        "fine_s": 7.714376100004301,
+        "coarse_s": 0.0,
+        "jk_s": 0.5203304999886313,
+        "native_jk_calls": 11,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 0.0,
+        "seconds": 7.761090499996499,
+        "wall_s": 7.773927100002766,
+        "run": 0,
+        "position": 0,
+        "dE_Eh": 0.0,
+        "dP_F": 0.0,
+        "delta_lowdin_e": [
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "max_abs_lowdin_e": 0.0,
+        "dipole_D": [
+          0.3236731686834532,
+          0.024179298603783293,
+          0.06207003848849975
+        ],
+        "dDip_D": 0.0
+      },
+      {
+        "method": "delta",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.22925386335083,
+        "grad": 1.135836355436641e-06,
+        "gap": 0.2546763968488772,
+        "frozen_fock": {
+          "projector_F": 3.153639674445564e-06,
+          "sin_theta_max": 2.2299599992193948e-06,
+          "linear_drop_Eh": 2.5328696382828522e-12
+        },
+        "nao": 114,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": null,
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.22920617581855,
+            "fine_grad": 0.015249274544801232,
+            "fine_gap": 0.2546527923134345
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.22925386317416,
+            "fine_grad": 2.666269057967609e-05,
+            "fine_gap": 0.2546763484681617,
+            "defect": 4.8511021089048256e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.22925386335083,
+            "fine_grad": 1.135836355436641e-06,
+            "fine_gap": 0.2546763968488772,
+            "defect": 4.702072065043694e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 2.1758218000031775,
+        "coarse_s": 1.8836278000089806,
+        "jk_s": 0.6192156999823055,
+        "native_jk_calls": 3,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.1846134000006714,
+        "correction_round_F": 5.219948174285042e-10,
+        "update_counts": {
+          "build": 11,
+          "low_rank": 4,
+          "tail": 7,
+          "native": 3,
+          "reuse": 2
+        },
+        "setup_s": 0.04375340000115102,
+        "cache_MB": 35.037216,
+        "naux": 674,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.02054409999982454
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.013982799995574169
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.013578799997048918
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01597589999437332
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.02207020000059856
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.012614699997357093
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.013968999999633525
+          },
+          {
+            "kind": "low_rank",
+            "rank": 7,
+            "tail_F": 0.0003913116625913681,
+            "seconds": 0.009825400004046969
+          },
+          {
+            "kind": "low_rank",
+            "rank": 1,
+            "tail_F": 0.0003848103760090597,
+            "seconds": 0.004337799997301772
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.00036358928418575196,
+            "seconds": 0.0011851000017486513
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00032980000105453655
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.012400899999192916
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.013003299995034467
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.012522400000307243
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.012091199998394586
+          },
+          {
+            "kind": "low_rank",
+            "rank": 15,
+            "tail_F": 7.77493571293376e-05,
+            "seconds": 0.01445860000239918
+          },
+          {
+            "kind": "low_rank",
+            "rank": 1,
+            "tail_F": 7.745103810242307e-05,
+            "seconds": 0.005764500005170703
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.373997255659092e-05,
+            "seconds": 0.0005600000004051253
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.43454966777879e-05,
+            "seconds": 0.0006812999999965541
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00027910000062547624
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 3.0325360472782376e-05,
+            "seconds": 0.0005795000033685938
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 1.8818266901029325e-05,
+            "seconds": 0.0005299999975250103
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.167345854738777e-05,
+            "seconds": 0.0005641999960062094
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.182548411096558e-05,
+            "seconds": 0.0005345000026864
+          }
+        ],
+        "overlap_condition": 11635.86611234268,
+        "seconds": 4.138981199997943,
+        "wall_s": 4.146219800000836,
+        "run": 0,
+        "position": 1,
+        "dE_Eh": -4.547473508864641e-13,
+        "dP_F": 6.974388128524639e-07,
+        "delta_lowdin_e": [
+          1.9929637784902732e-07,
+          2.3397309008127134e-07,
+          -7.195580388204641e-07,
+          4.5095119548906056e-07,
+          -3.0116255659554483e-07,
+          5.511746590266609e-07,
+          -6.748876509713987e-07,
+          5.359221969663073e-08,
+          -4.506466801005215e-08,
+          -3.753077301952367e-08,
+          1.4064435304712606e-07,
+          -1.1937079724001221e-08,
+          4.8439825458486516e-08,
+          -2.6501520754908017e-08,
+          1.3857056630251463e-07
+        ],
+        "max_abs_lowdin_e": 7.195580388204641e-07,
+        "dipole_D": [
+          0.32367220757932436,
+          0.024178726638972775,
+          0.062073227164091506
+        ],
+        "dDip_D": 3.379129556790231e-06
+      },
+      {
+        "method": "native",
+        "target": "df",
+        "accepted": "native",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.2292538633504,
+        "grad": 1.4054087101892436e-06,
+        "gap": 0.25467638052840336,
+        "frozen_fock": {
+          "projector_F": 3.902105202106171e-06,
+          "sin_theta_max": 2.759205049312577e-06,
+          "linear_drop_Eh": 3.877810809502037e-12
+        },
+        "nao": 114,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": null,
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "native",
+            "cycles": 10,
+            "converged": true
+          }
+        ],
+        "coarse_points": 0,
+        "disabled_reason": null,
+        "fine_calls": 11,
+        "coarse_calls": 0,
+        "fine_s": 7.327568600005179,
+        "coarse_s": 0.0,
+        "jk_s": 0.5008339999913005,
+        "native_jk_calls": 11,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 0.0,
+        "seconds": 7.376103199996578,
+        "wall_s": 7.381714600000123,
+        "run": 1,
+        "position": 1,
+        "dE_Eh": 0.0,
+        "dP_F": 0.0,
+        "delta_lowdin_e": [
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        "max_abs_lowdin_e": 0.0,
+        "dipole_D": [
+          0.3236731686834532,
+          0.024179298603783293,
+          0.06207003848849975
+        ],
+        "dDip_D": 0.0
+      },
+      {
+        "method": "delta",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.22925386335083,
+        "grad": 1.135836355436641e-06,
+        "gap": 0.2546763968488772,
+        "frozen_fock": {
+          "projector_F": 3.153639674445564e-06,
+          "sin_theta_max": 2.2299599992193948e-06,
+          "linear_drop_Eh": 2.5328696382828522e-12
+        },
+        "nao": 114,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": null,
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.22920617581855,
+            "fine_grad": 0.015249274544801232,
+            "fine_gap": 0.2546527923134345
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.22925386317416,
+            "fine_grad": 2.666269057967609e-05,
+            "fine_gap": 0.2546763484681617,
+            "defect": 4.8511021089048256e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.22925386335083,
+            "fine_grad": 1.135836355436641e-06,
+            "fine_gap": 0.2546763968488772,
+            "defect": 4.702072065043694e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 2.1692741999941063,
+        "coarse_s": 1.900313800033473,
+        "jk_s": 0.6238792999793077,
+        "native_jk_calls": 3,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.17958599999838043,
+        "correction_round_F": 5.219948174285042e-10,
+        "update_counts": {
+          "build": 11,
+          "low_rank": 4,
+          "tail": 7,
+          "native": 3,
+          "reuse": 2
+        },
+        "setup_s": 0.05239180000353372,
+        "cache_MB": 35.037216,
+        "naux": 674,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.021906900001340546
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.012476200005039573
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.013095800000883173
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.014342900001793168
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.013133899999957066
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.013979900002595969
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.013374300004215911
+          },
+          {
+            "kind": "low_rank",
+            "rank": 7,
+            "tail_F": 0.0003913116625913681,
+            "seconds": 0.012824400000681635
+          },
+          {
+            "kind": "low_rank",
+            "rank": 1,
+            "tail_F": 0.0003848103760090597,
+            "seconds": 0.0050574000051710755
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.00036358928418575196,
+            "seconds": 0.000596199999563396
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00033099999564001337
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01336730000184616
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01574040000559762
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.013550999996368773
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.012506000006396789
+          },
+          {
+            "kind": "low_rank",
+            "rank": 15,
+            "tail_F": 7.77493571293376e-05,
+            "seconds": 0.012396500002068933
+          },
+          {
+            "kind": "low_rank",
+            "rank": 1,
+            "tail_F": 7.745103810242307e-05,
+            "seconds": 0.004583499998261686
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.373997255659092e-05,
+            "seconds": 0.0004966999986208975
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.43454966777879e-05,
+            "seconds": 0.0005684999996447004
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00030930000502849
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 3.0325360472782376e-05,
+            "seconds": 0.0005306000020937063
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 1.8818266901029325e-05,
+            "seconds": 0.0008753000001888722
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.167345854738777e-05,
+            "seconds": 0.0008057999948505312
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.182548411096558e-05,
+            "seconds": 0.000581899999815505
+          }
+        ],
+        "overlap_condition": 11635.86611234268,
+        "seconds": 4.15068639999663,
+        "wall_s": 4.158799299999373,
+        "run": 1,
+        "position": 0,
+        "dE_Eh": -4.547473508864641e-13,
+        "dP_F": 6.974388128524639e-07,
+        "delta_lowdin_e": [
+          1.9929637784902732e-07,
+          2.3397309008127134e-07,
+          -7.195580388204641e-07,
+          4.5095119548906056e-07,
+          -3.0116255659554483e-07,
+          5.511746590266609e-07,
+          -6.748876509713987e-07,
+          5.359221969663073e-08,
+          -4.506466801005215e-08,
+          -3.753077301952367e-08,
+          1.4064435304712606e-07,
+          -1.1937079724001221e-08,
+          4.8439825458486516e-08,
+          -2.6501520754908017e-08,
+          1.3857056630251463e-07
+        ],
+        "max_abs_lowdin_e": 7.195580388204641e-07,
+        "dipole_D": [
+          0.32367220757932436,
+          0.024178726638972775,
+          0.062073227164091506
+        ],
+        "dDip_D": 3.379129556790231e-06
+      }
+    ]
+  }
+}
