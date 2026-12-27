@@ -186,6 +186,8 @@ These diagnostics concern a fixed matrix. They do not bound the self-consistent 
 |---|---:|---:|---:|---:|
 | [acrolein](results/photo-acrolein.json) | 6-31g(d) | native | 3.81915643, 7.10905825, 7.55927888 | 4.477e-05, 5.613e-01, 1.374e-04 |
 | [acrolein](results/photo-acrolein.json) | 6-31g(d) | witness | 3.81915643, 7.10905826, 7.55927886 | 4.477e-05, 5.613e-01, 1.374e-04 |
+| [azobenzene](results/photo-azobenzene.json) | 6-31g(d) | native | 2.85303379, 4.37452876, 4.84897488, 4.85773940, 5.69085278 | 4.038e-26, 1.044e+00, 3.175e-02, 7.083e-23, 1.224e-25 |
+| [azobenzene](results/photo-azobenzene.json) | 6-31g(d) | witness | 2.85303382, 4.37452876, 4.84897488, 4.85773940, 5.69085277 | 4.057e-26, 1.044e+00, 3.175e-02, 8.978e-23, 1.382e-25 |
 | [acrolein](results/photo-control-acrolein.json) | 6-31g(d) | native | 3.81915643, 7.10905825, 7.55927888 | 4.477e-05, 5.613e-01, 1.374e-04 |
 | [acrolein](results/photo-control-acrolein.json) | 6-31g(d) | witness | 3.81915643, 7.10905826, 7.55927886 | 4.477e-05, 5.613e-01, 1.374e-04 |
 | [formaldehyde](results/photo-control-formaldehyde.json) | def2-svp | native | 3.99324374, 8.68440347, 10.00191893 | 2.037e-30, 1.689e-01, 4.953e-04 |
@@ -193,12 +195,34 @@ These diagnostics concern a fixed matrix. They do not bound the self-consistent 
 | [formaldehyde](results/photo-formaldehyde.json) | def2-svp | native | 3.99324374, 8.68440347, 10.00191893 | 2.037e-30, 1.689e-01, 4.953e-04 |
 | [formaldehyde](results/photo-formaldehyde.json) | def2-svp | witness | 3.99324374, 8.68440348, 10.00191890 | 2.083e-30, 1.689e-01, 4.953e-04 |
 
+## Parity checks for centered planar TDA geometries
+
+| Geometry | Mode | Root | Energy (eV) | Oscillator | Inversion | Mirror xy | C2h |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [azobenzene](results/photo-azobenzene.json) | native | 1 | 2.8530338 | 4.04e-26 | 1.00000 | -1.00000 | Bg |
+| [azobenzene](results/photo-azobenzene.json) | native | 2 | 4.3745288 | 1.04e+00 | -1.00000 | 1.00000 | Bu |
+| [azobenzene](results/photo-azobenzene.json) | native | 3 | 4.8489749 | 3.17e-02 | -1.00000 | 1.00000 | Bu |
+| [azobenzene](results/photo-azobenzene.json) | native | 4 | 4.8577394 | 7.08e-23 | 1.00000 | 1.00000 | Ag |
+| [azobenzene](results/photo-azobenzene.json) | native | 5 | 5.6908528 | 1.22e-25 | 1.00000 | 1.00000 | Ag |
+| [azobenzene](results/photo-azobenzene.json) | fp32 | 1 | 2.8530338 | 4.05e-26 | 1.00000 | -1.00000 | Bg |
+| [azobenzene](results/photo-azobenzene.json) | fp32 | 2 | 4.3745288 | 1.04e+00 | -1.00000 | 1.00000 | Bu |
+| [azobenzene](results/photo-azobenzene.json) | fp32 | 3 | 4.8489749 | 3.17e-02 | -1.00000 | 1.00000 | Bu |
+| [azobenzene](results/photo-azobenzene.json) | fp32 | 4 | 4.8577395 | 1.06e-22 | 1.00000 | 1.00000 | Ag |
+| [azobenzene](results/photo-azobenzene.json) | fp32 | 5 | 5.6908527 | 1.30e-25 | 1.00000 | 1.00000 | Ag |
+| [azobenzene](results/photo-azobenzene.json) | witness | 1 | 2.8530338 | 4.06e-26 | 1.00000 | -1.00000 | Bg |
+| [azobenzene](results/photo-azobenzene.json) | witness | 2 | 4.3745288 | 1.04e+00 | -1.00000 | 1.00000 | Bu |
+| [azobenzene](results/photo-azobenzene.json) | witness | 3 | 4.8489749 | 3.17e-02 | -1.00000 | 1.00000 | Bu |
+| [azobenzene](results/photo-azobenzene.json) | witness | 4 | 4.8577394 | 8.98e-23 | 1.00000 | 1.00000 | Ag |
+| [azobenzene](results/photo-azobenzene.json) | witness | 5 | 5.6908528 | 1.38e-25 | 1.00000 | 1.00000 | Ag |
+
 ## Projected TDA exchange storage
 
 | Geometry | Mode | Floor | Cosine | Residual fraction | Dtype | Dense MB | Rel storage error | Rel FP32 envelope |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [acrolein](results/photo-acrolein.json) | fp32 | 85.37 | 0.9358 | 1.0000 | float32 | 2.161 | 2.55e-08 | 5.96e-08 |
 | [acrolein](results/photo-acrolein.json) | witness | 85.37 | 0.9358 | 0.3158 | float32 | 2.161 | 7.83e-09 | 1.88e-08 |
+| [azobenzene](results/photo-azobenzene.json) | fp32 | 380.88 | 0.8658 | 1.0000 | float32 | 260.112 | 2.25e-08 | 5.96e-08 |
+| [azobenzene](results/photo-azobenzene.json) | witness | 380.88 | 0.8658 | 0.4793 | float32 | 260.112 | 1.20e-08 | 2.86e-08 |
 | [acrolein](results/photo-control-acrolein.json) | fp32 | 85.37 | 0.9358 | 1.0000 | float32 | 2.161 | 2.55e-08 | 5.96e-08 |
 | [acrolein](results/photo-control-acrolein.json) | witness | 85.37 | 0.9358 | 0.3158 | float32 | 2.161 | 7.83e-09 | 1.88e-08 |
 | [acrolein](results/photo-control-acrolein.json) | scalar | 85.37 | 0.9358 | 0.3525 | float32 | 2.161 | 8.79e-09 | 2.10e-08 |
@@ -217,6 +241,9 @@ These diagnostics concern a fixed matrix. They do not bound the self-consistent 
 | [acrolein](results/photo-acrolein.json) | CAM-B3LYP | native | 1 | 3 | 19.199 | 19.862 | 0.97 | 0.00e+00 | 0.00e+00 | 1.00000000 | 2.55e-07 | — |
 | [acrolein](results/photo-acrolein.json) | CAM-B3LYP | fp32 | 1 | 3 | 15.890 | 16.483 | 1.16 | 2.88e-07 | 9.29e-10 | 1.00000000 | 2.55e-07 | 1.26e-07 |
 | [acrolein](results/photo-acrolein.json) | CAM-B3LYP | witness | 1 | 3 | 15.130 | 15.792 | 1.22 | 1.25e-08 | 7.75e-09 | 1.00000000 | 2.55e-07 | 3.88e-08 |
+| [azobenzene](results/photo-azobenzene.json) | CAM-B3LYP | native | 1 | 5 | 825.448 | 842.429 | 0.98 | 0.00e+00 | 0.00e+00 | 1.00000000 | 4.73e-07 | — |
+| [azobenzene](results/photo-azobenzene.json) | CAM-B3LYP | fp32 | 1 | 5 | 400.371 | 418.531 | 1.97 | 6.70e-08 | 2.21e-08 | 1.00000000 | 4.73e-07 | 2.53e-07 |
+| [azobenzene](results/photo-azobenzene.json) | CAM-B3LYP | witness | 1 | 5 | 390.877 | 405.410 | 2.04 | 3.55e-08 | 4.71e-09 | 1.00000000 | 4.73e-07 | 1.35e-07 |
 | [acrolein](results/photo-control-acrolein.json) | CAM-B3LYP | native | 1 | 3 | 18.029 | 18.628 | 0.97 | 0.00e+00 | 0.00e+00 | 1.00000000 | 2.55e-07 | — |
 | [acrolein](results/photo-control-acrolein.json) | CAM-B3LYP | fp32 | 1 | 3 | 15.136 | 15.711 | 1.15 | 2.88e-07 | 9.29e-10 | 1.00000000 | 2.55e-07 | 1.26e-07 |
 | [acrolein](results/photo-control-acrolein.json) | CAM-B3LYP | witness | 1 | 3 | 15.157 | 15.763 | 1.14 | 1.25e-08 | 7.75e-09 | 1.00000000 | 2.55e-07 | 3.88e-08 |

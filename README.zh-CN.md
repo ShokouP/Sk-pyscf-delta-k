@@ -1,5 +1,9 @@
 # Sk-pyscf-delta-k 中文使用说明
 
+**借助张量算术几何优化的量子化学计算** · [三分钟读懂算法](ALGORITHM.zh-CN.md) · [下载 wheel 安装包](https://github.com/ShokouP/Sk-pyscf-delta-k/releases)
+
+反式偶氮苯的五个单重激发态，原生求解用时 825 秒，带偏迹保护的投影算法含原生残差复查用时 405 秒。与整表单精度相比，最大能级差缩小约 1.9 倍，振子强度最大偏差缩小约 4.7 倍。见[原始记录](results/photo-azobenzene.json)。这里是一轮计时，基态轨道已固定。
+
 [英文入口](README.md) · [实测数据](RESULTS.md) · [复现步骤](BENCHMARKS.md) · [推导与边界](THEORY.md) · [先例与数据许可](REFERENCES.md) · [MIT 许可证](LICENSE)
 
 这个项目给 PySCF 增加了一个实数闭壳层分子杂化 DFT 求解器，还提供固定轨道上的单重态 TDA 垂直激发计算。给出核坐标后，可以得到单点总能量、密度矩阵、轨道梯度、回退状态和分段耗时。需要比较分子取向、氢键或离子对时，可以直接对同一输入再跑一次原生 PySCF。
@@ -20,6 +24,16 @@
 算术张量几何在可选试验中决定哪些迹分量值得保护。默认基态结果来自网格校正、混合精度及增量更新。逐原子保护在甲苯、咖啡因上都增加了耗时。甲醛和丙烯醛的激发能受益于偏迹拆分，简单的标量修正有时也有效。参见[对照与局限](FINDINGS.md)。
 
 ## 一、安装和第一次运行
+
+只安装求解器时可以直接用预发布 wheel。下文中引用 `examples/` 的命令还需要下载源码。
+
+~~~bash
+python -m pip install https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.1.0-preview.1/sk_pyscf_delta_k-0.1.0-py3-none-any.whl
+python -m deltak --version
+python -m deltak --help
+~~~
+
+### 下载源码和示例
 
 建议从全新的 64 位 CPython 3.12 环境开始。先确认目标平台可以安装 PySCF。开发时使用了 Windows、Python 3.12.10 和 PySCF 2.15.1。程序依赖 PySCF 的内部接口，换版本后先跑测试。
 

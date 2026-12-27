@@ -104,6 +104,10 @@ The saved file contains the energies, transition strengths, maximum-overlap assi
 
 ### Optical band assignment
 
+~~~bash
+python photo.py azobenzene --data-dir inputs --xc CAM-B3LYP --level 2 --states 5 --basis "6-31g*" --out runs --memory 1850 --cap-mb 420 --planar-parity
+~~~
+
 On the centered, xy-planar, trans-azobenzene geometry, --planar-parity additionally tests inversion and reflection in the molecular plane. The program constructs the AO matrices of the two operations and checks invariance of the AO overlap. It transports each excitation amplitude through the occupied and virtual representations of each operation. An expectation near +1 or −1 identifies the corresponding parity. Both magnitudes must exceed or equal 0.99 for a label. Their product gives the sign under the twofold rotation in C2h. This check uses the saved vectors outside the solver timing. The diagnostic only supports real spherical s,p,d functions. Arbitrary orientations and degenerate mixtures need a separate symmetry treatment.
 
 ### Render tables

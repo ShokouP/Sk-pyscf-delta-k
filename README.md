@@ -1,10 +1,20 @@
 # Sk-pyscf-delta-k
 
+**Arithmetic Tensor Geometry for quantum chemistry** · 张量算术几何优化的杂化 DFT 与激发态计算
+
+[How the algorithm works](ALGORITHM.md) · [中文算法简介](ALGORITHM.zh-CN.md) · [Download the wheel](https://github.com/ShokouP/Sk-pyscf-delta-k/releases) · [What the controls show](FINDINGS.md)
+
 [中文使用说明](README.zh-CN.md) · [Numerical results](RESULTS.md) · [Reproduction protocol](BENCHMARKS.md) · [Derivation](THEORY.md) · [Prior work and sources](REFERENCES.md) · [MIT](LICENSE)
 
 A CPU research implementation of mixed-precision exchange updates for molecular hybrid DFT. It runs on top of PySCF. Given a closed-shell XYZ structure, the program returns a single-point total energy, the spin-summed AO density on request, and JSON diagnostics.
 
 The default method uses a coarse grid for trial iterations, updates a density-fitted exchange matrix using signed low-rank increments when useful, and tests the result on the requested fine grid with native J/K. It returns to native fine-grid iterations when the trial fails. The optional four-center target checks the full conventional J/K at the fine-grid density. Both paths include nuclear repulsion.
+
+## Two ways to spend less on exchange
+
+**Ground-state speed.** Reuse the represented density, apply the important changes in FP32, accumulate in FP64 and verify the result with native PySCF. [Caffeine](results/core-4.json) took **20.72 s instead of 41.54 s** for a full PBE0 calculation. The default path uses incremental exchange and grid corrections.
+
+**ATG-guided precision.** An optional [Arithmetic Tensor Geometry](THEORY.md) screen identifies repeated index structure to protect in double precision. In singlet TDA the partial-trace split reduced maximum numerical excitation-energy differences by **5.2× on [formaldehyde](results/photo-control-formaldehyde.json)** and **22.9× on [acrolein](results/photo-control-acrolein.json)** against a plain FP32 table. On [trans-azobenzene](results/photo-azobenzene.json), five states took **405 s** with the projected response and native validation versus **825 s** for the native solver. Plain projection also saved time. [Controls](FINDINGS.md) show where the screen helps and where a simpler correction is enough.
 
 ## What changed on this CPU
 
@@ -22,6 +32,16 @@ All four use PBE0. Caffeine used grid level 3, the other three used 2. The three
 The default speedups come from grid correction, mixed precision and incremental exchange. Optional arithmetic tensor geometry screens select which trace components to protect. Those experimental paths have separate [equations and assumptions](THEORY.md) and can cost more.
 
 ## Install from GitHub
+
+Install the current preview wheel without cloning the repository. The wheel contains the solver. Sample geometries and benchmark commands below require a checkout.
+
+~~~bash
+python -m pip install https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.1.0-preview.1/sk_pyscf_delta_k-0.1.0-py3-none-any.whl
+python -m deltak --version
+python -m deltak --help
+~~~
+
+### Install from source and run the examples
 
 Use a fresh environment with CPython 3.12 on a machine for which PySCF supplies compatible wheels. The reference measurements used 64-bit Windows, Python 3.12.10 and PySCF 2.15.1. Other versions may need changes to the PySCF integration.
 

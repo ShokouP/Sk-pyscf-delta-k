@@ -76,6 +76,20 @@ The partial-trace split lowered the energy discrepancy by factors of 5.2 and 22.
 
 The [formaldehyde double-precision control](results/photo-formaldehyde.json) reproduced the native excitation energies to 7.82e-14 eV. Its adaptive variant accepted FP32 storage of the residual at a relative table budget of 3e-8. The dense residual took 0.2304 MB versus 0.4608 MB in FP64, plus small separate FP64 matrices. This memory comparison covers the exchange table only. The residual check uses the original AO response. No excited-state gradients or photochemical dynamics were tested.
 
+## A five-state photoswitch example
+
+For [trans-azobenzene](results/photo-azobenzene.json) with 216 spherical AOs, CAM-B3LYP/6-31G(d) and grid level 2, a common native reference took 36.41 s. That shared step is excluded below. The dense exchange table had dimension 8064 and occupied 260.11 MB in FP32. The two-pair floor was 380.88 against a budget of 16. All three paths agreed on the C2h sequence Bg, Bu, Bu, Ag, Ag. The largest residual on the unmodified PySCF response was 4.73e-7 Hartree.
+
+| Method | Solve (s) | Including native residual check (s) | Max energy difference (eV) | Max oscillator-strength difference |
+|---|---:|---:|---:|---:|
+| Native | 825.45 | 842.43 | Reference | Reference |
+| Projected FP32 | 400.37 | 418.53 | 6.70e-8 | 2.21e-8 |
+| Projected with partial traces | 390.88 | 405.41 | 3.55e-8 | 4.71e-9 |
+
+The guarded response including validation was 2.04× faster than the native solver alone. Including the additional check in both paths gives 2.08×. Most time savings are already present with plain projection. The additional 13 s difference between the projected variants on this single run is insufficient to claim a speed advantage for the trace split. The observed precision gain is clearer. The five roots were matched by overlap, with the same order in every method.
+
 ## Gas-phase optical measurements and theory
 
 The lowest singlet of [acrolein](results/photo-acrolein.json) was a weak transition at 3.81916 eV with oscillator strength 4.48e-5. [Aidas et al., §III A](https://research.vu.nl/ws/portalfiles/portal/2615603/234274.pdf#page=5) measured the n→π* absorption maximum at 3.69 eV in the vapor and 3.94 eV in water. Our gas-phase result is 0.129 eV above the vapor peak. The first listed neutral singlet in [QUESTDB](https://github.com/pfloos/QUESTDB/blob/221f3648576670b80a547c2aafa98cfdec62d35d/data/json/MAIN/acrolein.json) has a theoretical best estimate of 3.723 eV. The comparison uses a plausible lowest weak-band assignment. The fixed-nuclei calculation omits vibrational line shapes and solvent effects. Neither reference should be used as a numerical convergence target for CAM-B3LYP/6-31G(d) TDA.
+
+For the centered trans-azobenzene example, the lowest Bg state was dark at 2.853 eV. The first bright Bu state was at 4.375 eV with length-gauge oscillator strength 1.044. [Gas-phase EELS, Table 1](https://homeweb.unifr.ch/allanm/pub/ma/pictures_etc/papers/azobenzene_PCCP_2011.pdf#page=5) places the corresponding assigned bands at 2.78 and 4.10 eV, offsets of approximately +0.073 and +0.275 eV in this calculation. The paper discusses overlap and ambiguity in assigning the 3.91 and 4.10 eV features. The first listed Bg and Bu theoretical best estimates in [QUESTDB](https://github.com/pfloos/QUESTDB/blob/221f3648576670b80a547c2aafa98cfdec62d35d/data/json/CHROM/azobenzene.json) are 2.871 and 4.231 eV. A common symmetry and a strong transition aid interpretation. Neither uniquely identifies an experimental peak.
