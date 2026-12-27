@@ -138,6 +138,12 @@ python summarize.py check-pair
 
 比较取向、吸附或结合时要计算各项之差。单个总能量匹配并不能保证结合能符合实验。建议对关键构型至少检查电荷、偶极矩、能隙和更紧的原生解，并单独评估基组、网格、色散、基组重叠误差和环境。
 
+### 怎么判断化学结论受不受影响
+
+水杨醛的羟基从朝内转到朝外，原生算法给出能量上升 13.95262 kcal/mol，偶极矩的大小增加 0.986909 D。加速版对这两个变化量的偏差分别是 2.78e-9 kcal/mol 和 4.20e-5 D。这个构象能差还包含其他取向效应。甜菜碱与乙酸钠两例则可分别检查两性离子和离子对，具体见[原始电荷变化](RESULTS.md)。
+
+堆叠苯二聚体在 PBE0/def2-SVP 下，未校正的相互作用能为 +0.1815 kcal/mol。加上两体 D3(BJ) 色散贡献为 −3.8421，再做反平衡校正为 −2.7018。最后一项的算法间差值仅 2.74e-8 kcal/mol。[Shi 等人的两组理论估计](https://arxiv.org/pdf/2412.16405#page=53)分别是 −2.70、−2.33。求解器重现同一近似的精度和选定物理近似的精度需要分别判断。
+
 ## 四、激发态与 Python 接口
 
 ~~~bash
@@ -156,6 +162,25 @@ mol = gto.M(atom="examples/toluene.xyz", basis="def2-svp", spin=0, verbose=0)
 info, density = solve(mol, xc="PBE0", method="delta", target="df", level=3)
 print(info["energy"], info["grad"], info["accepted"], density.shape)
 ~~~
+
+固定轨道的 TDA 也可以直接从 Python 调用。下面用小分子的原生密度拟合解作为共同参考。
+
+~~~python
+from pyscf import dft, gto, lib
+from deltak.tda import roots
+
+lib.num_threads(1)
+mol = gto.M(atom="examples/formaldehyde.xyz", basis="def2-svp", verbose=0)
+mf = dft.RKS(mol, xc="CAM-B3LYP").density_fit()
+mf.grids.level = 2
+mf.small_rho_cutoff = 0
+mf.conv_tol, mf.conv_tol_grad = 1e-11, 1e-7
+mf.kernel()
+result, vectors = roots(mf, mode="adaptive", nstates=3, tol=5e-7)
+print(result["eV"], result["oscillator"], result["residual_Eh"])
+~~~
+
+`fp64` 和 `fp32` 保存整张占据–虚轨道交换表。`scalar` 只把平均对角值留在双精度。`witness` 达到筛选阈值后把两侧偏迹留在双精度。`adaptive` 还会依据余表量化误差界选择单、双精度。单精度整表约需 4 × (占据轨道数 × 空轨道数)² 字节，还要另备工作内存。丙烯醛同一根的算法间差异约为千万分之一 eV 或更低，而最低弱跃迁 3.819 eV 与[气相实测吸收峰 3.69 eV](https://research.vu.nl/ws/portalfiles/portal/2615603/234274.pdf#page=5)仍相差约 0.13 eV。
 
 每次更改几何、基组、交换核或体系都需要新缓存。请勿跨任务共享可变的 `DeltaK` 实例。程序没有实现解析核梯度、周期固体或开壳层求解。
 

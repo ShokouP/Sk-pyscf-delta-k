@@ -43,6 +43,16 @@ The following values are in kcal/mol at frozen dimer geometries. Each monomer us
 
 For the [benzene stack in the full dimer basis](results/cp-s66-2.json), the Boys–Bernardi shift was +1.1403 kcal/mol. The counterpoise-corrected PBE0 value was +1.3218, and adding the same two-body D3(BJ) contribution gave −2.7018. The two solvers differed by 2.74e-8. This example shows both a sign change on adding dispersion and a large basis-set effect. A closer result for this one case does not validate the method for other stacks.
 
+The more recent [Shi et al. benchmark](https://doi.org/10.1063/5.0254021) gives two distinct high-level comparisons on these systems. The [supplementary table](https://arxiv.org/pdf/2412.16405#page=53) reports energies in kcal/mol, with the CCSD(T) uncertainties summarizing variation across three literature estimates. These values use the same interaction-energy sign convention.
+
+| S66 system | Compiled CCSD(T) | Fixed-node diffusion Monte Carlo |
+|---|---:|---:|
+| 17 | −17.42 ± 0.02 | −17.79 ± 0.10 |
+| 24 | −2.70 ± 0.02 | −2.33 ± 0.07 |
+| 26 | −9.71 ± 0.03 | −9.33 ± 0.08 |
+
+The apparent agreement of the small-basis CP plus D3(BJ) answer for benzene with the rounded CCSD(T) estimate is much closer than the spread between reference methods. Error cancellation is a plausible explanation. The numerical tests of the exchange solver cannot resolve that disagreement.
+
 ## Functional dependence
 
 The [CAM-B3LYP](results/functionals-1.json) and [PBE0](results/functionals-4.json) iodobenzene tests used the def2-SVP basis and its scalar iodine ECP. The ratios were 1.51 and 1.58. Both omit spin–orbit coupling. For p-nitroaniline [ωB97X](results/functionals-2.json) gave 1.69, whereas [M06-2X](results/functionals-3.json) used the native fallback and gave just 1.04. For the latter, the post-correction gradient was still 8.59e-4, above the 1e-5 acceptance threshold.
