@@ -1,0 +1,175 @@
+# Sk-pyscf-delta-k 中文使用说明
+
+[英文入口](README.md) · [实测数据](RESULTS.md) · [复现步骤](BENCHMARKS.md) · [推导与边界](THEORY.md) · [先例与数据许可](REFERENCES.md) · [MIT 许可证](LICENSE)
+
+这个项目给 PySCF 增加了一个实数闭壳层分子杂化 DFT 求解器，还提供固定轨道上的单重态 TDA 垂直激发计算。给出核坐标后，可以得到单点总能量、密度矩阵、轨道梯度、回退状态和分段耗时。需要比较分子取向、氢键或离子对时，可以直接对同一输入再跑一次原生 PySCF。
+
+## 先看实测
+
+下表全用 PBE0 与密度拟合。时间包含建分子、积分、试算、目标网格检查和必要回退。以一条 CPU 线程运行，按中位秒数计算加速比。咖啡因采用 def2-SVP 和 3 级网格，每法预热一次后交错跑三次。后三行采用 6-31G(d) 和 2 级网格，每法跑两次，交换先后顺序。
+
+| 分子 | AO 数 | 原生秒数 | 增量秒数 | 加速比 | 最大总能量差，Hartree |
+|---|---:|---:|---:|---:|---:|
+| [咖啡因](results/core-4.json) | 246 | 41.54 | 20.72 | 2.00 倍 | 2.14e-11 |
+| [雌二醇](results/large-1.json) | 328 | 85.39 | 55.98 | 1.53 倍 | 4.55e-12 |
+| [士的宁](results/large-2.json) | 394 | 158.16 | 92.39 | 1.71 倍 | 1.82e-12 |
+| [河豚毒素](results/large-3.json) | 342 | 102.35 | 60.05 | 1.70 倍 | 1.09e-11 |
+
+表中的差值只回答同一计算目标的数值复现问题。咖啡因只换网格时用时 29.49 秒，继续启用混合精度增量后用时 20.72 秒。只回放相同密度的 K，原生、单精度重建、基础增量分别耗时 11.63、5.91、3.95 秒。这个局部倍率不能直接用于整次自洽计算。
+
+算术张量几何在可选试验中决定哪些迹分量值得保护。默认基态结果来自网格校正、混合精度及增量更新。逐原子保护在甲苯、咖啡因上都增加了耗时。甲醛和丙烯醛的激发能受益于偏迹拆分，简单的标量修正有时也有效。参见[对照与局限](FINDINGS.md)。
+
+## 一、安装和第一次运行
+
+建议从全新的 64 位 CPython 3.12 环境开始。先确认目标平台可以安装 PySCF。开发时使用了 Windows、Python 3.12.10 和 PySCF 2.15.1。程序依赖 PySCF 的内部接口，换版本后先跑测试。
+
+~~~bash
+git clone https://github.com/ShokouP/Sk-pyscf-delta-k.git
+cd Sk-pyscf-delta-k
+python -m venv .venv
+~~~
+
+Windows PowerShell 用 `.\.venv\Scripts\Activate.ps1` 激活环境。如果当前终端不允许执行激活脚本，可以直接用 `.\.venv\Scripts\python.exe` 替换下文的 `python`。Linux 和 macOS 用 `source .venv/bin/activate`。
+
+~~~bash
+python -m pip install --upgrade pip
+python -m pip install .
+python -m deltak examples/water.xyz --compare
+python -m unittest discover -s tests -v
+~~~
+
+需要复现本仓库的依赖组合时，先用 `python -m pip install -r requirements-tested.txt` 安装记录的版本。要修改代码并立即使用，选 `python -m pip install -e .`。需要检查分子立体化学、重新生成部分结构或计算额外的 D3(BJ) 色散修正时，用 `python -m pip install ".[geometries,dispersion]"`。普通单点计算不依赖这两个扩展包。
+
+## 二、输入自己的分子
+
+把坐标保存为 XYZ 文件，第一行是原子数，第二行是注释，后面每行依次写元素和三个笛卡尔坐标，单位为 Å。程序只读取核坐标，形式电荷和键级不会从注释里自动导入。净电荷必须通过 `--charge` 指定，默认 0。只有双占闭壳层单重态且至少有一个空轨道的分子适用。
+
+~~~text
+3
+water
+O   0.000  0.000  0.000
+H   0.000 -0.757  0.587
+H   0.000  0.757  0.587
+~~~
+
+先查看内存需求，再算能量和原生误差。输出文件必须是新文件，父目录需要存在。
+
+~~~bash
+python -m deltak examples/caffeine.xyz --estimate
+python -m deltak examples/caffeine.xyz --xc PBE0 --basis def2-svp --method delta --compare --out caffeine.json --save caffeine.npy
+python -m deltak examples/naphthalene.xyz --target eri --basis def2-svp --compare
+python -m deltak examples/iodobenzene.xyz --xc CAM-B3LYP --basis def2-svp --ecp I=def2-svp --compare
+python -m deltak examples/betaine.xyz --method witness --compare
+python -m deltak examples/toluene.xyz --method collective --screen-error 0.01 --compare
+python -m deltak --help
+~~~
+
+### 怎么选算法
+
+| 参数 | 用途 |
+|---|---|
+| `--target df` | 默认选项。目标和对照都使用密度拟合的库仑、交换矩阵。混合泛函里的精确交换项仍有 RI/DF 拟合误差。 |
+| `--target eri` | 在细网格上计算常规四中心库仑和交换积分。中间试算仍可用密度拟合。 |
+| `--method native` | 全程目标网格、原生 J/K，使用相同的最终轨道梯度和能隙检查。 |
+| `--method grid` | 仅启用粗细网格能量和势匹配，保留原生双精度 J/K。 |
+| `--method mixed` | 粗网格用单精度重建 K，完全相同的已表示密度可以复用。 |
+| `--method delta` | 默认策略。变化大或更新秩太高时重建，小变化分正负谱更新，未表示的尾项留到下一步。 |
+| `--method witness` | 实验选项。用算术张量几何的两对共享指标相关界筛选原子块，对选中的方向保留投影响应。 |
+| `--method all_traces` | 跳过筛选，保留所有原子的迹方向，供对照。 |
+| `--method one_trace` | 用全分子权重迹作单通道筛选。命中时只保留这一条通道。 |
+| `--method collective` | 在单通道上加入受约束的余项估计，保持两侧加权偏迹。 |
+| `--screen-error 0.10` | 基态几何筛选假定的相对块误差。可用 `0.01` 试更严格的假设。该值不控制能量误差。 |
+
+纯 PBE 没有需要这套程序加速的 HF 精确交换项。支持 PBE0、B3LYP、M06-2X、CAM-B3LYP 和 WB97X。后两种需要分别计算全程和长程交换。碘苯例子里的标量有效芯势替代碘的 28 个内层电子，未加入自旋轨道耦合。不能据此推断重原子的精细能级、系间窜越或光解分支。
+
+### 精度和内存
+
+| 参数及默认值 | 含义 |
+|---|---|
+| `--level 3 --cheap 0` | 目标网格和试算网格。须满足 0 ≤ cheap < level ≤ 9。 |
+| `--grad 1e-5` | 终点原生轨道梯度范数阈值。这里的梯度针对电子轨道旋转。 |
+| `--defect 1e-7` | 粗细模型校正后的能量缺陷上限，单位 Hartree。 |
+| `--tail 8e-5` | 正交坐标中的密度余项范数，取值从 0 到 0.2，右端不含。松收敛阶段使用五倍值。实验筛选策略还有至多四倍的自适应系数。 |
+| `--steps 2` | 最多两次校正求解，可设为 1 至 6。失败后运行完整原生细网格迭代。 |
+| `--memory 850 --cap-mb 384` | 前者给 PySCF 软内存预算，后者限制额外展开的单精度积分缓存总量，单位十进制 MB。两者均不能限制进程总占用。 |
+| `--auxbasis` | 手动选择 JK 拟合辅助基组。默认由 PySCF 选择。 |
+| `--threads 1` | 命令行设置的 BLAS 和 OpenMP 线程数。 |
+
+对硝基苯胺的 M06-2X/def2-SVP 测试在默认两次校正后回退。单次试验把上限改成 `--steps 5` 后达到约 1.12 倍，而把试算网格加密成 `--cheap 1` 后约为 0.87 倍。比较不同设置时要固定目标网格。
+
+减小尾项容差通常会增加工作量。设成 0 仍会保留单精度运算。要求目标算符完全用原生路径时选 `--method native`。如果只想去掉 RI 目标近似，选 `--target eri`。基组名称含星号或括号时建议加引号。
+
+### 怎么读结果
+
+- `energy` 是包含核排斥项的总能量，单位 Hartree。`grad` 是轨道梯度范数。`gap` 是占据与空轨道两个 Fock 对角块的边界特征值之差。
+- `frozen_fock.projector_F` 和 `sin_theta_max` 估计固定当前 Fock 矩阵再对角化一次的占据投影差、最大主角正弦的上界。`linear_drop_Eh` 对应这个固定算符上线性目标的最大下降量。三者均按精确算术公式用浮点数求值，不能用作自洽总能量误差上限。
+- `accepted=matched` 表示通过目标网格原生检查，`fallback` 表示最后使用了原生迭代，`native` 表示主动选择原生。若原生也无法通过，程序会报错。
+- `disabled_reason` 或 `lr_disabled_reason` 非空时，对应通道因内存或积分格式限制使用原生计算。要先检查实际运行路径，再解释加速比。
+- `update_counts` 记录重建、低秩更新、余项预测、复用和高精度刷新次数。`steps` 给出每一步的秩、余项范数和用时。长程通道另有记录。
+- `--compare` 额外输出 `comparison`。其中 `delta_E_Eh` 是本次减原生的能量差，`delta_P_F` 是正交基中单自旋投影矩阵差的 Frobenius 范数，`delta_dipole_D` 是偶极矩向量差的模，`delta_lowdin_e` 是逐原子的 Löwdin 电荷差。
+- `--save` 保存的矩阵用 `numpy.load("caffeine.npy", allow_pickle=False)` 读取。它按 PySCF 的 AO 顺序自旋求和，电子数为 `trace(S @ D)`。
+- `wall_s` 包含建分子和第一次求解，另做的原生对照、文件输出与解释器启动不计入。正式比较用交错计时，避免只看一轮。
+
+## 三、大分子与次级相互作用
+
+下面的下载命令会联网。数据单独存在 `inputs`。不运行下载器时，常规计算只使用本机文件。默认拒绝覆盖已有数据。
+
+~~~bash
+python examples/public_inputs.py inputs estradiol strychnine tetrodotoxin --validate
+python -m deltak inputs/strychnine.xyz --basis "6-31g*" --estimate
+python -m deltak inputs/estradiol.xyz --basis "6-31g*" --level 2 --memory 3200 --cap-mb 1500 --compare
+python -m deltak examples/salicylaldehyde-in.xyz --compare
+python -m deltak examples/salicylaldehyde-out.xyz --compare
+python -m deltak examples/sodium-acetate.xyz --compare
+python examples/s66.py inputs
+python -m deltak inputs/s66-24.xyz --memory 1450 --cap-mb 520 --level 2 --compare
+~~~
+
+大分子文件采用 PubChem 单一构型。请分别确认构型、质子化状态、溶剂和总电荷是否符合研究问题。这里取到的三个大分子记录均未含非零形式电荷。甜菜碱结构中有正负形式电荷，乙酸钠是固定接触离子对。水杨醛的两次计算只翻转羟基，差值含其他取向效应。S66 的 17、24、26 号分别是氢键尿嘧啶二聚体、堆叠苯二聚体和堆叠尿嘧啶二聚体。
+
+要从二聚体总能量算结合能，可直接用上一步下载的 S66 第 24 号坐标。依次运行二聚体、两个单体和带对方基函数的两个单体。这一组命令需要额外安装 `dftd3`。如不计算 D3(BJ)，在第二条命令后加 `--no-d3`。
+
+~~~bash
+python bench.py --suite s66 --index 2 --data-dir inputs --pair --out check-pair --repeat 1 --warmup 0 --level 2 --memory 1450 --cap-mb 520
+python interactions.py check-pair/s66-2.json --data-dir inputs --out check-pair
+python counterpoise.py check-pair/s66-2.json --data-dir inputs --out check-pair
+python summarize.py check-pair
+~~~
+
+比较取向、吸附或结合时要计算各项之差。单个总能量匹配并不能保证结合能符合实验。建议对关键构型至少检查电荷、偶极矩、能隙和更紧的原生解，并单独评估基组、网格、色散、基组重叠误差和环境。
+
+## 四、激发态与 Python 接口
+
+~~~bash
+python photo.py formaldehyde --data-dir examples --basis def2-svp --xc CAM-B3LYP --states 3 --fp64 --adaptive --out runs
+python examples/public_inputs.py inputs acrolein nitroaniline azobenzene
+python photo.py acrolein nitroaniline --data-dir inputs --xc CAM-B3LYP --states 3 --out runs
+~~~
+
+激发态路径对同一组收敛轨道求单重态 Tamm–Dancoff 近似的垂直激发能和长度规范振子强度。比较时按激发向量重叠匹配，并用原生响应算符重新检查残差。近简并时优先检查子空间重叠。该路径与基态加速分开计时。它没有验证非绝热动力学、锥形交叉、跃迁速率或光反应产率。
+
+~~~python
+from pyscf import gto
+from deltak import solve
+
+mol = gto.M(atom="examples/toluene.xyz", basis="def2-svp", spin=0, verbose=0)
+info, density = solve(mol, xc="PBE0", method="delta", target="df", level=3)
+print(info["energy"], info["grad"], info["accepted"], density.shape)
+~~~
+
+每次更改几何、基组、交换核或体系都需要新缓存。请勿跨任务共享可变的 `DeltaK` 实例。程序没有实现解析核梯度、周期固体或开壳层求解。
+
+## 五、遇到问题时
+
+| 现象 | 处理 |
+|---|---|
+| 没有匹配的 PySCF 安装包 | 先在新的 64 位 CPython 3.12 环境中确认能单独安装 PySCF，再安装本项目。更改 PySCF 大版本后请跑完单元测试。 |
+| 找不到辅助基组或 ECP | 检查基组、元素与 ECP 的实际对应关系。可用 `--auxbasis` 明确指定拟合基组。不同算法的对照必须使用相同设置。 |
+| 内存不够，或者 `disabled_reason` 非空 | 用 `--estimate` 估算。若无法留出工作空间，可减小 `--cap-mb` 让该通道用原生 J/K。更换基组会改变数值目标。 |
+| 出现 `fallback` | 先读 `stages` 中的 `fine_grad`、`fine_gap` 和 `defect`。回退后的能量仍要通过原生终点检查，回退的耗时已计入结果。 |
+| 原生也无法通过验收 | 检查总电荷、闭壳层假设、坐标单位和基组线性相关，必要时在 PySCF 里检查占据、初猜和稳定性。不要仅为了通过而放松阈值。 |
+| 结果文件已经存在 | 更换输出文件或新建结果目录。脚本拒绝覆盖上一次的原始读数。 |
+
+## 六、复现与许可
+
+[实测表](RESULTS.md)链接到每项原始 JSON。[复现说明](BENCHMARKS.md)给出运行顺序、依赖、计算参数和不确定性。[数学说明](THEORY.md)区分精确算术恒等式、依赖谱定理的结论和启发式实现。源码采用 [MIT 许可证](LICENSE)。第三方程序和数据沿用各自许可，见[出处与使用范围](REFERENCES.md)。

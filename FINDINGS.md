@@ -1,0 +1,67 @@
+# What the numerical comparisons establish
+
+[Measurements and raw files](RESULTS.md) · [Run the comparisons](BENCHMARKS.md) · [Mathematics](THEORY.md) · [Sources](REFERENCES.md)
+
+All times below are local CPU measurements in seconds. The common comparison is to PySCF at the same numerical target. The three larger molecules have two runs per method, the five core molecules have three, and the contact and functional variants have one. One run cannot establish a reliable speed advantage. The calculations concern fixed geometries and specified neutral electronic states.
+
+## How much comes from K?
+
+[Caffeine](results/core-4.json) took 41.54 s natively, 29.49 s with the two-grid correction and native J/K, and 20.72 s with the incremental solver. Relative to the grid control the latter improves elapsed time by a factor of 1.42. The two full calculations may take different trajectories. The [K replay](results/k-global-core-4.json) separates that effect by holding all the densities fixed. Preparing the cache and refreshing K at fine checkpoints are included.
+
+| K replay | Runs | Native | Exact reuse | FP32 rebuild | Delta | Atom trace |
+|---|---:|---:|---:|---:|---:|---:|
+| [Toluene](results/k-core-1.json) | 7 | 0.976 | 0.795 | 0.543 | 0.401 | 0.458 |
+| [Caffeine](results/k-global-core-4.json) | 2 | 11.626 | 10.021 | 5.905 | 3.950 | 4.353 |
+
+An untagged native contraction of the dense signed difference took 3.73 s on toluene. Comparing only with that implementation would overstate the gain. The default comparison keeps the native route that accepts occupied orbitals. Relative to that reference, the two delta K speedups were 2.44× and 2.94×. Restricting the measurement to changing densities outside the initial guess and fine checks gives larger ratios but excludes setup.
+
+The maximum intermediate relative Frobenius errors of delta K were 5.61e-6 and 4.16e-6. Fine refreshes agreed within 4e-14 in absolute Frobenius norm. A trial exchange-energy error of order 1e-5 Hartree and a final SCF energy difference of order 1e-11 Hartree can coexist because the accepted energy is freshly evaluated on the target model.
+
+## Do the larger systems keep the same electronic distribution?
+
+| Input | Paired speedups | Max ΔP (F) | Max Δμ (D) | Max absolute Δq (e) | Expanded K cache (MB) |
+|---|---|---:|---:|---:|---:|
+| [Estradiol](results/large-1.json) | 1.54, 1.51 | 2.30e-6 | 1.27e-5 | 1.35e-6 | 840 |
+| [Strychnine](results/large-2.json) | 1.72, 1.70 | 1.55e-6 | 1.27e-5 | 8.79e-7 | 1401 |
+| [Tetrodotoxin](results/large-3.json) | 1.65, 1.76 | 2.77e-6 | 3.07e-5 | 1.98e-6 | 903 |
+
+Each entry uses one fixed PubChem conformer, no solvent and no formal charges in the input record. Different protonation states can have different properties. Atomic charges here use the Löwdin population convention and are not observables. The cache column excludes the original DF factors, other arrays and runtime overhead.
+
+## Hydrogen bonding, charge separation and stacking
+
+Rotating the hydroxyl in salicylaldehyde from [inward](results/contacts-1.json) to [outward](results/contacts-2.json) with the same backbone changed the energy by approximately +13.95262 kcal/mol at PBE0/def2-SVP. Taking the difference again between solvers gave about −2.8e-9 kcal/mol. The rotation also changes steric and electrostatic contributions. This is a conformational difference and cannot be interpreted as a pure hydrogen-bond energy.
+
+[Zwitterionic betaine](results/contacts-3.json) and a [sodium acetate contact pair](results/contacts-4.json) gave speed ratios of 1.71 and 1.43. Across those and the two salicylaldehydes the largest atomic charge change was 4.23e-6 e, and the largest dipole change was 4.81e-5 D. Neither a dissolved electrolyte nor an ionic crystal is represented by these isolated molecules.
+
+The following values are in kcal/mol at frozen dimer geometries. Each monomer uses its own basis in the first two energy columns. The last column gives the original **theoretical** S66 values from the [pinned data](https://github.com/psi4/psi4/blob/aa0f3f839a19a84f8ddb1a5ad4937191984faa28/psi4/share/psi4/databases/S66.py#L102-L111). The [source notes](REFERENCES.md) distinguish that version from subsequent revisions.
+
+| Geometry | PBE0/def2-SVP | With D3(BJ) | Delta minus native | Original S66 |
+|---|---:|---:|---:|---:|
+| [17, hydrogen-bonded uracil pair](results/interaction-s66-1.json) | −19.843 | −21.954 | +2.21e-9 | −17.182 |
+| [24, benzene stack](results/interaction-s66-2.json) | +0.181 | −3.842 | +2.28e-8 | −2.822 |
+| [26, uracil stack](results/interaction-s66-3.json) | −5.949 | −12.020 | +2.44e-8 | −9.829 |
+
+For the [benzene stack in the full dimer basis](results/cp-s66-2.json), the Boys–Bernardi shift was +1.1403 kcal/mol. The counterpoise-corrected PBE0 value was +1.3218, and adding the same two-body D3(BJ) contribution gave −2.7018. The two solvers differed by 2.74e-8. This example shows both a sign change on adding dispersion and a large basis-set effect. A closer result for this one case does not validate the method for other stacks.
+
+## Functional dependence
+
+The [CAM-B3LYP](results/functionals-1.json) and [PBE0](results/functionals-4.json) iodobenzene tests used the def2-SVP basis and its scalar iodine ECP. The ratios were 1.51 and 1.58. Both omit spin–orbit coupling. For p-nitroaniline [ωB97X](results/functionals-2.json) gave 1.69, whereas [M06-2X](results/functionals-3.json) used the native fallback and gave just 1.04. For the latter, the post-correction gradient was still 8.59e-4, above the 1e-5 acceptance threshold.
+
+Two follow-ups illustrate the trade-off. [Raising the trial grid level](results/m06grid-1.json) removed the fallback but took 29.32 s versus 25.51 s natively. [Allowing up to five correction steps](results/m06more-1.json) on the original coarse grid took 24.43 s versus 27.32 s natively. The latter speed ratio of 1.12 is exploratory. Grid costs and the number of iterations can dominate a faster exchange contraction.
+
+## What the arithmetic tensor geometry screen added
+
+The screen uses a conditional obstruction to representing an entire integral block with a small network budget. A trigger selects a structured component to keep. The default ground-state algorithm is independent of the screen. The numerical effect of the chosen component is a separate question from the network bound.
+
+On toluene and caffeine the atom-wise screen selected all atoms. It cost more than delta in both K replays. A global trace test with the original hypothetical relative block error of 0.10 selected no channels. At [0.01 on toluene](results/k-global-eps0.01-core-1.json) it selected one. The trial density tolerance also changed, so a [fixed-truncation replay](results/k-global-fixed-eps0.01-core-1.json) compared identical ranks and residual norms. The atom-trace variant reduced the largest relative K error from 5.61e-6 to 4.09e-6, taking 0.501 s versus 0.415 s. The collective variant reached 5.51e-6 in 0.446 s. Neither improved both accuracy and time.
+
+For singlet TDA, the implementation stores a projected exchange table in FP32 and can preserve two partial traces in FP64. Every row below compares the first three roots against unmodified PySCF on the same orbitals with CAM-B3LYP. The control with one scalar removes only the mean diagonal. All errors are maximum absolute energy differences in eV.
+
+| Input | Plain FP32 | Scalar | Two partial traces |
+|---|---:|---:|---:|
+| [Formaldehyde, def2-SVP](results/photo-control-formaldehyde.json) | 1.63e-7 | 1.00e-7 | 3.14e-8 |
+| [Acrolein, 6-31G(d)](results/photo-control-acrolein.json) | 2.88e-7 | 6.93e-9 | 1.25e-8 |
+
+The partial-trace split lowered the energy discrepancy by factors of 5.2 and 22.9 relative to plain FP32. The scalar control did better on acrolein for this particular metric. Its two-trace control also increased the maximum oscillator-strength discrepancy from 9.29e-10 to 7.75e-9 relative to plain FP32. Time differences among those FP32 variants were small and changed sign between runs. The experiment supports a representation choice, with no demonstrated speed benefit specific to running the screen. The algebra of trace projection itself uses ordinary linear algebra.
+
+The [formaldehyde double-precision control](results/photo-formaldehyde.json) reproduced the native excitation energies to 7.82e-14 eV. Its adaptive variant accepted FP32 storage of the residual at a relative table budget of 3e-8. The dense residual took 0.2304 MB versus 0.4608 MB in FP64, plus small separate FP64 matrices. This memory comparison covers the exchange table only. The residual check uses the original AO response. No excited-state gradients or photochemical dynamics were tested.

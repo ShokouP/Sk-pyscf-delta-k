@@ -1,0 +1,1114 @@
+{
+  "environment": {
+    "deltak": "0.1.0",
+    "python": "3.12.10",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "threads": 1,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 1
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "name": "formaldehyde",
+  "xyz_sha256": "5b459bfa9877f27319dbd50e3ba125d3e3b06c3dd6cb3a47ce8b9700babac0c4",
+  "nao": 38,
+  "basis": "def2-svp",
+  "xc": "CAM-B3LYP",
+  "level": 2,
+  "memory": 1600,
+  "nstates": 3,
+  "cap_mb": 384.0,
+  "scf_E_Eh": -114.36421278944358,
+  "scf_s": 0.6450493000011193,
+  "repeat": 3,
+  "warmup": 0,
+  "summary": {
+    "native": {
+      "solve_s": 4.121663799996895,
+      "total_s": 4.311400699996739,
+      "max_abs_error_eV": 0.0,
+      "max_abs_error_f": 0.0,
+      "min_overlap": 0.9999999999999992,
+      "max_residual_Eh": 1.419359956862845e-07,
+      "all_same_order": true,
+      "vs_native_checked": 1.0,
+      "vs_native_without_extra_check": 0.9559918195495059
+    },
+    "fp64": {
+      "solve_s": 3.8612630999996327,
+      "total_s": 4.045164499999373,
+      "max_abs_error_eV": 7.815970093361102e-14,
+      "max_abs_error_f": 6.897694221352779e-16,
+      "min_overlap": 0.9999999999999991,
+      "max_residual_Eh": 1.4193599541314134e-07,
+      "all_same_order": true,
+      "vs_native_checked": 1.0658159142841797,
+      "vs_native_without_extra_check": 1.018911295201353
+    },
+    "fp32": {
+      "solve_s": 3.6871728999976767,
+      "total_s": 3.8802780999976676,
+      "max_abs_error_eV": 1.6315495621199716e-07,
+      "max_abs_error_f": 3.5030604805807997e-09,
+      "min_overlap": 0.9999999999999944,
+      "max_residual_Eh": 1.4397027691701055e-07,
+      "all_same_order": true,
+      "vs_native_checked": 1.1111061086058058,
+      "vs_native_without_extra_check": 1.0622083504786353
+    },
+    "witness": {
+      "solve_s": 3.6295227999944473,
+      "total_s": 3.8188854999971227,
+      "max_abs_error_eV": 3.1356718110941983e-08,
+      "max_abs_error_f": 1.0400802719079394e-09,
+      "min_overlap": 0.9999999999999988,
+      "max_residual_Eh": 1.4186332029118806e-07,
+      "all_same_order": true,
+      "vs_native_checked": 1.1289683076384425,
+      "vs_native_without_extra_check": 1.0792844666330008
+    },
+    "adaptive": {
+      "solve_s": 3.6805518999972264,
+      "total_s": 3.881609299998672,
+      "max_abs_error_eV": 3.1356718110941983e-08,
+      "max_abs_error_f": 1.0400802719079394e-09,
+      "min_overlap": 0.9999999999999988,
+      "max_residual_Eh": 1.4186332029118806e-07,
+      "all_same_order": true,
+      "vs_native_checked": 1.11072505416715,
+      "vs_native_without_extra_check": 1.0618440655524772
+    }
+  },
+  "rows": [
+    {
+      "mode": "native",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243738841762,
+        8.684403473257564,
+        10.001918934360932
+      ],
+      "oscillator": [
+        2.0366516585634823e-30,
+        0.16888910273017424,
+        0.0004952795442305939
+      ],
+      "solve_s": 4.05165549999947,
+      "tol": 5e-07,
+      "residual_Eh": [
+        1.0804820530348619e-08,
+        6.17256224530232e-09,
+        1.419359956862845e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 4.249582699994789,
+      "run": 0,
+      "position": 0,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999992,
+        1.0000000000000042,
+        0.9999999999999993
+      ],
+      "subspace_min_cosine": 0.9999999999999992,
+      "sorted_delta_eV": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matched_delta_eV": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matched_delta_oscillator": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "fp64",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243738841762,
+        8.684403473257612,
+        10.00191893436101
+      ],
+      "oscillator": [
+        2.079061235324722e-30,
+        0.16888910273017393,
+        0.0004952795442312837
+      ],
+      "solve_s": 3.8612630999996327,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.4608,
+      "storage_dtype": "float64",
+      "fp32_envelope_F": 2.0532909187875125e-07,
+      "table_rtol": null,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": false,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 3.4448505255336554,
+      "storage_error_F": 0.0,
+      "precompute_s": 0.005292300003929995,
+      "residual_Eh": [
+        1.0804820529194142e-08,
+        6.172561919005674e-09,
+        1.4193599541314134e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 4.045164499999373,
+      "run": 0,
+      "position": 1,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999991,
+        1.0000000000000016,
+        1.0
+      ],
+      "subspace_min_cosine": 0.9999999999999991,
+      "sorted_delta_eV": [
+        0.0,
+        4.796163466380676e-14,
+        7.815970093361102e-14
+      ],
+      "matched_delta_eV": [
+        0.0,
+        4.796163466380676e-14,
+        7.815970093361102e-14
+      ],
+      "matched_delta_oscillator": [
+        4.240957676123959e-32,
+        -3.0531133177191805e-16,
+        6.897694221352779e-16
+      ]
+    },
+    {
+      "mode": "fp32",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243769270359,
+        8.684403310102608,
+        10.001918930098107
+      ],
+      "oscillator": [
+        2.0728511044792835e-30,
+        0.16888909922711376,
+        0.0004952774059674693
+      ],
+      "solve_s": 3.638770300000033,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.2304,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 2.0532909187875125e-07,
+      "table_rtol": null,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": false,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 3.4448505255336554,
+      "storage_error_F": 8.080352203389601e-08,
+      "precompute_s": 0.004348399997979868,
+      "residual_Eh": [
+        1.0744712069308137e-08,
+        8.923203378219024e-09,
+        1.4397027691701055e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 3.824275699997088,
+      "run": 0,
+      "position": 2,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999993,
+        1.000000000000002,
+        0.9999999999999944
+      ],
+      "subspace_min_cosine": 0.9999999999999944,
+      "sorted_delta_eV": [
+        3.0428596975440314e-08,
+        -1.6315495621199716e-07,
+        -4.262824759848627e-09
+      ],
+      "matched_delta_eV": [
+        3.0428596975440314e-08,
+        -1.6315495621199716e-07,
+        -4.262824759848627e-09
+      ],
+      "matched_delta_oscillator": [
+        3.619944591580124e-32,
+        -3.5030604805807997e-09,
+        -2.1382631246137304e-09
+      ]
+    },
+    {
+      "mode": "witness",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243737985643,
+        8.684403476580144,
+        10.001918903004213
+      ],
+      "oscillator": [
+        2.083128593914039e-30,
+        0.16888910169009397,
+        0.0004952791125305369
+      ],
+      "solve_s": 3.562951300002169,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.2304,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 4.112724187809778e-08,
+      "table_rtol": null,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": true,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 0.6900006204730921,
+      "storage_error_F": 1.7449076322013297e-08,
+      "precompute_s": 0.005764800000179093,
+      "residual_Eh": [
+        1.0722345473187112e-08,
+        6.254841419257296e-09,
+        1.4186332029118806e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 3.7488965000011376,
+      "run": 0,
+      "position": 3,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999988,
+        1.0000000000000018,
+        0.9999999999999992
+      ],
+      "subspace_min_cosine": 0.9999999999999988,
+      "sorted_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_oscillator": [
+        4.647693535055662e-32,
+        -1.0400802719079394e-09,
+        -4.317000569954016e-10
+      ]
+    },
+    {
+      "mode": "adaptive",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243737985643,
+        8.684403476580144,
+        10.001918903004213
+      ],
+      "oscillator": [
+        2.083128593914039e-30,
+        0.16888910169009397,
+        0.0004952791125305369
+      ],
+      "solve_s": 3.6805518999972264,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.2304,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 4.112724187809778e-08,
+      "table_rtol": 3e-08,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": true,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 0.6900006204730921,
+      "storage_error_F": 1.7449076322013297e-08,
+      "precompute_s": 0.003758799997740425,
+      "residual_Eh": [
+        1.0722345473187112e-08,
+        6.254841419257296e-09,
+        1.4186332029118806e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 3.881609299998672,
+      "run": 0,
+      "position": 4,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999988,
+        1.0000000000000018,
+        0.9999999999999992
+      ],
+      "subspace_min_cosine": 0.9999999999999988,
+      "sorted_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_oscillator": [
+        4.647693535055662e-32,
+        -1.0400802719079394e-09,
+        -4.317000569954016e-10
+      ]
+    },
+    {
+      "mode": "native",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243738841762,
+        8.684403473257564,
+        10.001918934360932
+      ],
+      "oscillator": [
+        2.0366516585634823e-30,
+        0.16888910273017424,
+        0.0004952795442305939
+      ],
+      "solve_s": 4.159015900004306,
+      "tol": 5e-07,
+      "residual_Eh": [
+        1.0804820530348619e-08,
+        6.17256224530232e-09,
+        1.419359956862845e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 4.3554174000018975,
+      "run": 1,
+      "position": 4,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999992,
+        1.0000000000000042,
+        0.9999999999999993
+      ],
+      "subspace_min_cosine": 0.9999999999999992,
+      "sorted_delta_eV": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matched_delta_eV": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matched_delta_oscillator": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "fp64",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243738841762,
+        8.684403473257612,
+        10.00191893436101
+      ],
+      "oscillator": [
+        2.079061235324722e-30,
+        0.16888910273017393,
+        0.0004952795442312837
+      ],
+      "solve_s": 3.7900296000007074,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.4608,
+      "storage_dtype": "float64",
+      "fp32_envelope_F": 2.0532909187875125e-07,
+      "table_rtol": null,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": false,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 3.4448505255336554,
+      "storage_error_F": 0.0,
+      "precompute_s": 0.004840499997953884,
+      "residual_Eh": [
+        1.0804820529194142e-08,
+        6.172561919005674e-09,
+        1.4193599541314134e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 3.987115099997027,
+      "run": 1,
+      "position": 0,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999991,
+        1.0000000000000016,
+        1.0
+      ],
+      "subspace_min_cosine": 0.9999999999999991,
+      "sorted_delta_eV": [
+        0.0,
+        4.796163466380676e-14,
+        7.815970093361102e-14
+      ],
+      "matched_delta_eV": [
+        0.0,
+        4.796163466380676e-14,
+        7.815970093361102e-14
+      ],
+      "matched_delta_oscillator": [
+        4.240957676123959e-32,
+        -3.0531133177191805e-16,
+        6.897694221352779e-16
+      ]
+    },
+    {
+      "mode": "fp32",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243769270359,
+        8.684403310102608,
+        10.001918930098107
+      ],
+      "oscillator": [
+        2.0728511044792835e-30,
+        0.16888909922711376,
+        0.0004952774059674693
+      ],
+      "solve_s": 3.6871728999976767,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.2304,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 2.0532909187875125e-07,
+      "table_rtol": null,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": false,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 3.4448505255336554,
+      "storage_error_F": 8.080352203389601e-08,
+      "precompute_s": 0.005287499996484257,
+      "residual_Eh": [
+        1.0744712069308137e-08,
+        8.923203378219024e-09,
+        1.4397027691701055e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 3.8802780999976676,
+      "run": 1,
+      "position": 1,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999993,
+        1.000000000000002,
+        0.9999999999999944
+      ],
+      "subspace_min_cosine": 0.9999999999999944,
+      "sorted_delta_eV": [
+        3.0428596975440314e-08,
+        -1.6315495621199716e-07,
+        -4.262824759848627e-09
+      ],
+      "matched_delta_eV": [
+        3.0428596975440314e-08,
+        -1.6315495621199716e-07,
+        -4.262824759848627e-09
+      ],
+      "matched_delta_oscillator": [
+        3.619944591580124e-32,
+        -3.5030604805807997e-09,
+        -2.1382631246137304e-09
+      ]
+    },
+    {
+      "mode": "witness",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243737985643,
+        8.684403476580144,
+        10.001918903004213
+      ],
+      "oscillator": [
+        2.083128593914039e-30,
+        0.16888910169009397,
+        0.0004952791125305369
+      ],
+      "solve_s": 3.6295227999944473,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.2304,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 4.112724187809778e-08,
+      "table_rtol": null,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": true,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 0.6900006204730921,
+      "storage_error_F": 1.7449076322013297e-08,
+      "precompute_s": 0.004441899996891152,
+      "residual_Eh": [
+        1.0722345473187112e-08,
+        6.254841419257296e-09,
+        1.4186332029118806e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 3.8188854999971227,
+      "run": 1,
+      "position": 2,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999988,
+        1.0000000000000018,
+        0.9999999999999992
+      ],
+      "subspace_min_cosine": 0.9999999999999988,
+      "sorted_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_oscillator": [
+        4.647693535055662e-32,
+        -1.0400802719079394e-09,
+        -4.317000569954016e-10
+      ]
+    },
+    {
+      "mode": "adaptive",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243737985643,
+        8.684403476580144,
+        10.001918903004213
+      ],
+      "oscillator": [
+        2.083128593914039e-30,
+        0.16888910169009397,
+        0.0004952791125305369
+      ],
+      "solve_s": 3.6891056000022218,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.2304,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 4.112724187809778e-08,
+      "table_rtol": 3e-08,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": true,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 0.6900006204730921,
+      "storage_error_F": 1.7449076322013297e-08,
+      "precompute_s": 0.004827300006581936,
+      "residual_Eh": [
+        1.0722345473187112e-08,
+        6.254841419257296e-09,
+        1.4186332029118806e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 3.8891883000032976,
+      "run": 1,
+      "position": 3,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999988,
+        1.0000000000000018,
+        0.9999999999999992
+      ],
+      "subspace_min_cosine": 0.9999999999999988,
+      "sorted_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_oscillator": [
+        4.647693535055662e-32,
+        -1.0400802719079394e-09,
+        -4.317000569954016e-10
+      ]
+    },
+    {
+      "mode": "native",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243738841762,
+        8.684403473257564,
+        10.001918934360932
+      ],
+      "oscillator": [
+        2.0366516585634823e-30,
+        0.16888910273017424,
+        0.0004952795442305939
+      ],
+      "solve_s": 4.121663799996895,
+      "tol": 5e-07,
+      "residual_Eh": [
+        1.0804820530348619e-08,
+        6.17256224530232e-09,
+        1.419359956862845e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 4.311400699996739,
+      "run": 2,
+      "position": 3,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999992,
+        1.0000000000000042,
+        0.9999999999999993
+      ],
+      "subspace_min_cosine": 0.9999999999999992,
+      "sorted_delta_eV": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matched_delta_eV": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matched_delta_oscillator": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "fp64",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243738841762,
+        8.684403473257612,
+        10.00191893436101
+      ],
+      "oscillator": [
+        2.079061235324722e-30,
+        0.16888910273017393,
+        0.0004952795442312837
+      ],
+      "solve_s": 3.9355317000008654,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.4608,
+      "storage_dtype": "float64",
+      "fp32_envelope_F": 2.0532909187875125e-07,
+      "table_rtol": null,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": false,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 3.4448505255336554,
+      "storage_error_F": 0.0,
+      "precompute_s": 0.003979499997512903,
+      "residual_Eh": [
+        1.0804820529194142e-08,
+        6.172561919005674e-09,
+        1.4193599541314134e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 4.134708600002341,
+      "run": 2,
+      "position": 4,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999991,
+        1.0000000000000016,
+        1.0
+      ],
+      "subspace_min_cosine": 0.9999999999999991,
+      "sorted_delta_eV": [
+        0.0,
+        4.796163466380676e-14,
+        7.815970093361102e-14
+      ],
+      "matched_delta_eV": [
+        0.0,
+        4.796163466380676e-14,
+        7.815970093361102e-14
+      ],
+      "matched_delta_oscillator": [
+        4.240957676123959e-32,
+        -3.0531133177191805e-16,
+        6.897694221352779e-16
+      ]
+    },
+    {
+      "mode": "fp32",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243769270359,
+        8.684403310102608,
+        10.001918930098107
+      ],
+      "oscillator": [
+        2.0728511044792835e-30,
+        0.16888909922711376,
+        0.0004952774059674693
+      ],
+      "solve_s": 3.754547399999865,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.2304,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 2.0532909187875125e-07,
+      "table_rtol": null,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": false,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 3.4448505255336554,
+      "storage_error_F": 8.080352203389601e-08,
+      "precompute_s": 0.00678909999987809,
+      "residual_Eh": [
+        1.0744712069308137e-08,
+        8.923203378219024e-09,
+        1.4397027691701055e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 3.9547168999997666,
+      "run": 2,
+      "position": 0,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999993,
+        1.000000000000002,
+        0.9999999999999944
+      ],
+      "subspace_min_cosine": 0.9999999999999944,
+      "sorted_delta_eV": [
+        3.0428596975440314e-08,
+        -1.6315495621199716e-07,
+        -4.262824759848627e-09
+      ],
+      "matched_delta_eV": [
+        3.0428596975440314e-08,
+        -1.6315495621199716e-07,
+        -4.262824759848627e-09
+      ],
+      "matched_delta_oscillator": [
+        3.619944591580124e-32,
+        -3.5030604805807997e-09,
+        -2.1382631246137304e-09
+      ]
+    },
+    {
+      "mode": "witness",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243737985643,
+        8.684403476580144,
+        10.001918903004213
+      ],
+      "oscillator": [
+        2.083128593914039e-30,
+        0.16888910169009397,
+        0.0004952791125305369
+      ],
+      "solve_s": 3.6895623999953386,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.2304,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 4.112724187809778e-08,
+      "table_rtol": null,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": true,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 0.6900006204730921,
+      "storage_error_F": 1.7449076322013297e-08,
+      "precompute_s": 0.005038899995270185,
+      "residual_Eh": [
+        1.0722345473187112e-08,
+        6.254841419257296e-09,
+        1.4186332029118806e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 3.8890912999995635,
+      "run": 2,
+      "position": 1,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999988,
+        1.0000000000000018,
+        0.9999999999999992
+      ],
+      "subspace_min_cosine": 0.9999999999999988,
+      "sorted_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_oscillator": [
+        4.647693535055662e-32,
+        -1.0400802719079394e-09,
+        -4.317000569954016e-10
+      ]
+    },
+    {
+      "mode": "adaptive",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        3.993243737985643,
+        8.684403476580144,
+        10.001918903004213
+      ],
+      "oscillator": [
+        2.083128593914039e-30,
+        0.16888910169009397,
+        0.0004952791125305369
+      ],
+      "solve_s": 3.6459673999997904,
+      "tol": 5e-07,
+      "occ": 8,
+      "virtual": 30,
+      "dimension": 240,
+      "dense_K_MB": 0.2304,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 4.112724187809778e-08,
+      "table_rtol": 3e-08,
+      "ov_MB": 0.36096,
+      "gamma": 0.960599904128698,
+      "budget_floor": 41.5098687452016,
+      "budget": 16.0,
+      "protected": true,
+      "K_F": 3.4448505255336554,
+      "residual_K_F": 0.6900006204730921,
+      "storage_error_F": 1.7449076322013297e-08,
+      "precompute_s": 0.00432849999924656,
+      "residual_Eh": [
+        1.0722345473187112e-08,
+        6.254841419257296e-09,
+        1.4186332029118806e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 3.827003099999274,
+      "run": 2,
+      "position": 2,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999988,
+        1.0000000000000018,
+        0.9999999999999992
+      ],
+      "subspace_min_cosine": 0.9999999999999988,
+      "sorted_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_eV": [
+        -8.561191755518394e-10,
+        3.322579544828841e-09,
+        -3.1356718110941983e-08
+      ],
+      "matched_delta_oscillator": [
+        4.647693535055662e-32,
+        -1.0400802719079394e-09,
+        -4.317000569954016e-10
+      ]
+    }
+  ]
+}

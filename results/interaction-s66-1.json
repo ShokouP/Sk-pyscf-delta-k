@@ -1,0 +1,115 @@
+{
+  "name": "s66-17",
+  "xyz_sha256": "d55012f98327f794d2bbdf51feb431c493efca0787f89e697f181cf64bc325fe",
+  "xc": "PBE0",
+  "basis": "def2-svp",
+  "level": 2,
+  "target": "df",
+  "counterpoise": false,
+  "relaxed": false,
+  "hartree_to_kcal_mol": 627.5094730451958,
+  "energies_Eh": {
+    "native": {
+      "AB": -828.1703847144727,
+      "A": -414.06930538997636,
+      "B": -414.0694576626257
+    },
+    "delta": {
+      "AB": -828.1703847144909,
+      "A": -414.0693053899808,
+      "B": -414.069457662643
+    }
+  },
+  "interaction_kcal_mol": {
+    "native": -19.842892377226047,
+    "delta": -19.842892375014518
+  },
+  "algorithm_delta_kcal_mol": 2.211528737916524e-09,
+  "fragments": {
+    "A": {
+      "xyz_sha256": "a1cf4b5194f7e16b612c7728d9b7701209b52355bec88d3d291c62e6f4506d8a",
+      "native": {
+        "accepted": "native",
+        "energy": -414.06930538997636,
+        "grad": 4.896824869027551e-06,
+        "gap": 0.22453170998051847,
+        "disabled_reason": null
+      },
+      "delta": {
+        "accepted": "matched",
+        "energy": -414.0693053899808,
+        "grad": 9.930404326703664e-07,
+        "gap": 0.22453166987524512,
+        "disabled_reason": null
+      }
+    },
+    "B": {
+      "xyz_sha256": "a66e6ade9ec7f1c22e0dc3ea9fccd6c4bd2b277cf1df84b08e78935531f28bd3",
+      "native": {
+        "accepted": "native",
+        "energy": -414.0694576626257,
+        "grad": 8.097822922643761e-06,
+        "gap": 0.2248156018513815,
+        "disabled_reason": null
+      },
+      "delta": {
+        "accepted": "matched",
+        "energy": -414.069457662643,
+        "grad": 9.68434284544897e-07,
+        "gap": 0.2248156009421443,
+        "disabled_reason": null
+      }
+    }
+  },
+  "dftd3": "1.7.0",
+  "damping": "BJ",
+  "atm": false,
+  "d3_Eh": {
+    "AB": -0.02301281898971864,
+    "A": -0.009824920748281202,
+    "B": -0.009823393661896645
+  },
+  "d3_correction_kcal_mol": -2.1112584957657923,
+  "corrected_kcal_mol": {
+    "native": -21.95415087299184,
+    "delta": -21.95415087078031
+  },
+  "environment": {
+    "deltak": "0.1.0",
+    "python": "3.12.10",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "threads": 1,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 1
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  }
+}

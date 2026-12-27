@@ -1,0 +1,113 @@
+{
+  "environment": {
+    "deltak": "0.1.0",
+    "python": "3.12.10",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "threads": 1,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 1
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "name": "s66-24",
+  "xyz_sha256": "1345170ef3b472426e3344c6f1eb420c7c67fde825acd252bb6dc9baca309289",
+  "basis": "def2-svp",
+  "xc": "PBE0",
+  "target": "df",
+  "level": 2,
+  "nao": 228,
+  "uncorrected_kcal_mol": {
+    "native": 0.18149751645195328,
+    "delta": 0.18149753928061493
+  },
+  "cp_kcal_mol": {
+    "native": 1.3218225646874415,
+    "delta": 1.3218225921175053
+  },
+  "shift_kcal_mol": {
+    "native": 1.1403250482354883,
+    "delta": 1.1403250528368905
+  },
+  "algorithm_delta_kcal_mol": 2.743006377592394e-08,
+  "dimer_Eh": {
+    "native": -463.6029531867764,
+    "delta": -463.6029531867782
+  },
+  "ghost_fragments": {
+    "native": {
+      "A": {
+        "energy": -231.80253033731387,
+        "accepted": "native",
+        "grad": 9.555188092711268e-06,
+        "gap": 0.2633690217854464,
+        "fine_points": 198960,
+        "seconds": 15.87540280000394,
+        "disabled_reason": null
+      },
+      "B": {
+        "energy": -231.80252930780534,
+        "accepted": "native",
+        "grad": 9.568006236558098e-06,
+        "gap": 0.26336695106705466,
+        "fine_points": 198960,
+        "seconds": 15.265675900001952,
+        "disabled_reason": null
+      }
+    },
+    "delta": {
+      "A": {
+        "energy": -231.80253033733587,
+        "accepted": "matched",
+        "grad": 1.2392729721935563e-06,
+        "gap": 0.26336969749096306,
+        "fine_points": 198960,
+        "seconds": 12.371135200002755,
+        "disabled_reason": null
+      },
+      "B": {
+        "energy": -231.80252930782888,
+        "accepted": "matched",
+        "grad": 1.2039271587262093e-06,
+        "gap": 0.2633676328130789,
+        "fine_points": 198960,
+        "seconds": 12.084511899993231,
+        "disabled_reason": null
+      }
+    }
+  },
+  "d3_kcal_mol": -4.023618631413283,
+  "cp_d3_kcal_mol": {
+    "native": -2.7017960667258416,
+    "delta": -2.701796039295778
+  },
+  "benchmark": "s66-2.json",
+  "fragments": "interaction-s66-2.json"
+}
