@@ -1,0 +1,8 @@
+# Versions used for the supplied Windows CPU benchmark with CPython 3.12.10.
+# For a portable install, start with python -m pip install .
+numpy==2.5.4
+scipy==1.18.1
+pyscf==2.15.1
+h5py==3.16.0
+threadpoolctl==3.8.0
+psutil==7.2.2; sys_platform == "win32"

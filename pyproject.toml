@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyscf-delta-k"
+version = "0.1.0"
+description = "Rank-adaptive mixed-precision exchange trials with native PySCF hybrid DFT checks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "numpy>=1.26",
+  "pyscf>=2.10,<3",
+  "scipy>=1.11",
+  "threadpoolctl>=3.5",
+]
+
+[project.optional-dependencies]
+geometries = ["rdkit>=2024.3"]
+
+[project.scripts]
+delta-k = "deltak.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/ShokouP/pyscf-delta-k"
+
+[tool.setuptools]
+packages = ["deltak"]
