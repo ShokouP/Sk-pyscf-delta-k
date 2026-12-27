@@ -25,10 +25,10 @@
 
 ## 一、安装和第一次运行
 
-只安装求解器时可以直接用预发布 wheel。下文中引用 `examples/` 的命令还需要下载源码。
+只安装求解器时可以直接用 0.1.0 版 wheel。下文中引用 `examples/` 的命令还需要下载源码。
 
 ~~~bash
-python -m pip install https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.1.0-preview.1/sk_pyscf_delta_k-0.1.0-py3-none-any.whl
+python -m pip install https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.1.0/sk_pyscf_delta_k-0.1.0-py3-none-any.whl
 python -m deltak --version
 python -m deltak --help
 ~~~

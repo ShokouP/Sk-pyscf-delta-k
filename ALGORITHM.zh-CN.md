@@ -49,6 +49,7 @@ flowchart TD
 |---|---:|---:|---:|
 | [甲醛](results/photo-control-formaldehyde.json) | 1.63e-7 eV | 3.14e-8 eV | 5.2 倍 |
 | [丙烯醛](results/photo-control-acrolein.json) | 2.88e-7 eV | 1.25e-8 eV | 22.9 倍 |
+| [对硝基苯胺](results/photo-nitroaniline.json) | 8.97e-8 eV | 1.35e-8 eV | 6.7 倍 |
 
 几何判据负责选择分支，偏迹拆分负责保护精度。丙烯醛中，更简单的平均对角值校正取得了更小的能级偏差 6.93e-9 eV。完整结果也列出了这组对照和振子强度变化。
 

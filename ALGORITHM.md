@@ -48,7 +48,7 @@ The trace decomposition follows from elementary linear algebra. The geometric lo
 |---|---|---|
 | Did the complete ground-state calculation run faster? | [Caffeine, full SCF](results/core-4.json) | 41.54 s native, 29.49 s with grid correction, 20.72 s with grid correction and delta K |
 | Did exchange itself run faster? | [Caffeine, same densities](results/k-global-core-4.json) | 11.63 s native, 5.91 s FP32 rebuild, 3.95 s delta K |
-| Did protecting the partial traces reduce the numerical excitation-energy error? | [Formaldehyde](results/photo-control-formaldehyde.json), [acrolein](results/photo-control-acrolein.json), [trans-azobenzene](results/photo-azobenzene.json) | Maximum absolute differences from native TDA fell by factors of 5.2, 22.9 and 1.9 relative to a plain FP32 projected table |
+| Did protecting the partial traces reduce the numerical excitation-energy error? | [Formaldehyde](results/photo-control-formaldehyde.json), [acrolein](results/photo-control-acrolein.json), [p-nitroaniline](results/photo-nitroaniline.json), [trans-azobenzene](results/photo-azobenzene.json) | Maximum absolute differences from native TDA fell by factors of 5.2, 22.9, 6.7 and 1.9 relative to a plain FP32 projected table |
 | Did the activation rule itself deliver a speedup? | [Matched-rank ground-state replay](results/k-global-fixed-eps0.01-core-1.json) and [TDA controls](FINDINGS.md) | No reproducible speed gain attributable to the rule alone |
 | Can the model predict a spectrum? | [Gas-phase comparisons](FINDINGS.md) | Method and basis errors can greatly exceed the arithmetic error. These are vertical calculations at fixed nuclei |
 

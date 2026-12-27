@@ -1,0 +1,286 @@
+{
+  "environment": {
+    "deltak": "0.1.0",
+    "python": "3.12.10",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "threads": 1,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 1
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "name": "nitroaniline",
+  "xyz_sha256": "dff9508c0876f15ebf456d7427fc690a58262fe03723f7ef8b820eb820d33cd4",
+  "nao": 152,
+  "basis": "6-31g*",
+  "xc": "CAM-B3LYP",
+  "level": 2,
+  "memory": 1850,
+  "nstates": 3,
+  "cap_mb": 420.0,
+  "scf_E_Eh": -491.8672560922257,
+  "scf_s": 15.35931349999737,
+  "repeat": 1,
+  "warmup": 0,
+  "summary": {
+    "native": {
+      "solve_s": 142.58939510000346,
+      "total_s": 146.39515960000426,
+      "max_abs_error_eV": 0.0,
+      "max_abs_error_f": 0.0,
+      "min_overlap": 0.9999999999999991,
+      "max_residual_Eh": 3.694024468589266e-07,
+      "all_same_order": true,
+      "vs_native_checked": 1.0,
+      "vs_native_without_extra_check": 0.9740034813282126
+    },
+    "fp32": {
+      "solve_s": 84.72497409999778,
+      "total_s": 88.35854309999559,
+      "max_abs_error_eV": 8.96781644499356e-08,
+      "max_abs_error_f": 1.6662850502169313e-08,
+      "min_overlap": 0.9999999999999997,
+      "max_residual_Eh": 3.693259386986685e-07,
+      "all_same_order": true,
+      "vs_native_checked": 1.656830844690688,
+      "vs_native_without_extra_check": 1.6137590107006934
+    },
+    "witness": {
+      "solve_s": 82.91277070000069,
+      "total_s": 86.72307069999806,
+      "max_abs_error_eV": 1.3474179993977486e-08,
+      "max_abs_error_f": 5.121583213085756e-09,
+      "min_overlap": 0.9999999999999987,
+      "max_residual_Eh": 3.6944604615259973e-07,
+      "all_same_order": true,
+      "vs_native_checked": 1.688076291791263,
+      "vs_native_without_extra_check": 1.6441921849523098
+    }
+  },
+  "rows": [
+    {
+      "mode": "native",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        4.775740074302641,
+        5.064400481662333,
+        6.077624237615987
+      ],
+      "oscillator": [
+        0.48638976492878105,
+        0.006511045432424021,
+        0.1134257750213737
+      ],
+      "solve_s": 142.58939510000346,
+      "tol": 5e-07,
+      "residual_Eh": [
+        3.694024468589266e-07,
+        1.5172671544141872e-07,
+        3.081701988212787e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 146.39515960000426,
+      "run": 0,
+      "position": 0,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999991,
+        0.9999999999999993,
+        1.0000000000000027
+      ],
+      "subspace_min_cosine": 0.9999999999999991,
+      "sorted_delta_eV": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matched_delta_eV": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matched_delta_oscillator": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "fp32",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        4.775740157153893,
+        5.064400391984169,
+        6.07762416004595
+      ],
+      "oscillator": [
+        0.4863897719173772,
+        0.006511043685313928,
+        0.1134257583585232
+      ],
+      "solve_s": 84.72497409999778,
+      "tol": 5e-07,
+      "occ": 36,
+      "virtual": 116,
+      "dimension": 4176,
+      "dense_K_MB": 69.755904,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 5.600406770381459e-07,
+      "table_rtol": null,
+      "ov_MB": 27.995904,
+      "gamma": 0.9047790608511916,
+      "budget_floor": 267.2330843627848,
+      "budget": 16.0,
+      "protected": false,
+      "scalar_shift": 0.0,
+      "K_F": 9.395923407455214,
+      "residual_K_F": 9.395923407455214,
+      "storage_error_F": 2.52784671114288e-07,
+      "precompute_s": 1.1058560999954352,
+      "residual_Eh": [
+        3.693259386986685e-07,
+        1.5186373653602782e-07,
+        3.0806657150694534e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 88.35854309999559,
+      "run": 0,
+      "position": 1,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        0.9999999999999997,
+        1.0000000000000002,
+        0.9999999999999998
+      ],
+      "subspace_min_cosine": 0.9999999999999997,
+      "sorted_delta_eV": [
+        8.285125208118416e-08,
+        -8.96781644499356e-08,
+        -7.757003661623685e-08
+      ],
+      "matched_delta_eV": [
+        8.285125208118416e-08,
+        -8.96781644499356e-08,
+        -7.757003661623685e-08
+      ],
+      "matched_delta_oscillator": [
+        6.9885961462290425e-09,
+        -1.7471100928825867e-09,
+        -1.6662850502169313e-08
+      ]
+    },
+    {
+      "mode": "witness",
+      "xc": "CAM-B3LYP",
+      "nstates": 3,
+      "singlet": true,
+      "eV": [
+        4.775740069600223,
+        5.0644004807083824,
+        6.077624224141807
+      ],
+      "oscillator": [
+        0.48638975980719784,
+        0.006511045196141209,
+        0.1134257764363191
+      ],
+      "solve_s": 82.91277070000069,
+      "tol": 5e-07,
+      "occ": 36,
+      "virtual": 116,
+      "dimension": 4176,
+      "dense_K_MB": 69.755904,
+      "storage_dtype": "float32",
+      "fp32_envelope_F": 2.241806732301487e-07,
+      "table_rtol": null,
+      "ov_MB": 27.995904,
+      "gamma": 0.9047790608511916,
+      "budget_floor": 267.2330843627848,
+      "budget": 16.0,
+      "protected": true,
+      "scalar_shift": 0.0,
+      "K_F": 9.395923407455214,
+      "residual_K_F": 3.7611275778076223,
+      "storage_error_F": 9.483775945872249e-08,
+      "precompute_s": 0.930781000002753,
+      "residual_Eh": [
+        3.6944604615259973e-07,
+        1.5165052942695153e-07,
+        3.081250058463165e-07
+      ],
+      "residual_limit": 4e-06,
+      "total_s": 86.72307069999806,
+      "run": 0,
+      "position": 2,
+      "order_preserved": true,
+      "map_one_based": [
+        1,
+        2,
+        3
+      ],
+      "matched_absolute_overlap": [
+        1.0000000000000004,
+        0.9999999999999987,
+        1.000000000000001
+      ],
+      "subspace_min_cosine": 0.9999999999999992,
+      "sorted_delta_eV": [
+        -4.7024180105381674e-09,
+        -9.539506962141786e-10,
+        -1.3474179993977486e-08
+      ],
+      "matched_delta_eV": [
+        -4.7024180105381674e-09,
+        -9.539506962141786e-10,
+        -1.3474179993977486e-08
+      ],
+      "matched_delta_oscillator": [
+        -5.121583213085756e-09,
+        -2.362828118926408e-10,
+        1.4149453969602988e-09
+      ]
+    }
+  ]
+}

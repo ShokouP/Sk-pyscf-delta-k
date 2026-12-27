@@ -87,6 +87,10 @@ The frozen-Fock columns are computed from the recorded final gradient g and posi
 
 The separate [audit script](audit.py) solves the problem again and independently evaluates the returned, untagged AO density in a fresh unmodified PySCF object. It checks the total energy, quadrature count, electron number, idempotency and $2\|(I-P)F_{\mathrm{orth}}P\|_F$. Unless --no-tight is supplied, it also runs an independent native SCF from the default guess at energy and gradient thresholds $10^{-12}$ and $10^{-7}$, with PySCF's post-check enabled. The tight check uses the same software and functional. It is not an experimental validation.
 
+~~~bash
+python audit.py runs/core-1.json runs/functionals-1.json --out runs
+~~~
+
 ### Excited states
 
 ~~~bash
@@ -105,6 +109,7 @@ The saved file contains the energies, transition strengths, maximum-overlap assi
 ### Optical band assignment
 
 ~~~bash
+python photo.py nitroaniline --data-dir inputs --xc CAM-B3LYP --level 2 --states 3 --basis "6-31g*" --out runs --memory 1850 --cap-mb 420
 python photo.py azobenzene --data-dir inputs --xc CAM-B3LYP --level 2 --states 5 --basis "6-31g*" --out runs --memory 1850 --cap-mb 420 --planar-parity
 ~~~
 

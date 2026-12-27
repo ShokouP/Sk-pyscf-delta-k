@@ -33,10 +33,10 @@ The default speedups come from grid correction, mixed precision and incremental 
 
 ## Install from GitHub
 
-Install the current preview wheel without cloning the repository. The wheel contains the solver. Sample geometries and benchmark commands below require a checkout.
+Install the 0.1.0 wheel without cloning the repository. The wheel contains the solver. Sample geometries and benchmark commands below require a checkout.
 
 ~~~bash
-python -m pip install https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.1.0-preview.1/sk_pyscf_delta_k-0.1.0-py3-none-any.whl
+python -m pip install https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.1.0/sk_pyscf_delta_k-0.1.0-py3-none-any.whl
 python -m deltak --version
 python -m deltak --help
 ~~~

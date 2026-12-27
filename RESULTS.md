@@ -134,6 +134,13 @@ Source files are linked in the first column of each table. Times are in seconds.
 | [toluene • ε=0.01 fixed](results/k-global-fixed-eps0.01-core-1.json) | one_trace | 1 | 9.834 | 1.000 | 0.970 | 8.56e-06 | 1.48e-05 |
 | [toluene • ε=0.01 fixed](results/k-global-fixed-eps0.01-core-1.json) | collective | 1 | 9.834 | 1.000 | 0.931 | 5.51e-06 | 9.07e-06 |
 
+## Fresh native re-evaluations
+
+| Source | Closure (Eh) | Gradient | Electron number error | ΔE vs tight (Eh) | ΔP vs tight | Rel weighted K | Δμ vs tight (D) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [check-delta-core-1](results/check-delta-core-1.json) | 0.00e+00 | 1.44e-06 | 7.11e-14 | 1.14e-12 | 6.21e-07 | 4.49e-08 | 4.26e-06 |
+| [check-delta-functionals-1](results/check-delta-functionals-1.json) | 0.00e+00 | 1.10e-06 | 2.84e-14 | 6.82e-13 | 4.96e-07 | 3.12e-08 | 1.96e-06 |
+
 ## One frozen-Fock step, calculated from each recorded gradient and block gap
 
 | Geometry | XC | Basis | Target | Min gap (Eh) | Max projector bound (F) | Max linear drop bound (Eh) |
@@ -166,6 +173,13 @@ Source files are linked in the first column of each table. Times are in seconds.
 
 These diagnostics concern a fixed matrix. They do not bound the self-consistent total energy error.
 
+## Independent diagonalization at the audited density
+
+| Source | Measured ΔP | Bound on ΔP | Linear drop (Eh) | Bound on drop (Eh) |
+|---|---:|---:|---:|---:|
+| [check-delta-core-1](results/check-delta-core-1.json) | 1.36e-06 | 4.04e-06 | 1.06e-12 | 4.11e-12 |
+| [check-delta-functionals-1](results/check-delta-functionals-1.json) | 1.02e-06 | 2.47e-06 | 6.74e-13 | 1.91e-12 |
+
 ## S66 interaction energies in kcal/mol, no counterpoise
 
 | Geometry | Basis | Native | Delta | Algo. difference | D3(BJ) | Delta + D3(BJ) |
@@ -194,6 +208,8 @@ These diagnostics concern a fixed matrix. They do not bound the self-consistent 
 | [formaldehyde](results/photo-control-formaldehyde.json) | def2-svp | witness | 3.99324374, 8.68440348, 10.00191890 | 2.083e-30, 1.689e-01, 4.953e-04 |
 | [formaldehyde](results/photo-formaldehyde.json) | def2-svp | native | 3.99324374, 8.68440347, 10.00191893 | 2.037e-30, 1.689e-01, 4.953e-04 |
 | [formaldehyde](results/photo-formaldehyde.json) | def2-svp | witness | 3.99324374, 8.68440348, 10.00191890 | 2.083e-30, 1.689e-01, 4.953e-04 |
+| [nitroaniline](results/photo-nitroaniline.json) | 6-31g(d) | native | 4.77574007, 5.06440048, 6.07762424 | 4.864e-01, 6.511e-03, 1.134e-01 |
+| [nitroaniline](results/photo-nitroaniline.json) | 6-31g(d) | witness | 4.77574007, 5.06440048, 6.07762422 | 4.864e-01, 6.511e-03, 1.134e-01 |
 
 ## Parity checks for centered planar TDA geometries
 
@@ -233,6 +249,8 @@ These diagnostics concern a fixed matrix. They do not bound the self-consistent 
 | [formaldehyde](results/photo-formaldehyde.json) | fp32 | 41.51 | 0.9606 | 1.0000 | float32 | 0.230 | 2.35e-08 | 5.96e-08 |
 | [formaldehyde](results/photo-formaldehyde.json) | witness | 41.51 | 0.9606 | 0.2003 | float32 | 0.230 | 5.07e-09 | 1.19e-08 |
 | [formaldehyde](results/photo-formaldehyde.json) | adaptive | 41.51 | 0.9606 | 0.2003 | float32 | 0.230 | 5.07e-09 | 1.19e-08 |
+| [nitroaniline](results/photo-nitroaniline.json) | fp32 | 267.23 | 0.9048 | 1.0000 | float32 | 69.756 | 2.69e-08 | 5.96e-08 |
+| [nitroaniline](results/photo-nitroaniline.json) | witness | 267.23 | 0.9048 | 0.4003 | float32 | 69.756 | 1.01e-08 | 2.39e-08 |
 
 ## Singlet TDA on fixed orbitals
 
@@ -257,3 +275,6 @@ These diagnostics concern a fixed matrix. They do not bound the self-consistent 
 | [formaldehyde](results/photo-formaldehyde.json) | CAM-B3LYP | fp32 | 3 | 3 | 3.687 | 3.880 | 1.06 | 1.63e-07 | 3.50e-09 | 1.00000000 | 1.44e-07 | 8.08e-08 |
 | [formaldehyde](results/photo-formaldehyde.json) | CAM-B3LYP | witness | 3 | 3 | 3.630 | 3.819 | 1.08 | 3.14e-08 | 1.04e-09 | 1.00000000 | 1.42e-07 | 1.74e-08 |
 | [formaldehyde](results/photo-formaldehyde.json) | CAM-B3LYP | adaptive | 3 | 3 | 3.681 | 3.882 | 1.06 | 3.14e-08 | 1.04e-09 | 1.00000000 | 1.42e-07 | 1.74e-08 |
+| [nitroaniline](results/photo-nitroaniline.json) | CAM-B3LYP | native | 1 | 3 | 142.589 | 146.395 | 0.97 | 0.00e+00 | 0.00e+00 | 1.00000000 | 3.69e-07 | — |
+| [nitroaniline](results/photo-nitroaniline.json) | CAM-B3LYP | fp32 | 1 | 3 | 84.725 | 88.359 | 1.61 | 8.97e-08 | 1.67e-08 | 1.00000000 | 3.69e-07 | 2.53e-07 |
+| [nitroaniline](results/photo-nitroaniline.json) | CAM-B3LYP | witness | 1 | 3 | 82.913 | 86.723 | 1.64 | 1.35e-08 | 5.12e-09 | 1.00000000 | 3.69e-07 | 9.48e-08 |

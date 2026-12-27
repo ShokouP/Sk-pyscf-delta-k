@@ -27,6 +27,12 @@ The maximum intermediate relative Frobenius errors of delta K were 5.61e-6 and 4
 
 Each entry uses one fixed PubChem conformer, no solvent and no formal charges in the input record. Different protonation states can have different properties. Atomic charges here use the Löwdin population convention and are not observables. The cache column excludes the original DF factors, other arrays and runtime overhead.
 
+## Rechecking the density outside the timed code
+
+We passed each returned AO density to a fresh PySCF object without the orbital tags used to accelerate exchange. On [toluene](results/check-delta-core-1.json) and [iodobenzene with CAM-B3LYP and a scalar ECP](results/check-delta-functionals-1.json) the resulting total energies matched the returned values to the stored precision. Relative to a separate PySCF SCF at tighter tolerances, the respective differences were 1.14e-12 and 6.82e-13 Hartree. The relative Frobenius differences of the functional-weighted exchange matrix at the two final densities were 4.49e-8 and 3.12e-8. These comparisons include differences in the converged density. They do not measure the rounding error of one K update.
+
+The observed projector displacements after a single fresh diagonalization were 1.36e-6 and 1.02e-6, below the corresponding frozen-Fock bounds of 4.04e-6 and 2.47e-6. These bounds only concern a fixed Fock matrix. The [audit](audit.py) uses the same electronic-structure package throughout.
+
 ## Hydrogen bonding, charge separation and stacking
 
 Rotating the hydroxyl in salicylaldehyde from [inward](results/contacts-1.json) to [outward](results/contacts-2.json) with the same backbone changed the energy by approximately +13.95262 kcal/mol at PBE0/def2-SVP. Taking the difference again between solvers gave about −2.8e-9 kcal/mol. The rotation also changes steric and electrostatic contributions. This is a conformational difference and cannot be interpreted as a pure hydrogen-bond energy. The native dipole magnitude increased by 0.986909 D on the same rotation. The incremental answer for the change differed by 4.20e-5 D.
@@ -75,6 +81,8 @@ For singlet TDA, the implementation stores a projected exchange table in FP32 an
 The partial-trace split lowered the energy discrepancy by factors of 5.2 and 22.9 relative to plain FP32. The scalar control did better on acrolein for this particular metric. Its two-trace control also increased the maximum oscillator-strength discrepancy from 9.29e-10 to 7.75e-9 relative to plain FP32. Time differences among those FP32 variants were small and changed sign between runs. The experiment supports a representation choice, with no demonstrated speed benefit specific to running the screen. The algebra of trace projection itself uses ordinary linear algebra.
 
 The [formaldehyde double-precision control](results/photo-formaldehyde.json) reproduced the native excitation energies to 7.82e-14 eV. Its adaptive variant accepted FP32 storage of the residual at a relative table budget of 3e-8. The dense residual took 0.2304 MB versus 0.4608 MB in FP64, plus small separate FP64 matrices. This memory comparison covers the exchange table only. The residual check uses the original AO response. No excited-state gradients or photochemical dynamics were tested.
+
+[p-Nitroaniline](results/photo-nitroaniline.json) is an additional fixed-geometry test on a donor–acceptor molecule. For the three computed singlet TDA roots at CAM-B3LYP/6-31G(d), the largest numerical energy discrepancy fell from 8.97e-8 to 1.35e-8 eV with the two-trace split. The largest oscillator-strength discrepancy fell from 1.67e-8 to 5.12e-9. The protected solver including its original AO check took 86.72 s against 142.59 s for native TDA alone. This is one pass. The lowest root at 4.776 eV has a length-gauge oscillator strength of 0.486. Directly matching it by index to the lowest listed [QUESTDB](https://github.com/pfloos/QUESTDB/blob/221f3648576670b80a547c2aafa98cfdec62d35d/data/json/MAIN/nitroaniline.json) singlet would require further electronic-state assignment.
 
 ## A five-state photoswitch example
 
