@@ -22,10 +22,55 @@ def table(title, header, rows):
             print("| " + " | ".join(map(str, row)) + " |")
 
 
+def conformer_differences(contacts):
+    """Salicylaldehyde out minus in. Dipole changes use vector magnitudes."""
+    if set(contacts) != {"in", "out"}:
+        return []
+    p0, a, sa = contacts["in"]
+    p1, b, sb = contacts["out"]
+    for key in ("basis", "xc", "target", "electrons", "atoms", "methods", "ecp"):
+        if a[key] != b[key]:
+            raise ValueError("mismatched conformers")
+    if any(sa[k] != sb[k] for k in ("level", "grad", "cheap", "repeat", "tail", "steps")):
+        raise ValueError("mismatched conformer settings")
+
+    def read(case, method, index):
+        return next(r for r in case["runs"] if r["method"] == method and r["run"] == index)
+
+    output = []
+    ref = {}
+    for method in ("native", *(m for m in a["methods"] if m != "native")):
+        energy, dipole, errors, mu_errors = [], [], [], []
+        for i in range(sa["repeat"]):
+            u, v = read(a, method, i), read(b, method, i)
+            if u.get("auxbasis") != v.get("auxbasis"):
+                raise ValueError("inconsistent auxiliary bases")
+            de = (v["energy"] - u["energy"]) * 627.5094730451958
+            dmu = math.hypot(*v["dipole_D"]) - math.hypot(*u["dipole_D"])
+            if method == "native":
+                ref[i] = (de, dmu)
+            energy.append(de)
+            dipole.append(dmu)
+            errors.append(abs(de - ref[i][0]))
+            mu_errors.append(abs(dmu - ref[i][1]))
+        output.append(
+            [
+                f"[out](results/{p1}) − [in](results/{p0})",
+                method,
+                f(median(energy), ".8f"),
+                f(max(errors), ".3e"),
+                f(median(dipole), ".6f"),
+                f(max(mu_errors), ".3e"),
+            ]
+        )
+    return output
+
+
 def make(folder):
     ground, charge, exchange, projected, tda, audit, interaction = [], [], [], [], [], [], []
     global_rows, cp, storage, states = [], [], [], []
     frozen, direct, parity = [], [], []
+    contacts = {}
     print("# Local measurements\n")
     print(
         "Source files are linked in the first column of each table. Times are in seconds. "
@@ -43,6 +88,11 @@ def make(folder):
             c = obj["case"]
             s = obj["settings"]
             ms = c["methods"]
+            if s["suite"] == "contacts" and c["name"] in (
+                "salicylaldehyde-in",
+                "salicylaldehyde-out",
+            ):
+                contacts[c["name"].rsplit("-", 1)[1]] = (path.name, c, s)
             for key in ms:
                 rows = [r for r in c["runs"] if r["method"] == key]
                 if len(rows) != s["repeat"]:
@@ -297,6 +347,18 @@ def make(folder):
             "Disabled",
         ],
         ground,
+    )
+    table(
+        "Salicylaldehyde OH rotation",
+        [
+            "Difference",
+            "Mode",
+            "Energy (kcal/mol)",
+            "Max abs change vs native (kcal/mol)",
+            "Dipole magnitude change (D)",
+            "Max abs change vs native (D)",
+        ],
+        conformer_differences(contacts),
     )
     table(
         "Density and dipole checks",

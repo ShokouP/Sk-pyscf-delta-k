@@ -32,6 +32,14 @@ Source files are linked in the first column of each table. Times are in seconds.
 | [s66-24](results/s66-2.json) | PBE0 | def2-svp | df | 2 | 228 | 1 | 19.093 | — | 14.228 | 1.34 | — | 1.82e-12 | 1.36e-06 | 0 | 0 |
 | [s66-26](results/s66-3.json) | PBE0 | def2-svp | df | 2 | 264 | 1 | 38.967 | — | 22.894 | 1.70 | — | 5.91e-12 | 1.55e-06 | 0 | 0 |
 
+## Salicylaldehyde OH rotation
+
+| Difference | Mode | Energy (kcal/mol) | Max abs change vs native (kcal/mol) | Dipole magnitude change (D) | Max abs change vs native (D) |
+|---|---:|---:|---:|---:|---:|
+| [out](results/contacts-2.json) − [in](results/contacts-1.json) | native | 13.95262263 | 0.000e+00 | 0.986909 | 0.000e+00 |
+| [out](results/contacts-2.json) − [in](results/contacts-1.json) | delta | 13.95262263 | 2.782e-09 | 0.986951 | 4.200e-05 |
+| [out](results/contacts-2.json) − [in](results/contacts-1.json) | witness | 13.95262263 | 2.283e-09 | 0.986949 | 3.989e-05 |
+
 ## Density and dipole checks
 
 | Geometry | XC | Basis | Target | Max ΔP (F) | Max Δμ (D) | Max abs Δq (e) | K cache (MB) | Long-range cache (MB) |

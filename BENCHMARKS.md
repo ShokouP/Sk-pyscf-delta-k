@@ -51,6 +51,8 @@ python bench.py --suite s66 --data-dir inputs --pair --out runs --repeat 1 --war
 python interactions.py runs/s66-1.json runs/s66-2.json runs/s66-3.json --data-dir inputs --out runs
 ~~~
 
+The two-conformer table in summarize.py uses the recorded values to compute energies in kcal/mol with the PySCF constant of 627.5094730451958 kcal/mol per Hartree. It subtracts the two dipole **magnitudes** so the comparison is invariant to a change of laboratory orientation. In the single-geometry checks the reported solver difference is instead the norm of the difference of the dipole **vectors** in the same frame.
+
 The first two contacts are a salicylaldehyde pair at fixed backbone, with its OH donor facing toward and away from the carbonyl. Compare the **out minus in** energy for each method. The other two are a neutral betaine zwitterion and a neutral sodium acetate contact pair. The gas-phase model omits solvent and the crystal environment. An initial charge annotation does not constrain the final electronic populations.
 
 For S66 the interaction energy is the dimer energy minus the two isolated monomer energies at their frozen dimer coordinates. Each fragment uses its own basis. This protocol omits counterpoise and relaxation. The optional D3(BJ) correction is geometric, two-body only, evaluated for the three geometries separately. It changes the absolute interaction energy by the same amount for both solvers. It cannot make the numerical comparison between solvers look better. Literature benchmark values have different electronic-structure approximations.
