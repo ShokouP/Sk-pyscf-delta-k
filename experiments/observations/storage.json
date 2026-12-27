@@ -1,0 +1,74 @@
+{
+  "rows": [
+    {
+      "geometry": "caffeine",
+      "source_sha256": "8d15ff03630a5e28d998f2cc9d8148a635f33a195998530bfa800b6c398515f8",
+      "n": 1824,
+      "k": 43,
+      "distance_A": 18.0,
+      "rtol": 0.1,
+      "cosine_lower": 0.9940934022589855,
+      "four_core": {
+        "diagonal_product_cap": 1849,
+        "bytes_per_entry": 2,
+        "cap_MB": 112.0,
+        "required_entries_lower": 60141200.801533274,
+        "required_MB_lower": 120.28240160306655,
+        "min_relative_F": 0.2256153816771806,
+        "reject": true
+      },
+      "explicit_two_rings_MB": 107.922432,
+      "rings_fit_by_size": true,
+      "product_f64_MB": 53.231616,
+      "product_rel_upper": 0.04691930827716811,
+      "product_passes": true
+    },
+    {
+      "geometry": "estradiol",
+      "source_sha256": "6b8ec0d6594cbea9b50650a3fce7b7653f861f8f2c41c9c9cc6d784690bc5ae3",
+      "n": 1820,
+      "k": 43,
+      "distance_A": 18.0,
+      "rtol": 0.1,
+      "cosine_lower": 0.9873061469764424,
+      "four_core": {
+        "diagonal_product_cap": 1849,
+        "bytes_per_entry": 2,
+        "cap_MB": 112.0,
+        "required_entries_lower": 58390798.77399767,
+        "required_MB_lower": 116.78159754799535,
+        "min_relative_F": 0.168332532102518,
+        "reject": true
+      },
+      "explicit_two_rings_MB": 107.68576,
+      "rings_fit_by_size": true,
+      "product_f64_MB": 52.9984,
+      "product_rel_upper": 0.07685934300453963,
+      "product_passes": true
+    },
+    {
+      "geometry": "strychnine",
+      "source_sha256": "d0c8351141e7728e9e370f8830ddc0f812c2e7ce7f2b0b790621faf649618637",
+      "n": 2035,
+      "k": 46,
+      "distance_A": 18.0,
+      "rtol": 0.1,
+      "cosine_lower": 0.9845176797006598,
+      "four_core": {
+        "diagonal_product_cap": 2116,
+        "bytes_per_entry": 2,
+        "cap_MB": 144.0,
+        "required_entries_lower": 73672142.26902911,
+        "required_MB_lower": 147.34428453805822,
+        "min_relative_F": 0.13747163744007546,
+        "reject": true
+      },
+      "explicit_two_rings_MB": 137.79392,
+      "rings_fit_by_size": true,
+      "product_f64_MB": 66.2596,
+      "product_rel_upper": 0.07950192186761663,
+      "product_passes": true
+    }
+  ],
+  "scope": "Conditional on the spectral theorem. Explicit untied four-core maps, all six edges allowed, per-term xy<=k^2. No FP16 fit, no peak memory measurement."
+}

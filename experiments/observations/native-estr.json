@@ -1,0 +1,88 @@
+{
+  "environment": {
+    "deltak": "0.1.0",
+    "python": "3.12.10",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "threads": 4,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 4
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 4
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 4
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "geometry": "estradiol",
+  "sha": "e0c9a135754de15e53cc9e77188b4ccce449731ef85000b64c1bd472a66462c0",
+  "basis": "6-31g*",
+  "xc": "CAM-B3LYP",
+  "level": 2,
+  "nao": 328,
+  "o": 74,
+  "v": 254,
+  "dimension": 18796,
+  "dense_K_MB": 1413.158464,
+  "cap_mb": 384.0,
+  "soft_memory": 3200,
+  "ground_E_Eh": -850.3411693131472,
+  "reference_s": 5.793559000012465,
+  "reloaded": true,
+  "method": "native",
+  "dense_refused": "projected K needs 1413.2 MB, cap 384.0 MB",
+  "excited": {
+    "mode": "native",
+    "xc": "CAM-B3LYP",
+    "nstates": 3,
+    "singlet": true,
+    "eV": [
+      5.228312118047303,
+      6.223251508454244,
+      7.062235535424482
+    ],
+    "oscillator": [
+      0.04017985874625277,
+      0.03969312487721515,
+      0.00026790348750127806
+    ],
+    "solve_s": 1020.819212500006,
+    "tol": 5e-07,
+    "residual_Eh": [
+      1.815627191928467e-07,
+      5.464528015566421e-08,
+      2.823356679832213e-07
+    ],
+    "residual_limit": 4e-06,
+    "total_s": 1031.2637308000121,
+    "residual_eV": [
+      4.940573238797414e-06,
+      1.4869738124868243e-06,
+      7.68274484870599e-06
+    ],
+    "orthogonality_F": 4.149769899760227e-15
+  }
+}

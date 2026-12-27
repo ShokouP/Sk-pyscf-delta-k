@@ -1,5 +1,7 @@
 # What the numerical comparisons establish
 
+**Additional controls in 0.2.0.** The four-thread grid-only calculation was faster than the incremental variant on toluene and caffeine. Removing the original singlet gate changed none of the tested actions on eight fixed tables. [Later cases](experiments/README.md) include independently checked TDA residuals, a conditional exclusion of fragment layouts, and a local direct-integral calculation. [The comparison with prior work](COMPARISON.md) separates these claims.
+
 [Measurements and raw files](RESULTS.md) · [Run the comparisons](BENCHMARKS.md) · [Mathematics](THEORY.md) · [Sources](REFERENCES.md)
 
 All times below are local CPU measurements in seconds. The common comparison is to PySCF at the same numerical target. The three larger molecules have two runs per method, the five core molecules have three, and the contact and functional variants have one. One run cannot establish a reliable speed advantage. The calculations concern fixed geometries and specified neutral electronic states.

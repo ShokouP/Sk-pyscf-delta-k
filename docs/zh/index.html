@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sk-pyscf-delta-k · PySCF 杂化 DFT 增量交换</title>
+  <meta name="description" content="查看 PySCF 杂化 DFT 的实测耗时、数值复查与单重态 TDA 对照。在 Colab 复现水和甲醛两个小分子算例。">
+  <meta name="theme-color" content="#091f2b">
+  <link rel="canonical" href="https://shokoup.github.io/Sk-pyscf-delta-k/zh/">
+  <link rel="alternate" hreflang="en" href="https://shokoup.github.io/Sk-pyscf-delta-k/">
+  <link rel="alternate" hreflang="zh-CN" href="https://shokoup.github.io/Sk-pyscf-delta-k/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://shokoup.github.io/Sk-pyscf-delta-k/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sk-pyscf-delta-k">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Sk-pyscf-delta-k · PySCF 杂化 DFT 增量交换">
+  <meta property="og:description" content="查看 PySCF 杂化 DFT 的实测耗时、数值复查与单重态 TDA 对照。在 Colab 复现水和甲醛两个小分子算例。">
+  <meta property="og:url" content="https://shokoup.github.io/Sk-pyscf-delta-k/zh/">
+  <meta property="og:image" content="https://shokoup.github.io/Sk-pyscf-delta-k/media/card-zh.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="咖啡因 PBE0 实测。原生 41.54 秒，双网格 29.49 秒，增量 20.72 秒。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sk-pyscf-delta-k · PySCF 杂化 DFT 增量交换">
+  <meta name="twitter:description" content="查看 PySCF 杂化 DFT 的实测耗时、数值复查与单重态 TDA 对照。在 Colab 复现水和甲醛两个小分子算例。">
+  <meta name="twitter:image" content="https://shokoup.github.io/Sk-pyscf-delta-k/media/card-zh.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../cases.js"></script>
+  <script defer src="../site.js"></script>
+</head>
+<body>
+<a class="skip" href="#benchmarks">跳到实测数据</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="./">
+      <svg width="33" height="31" viewBox="0 0 36 33" aria-hidden="true" fill="currentColor">
+        <path fill="none" stroke="currentColor" stroke-width="3.5" d="M4 28 18 4 32 28Z"/>
+        <circle cx="4" cy="28" r="4"/><circle cx="18" cy="4" r="4"/><circle cx="32" cy="28" r="4" fill="#ffb47e"/>
+      </svg>
+      Sk-pyscf-delta-k
+    </a>
+    <nav aria-label="主导航">
+      <a href="#benchmarks">实测</a>
+      <a href="#methods">方法</a>
+      <a href="#install">安装</a>
+      <a class="language" id="language" hreflang="en" lang="en" href="../">English</a>
+      <a class="source" href="https://github.com/ShokouP/Sk-pyscf-delta-k">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="intro" aria-labelledby="page-title">
+    <div class="wrap intro-grid">
+      <div>
+        <p class="kicker">CPU &nbsp;/&nbsp; 杂化 DFT &nbsp;/&nbsp; 单重态 TDA</p>
+        <h1 id="page-title"><em>PySCF</em> 杂化 DFT<br>增量交换更新</h1>
+        <p class="lead">试算时根据密度矩阵的变化更新交换矩阵。最后在目标网格上用原生 PySCF 复查总能量和轨道梯度。</p>
+        <div class="actions">
+          <a class="button primary" href="https://colab.research.google.com/github/ShokouP/Sk-pyscf-delta-k/blob/main/examples/quickstart.ipynb">在 Colab 试算 <span aria-hidden="true">↗</span></a>
+          <a class="button outline" href="#install">安装 v0.2.0 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="molecule">
+        <div class="diagram">
+          <img src="../media/caffeine.svg" width="500" height="388" alt="咖啡因分子结构">
+        </div>
+        <figcaption>
+          <div class="molecule-caption"><strong>咖啡因</strong> <span>C₈H₁₀N₄O₂</span></div>
+          <a href="?case=core-4#benchmarks" data-case="core-4" class="sample" aria-label="查看咖啡因实测，原生 41.54 秒，增量 20.72 秒">41.54<small>s</small> <span>→ 20.72<small>s</small></span></a>
+          <span class="sample-note">原生 → 增量 K · PBE0 / def2-SVP<br>请求单线程 · 3 次中位数</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="measurements">
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <p class="kicker">01 &nbsp;/&nbsp; 基态单点</p>
+          <h2>比较实测耗时</h2>
+        </div>
+        <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/BENCHMARKS.md">复现步骤 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="explorer">
+        <div id="picker" class="picker" hidden>
+          <label for="case"><span id="count"></span> 组算例</label>
+          <select id="case"></select>
+          <div class="steps">
+            <button type="button" id="previous" aria-label="上一组">←</button>
+            <button type="button" id="next" aria-label="下一组">→</button>
+          </div>
+          <button type="button" class="link-copy" data-copy="link" hidden>复制链接</button>
+        </div>
+        <noscript><p class="notice">开启 JavaScript 可切换算例，也可查看<a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/RESULTS.md">全部结果</a>。</p></noscript>
+        <div id="record" aria-live="polite" aria-atomic="true">
+          <div class="record-top">
+            <div>
+              <h3 id="molecule-name">咖啡因</h3>
+              <p id="spec">PBE0 · def2-SVP · 246 AO · DF-JK · 网格 3</p>
+            </div>
+            <a id="raw" href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/results/core-4.json">原始 JSON <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="chart-flex">
+            <div class="chart">
+              <p class="chart-title" id="stat">SCF 总耗时 · 3 次中位数</p>
+              <div class="bar-row">
+                <span>原生 PySCF</span>
+                <div class="track" aria-hidden="true"><i id="native-bar" style="width:100%"></i></div>
+                <strong id="native-time">41.54 s</strong>
+              </div>
+              <div class="bar-row" id="grid-row">
+                <span>双网格</span>
+                <div class="track" aria-hidden="true"><i id="grid-bar" style="width:71%"></i></div>
+                <strong id="grid-time">29.49 s</strong>
+              </div>
+              <div class="bar-row delta">
+                <span>增量 K</span>
+                <div class="track" aria-hidden="true"><i id="delta-bar" style="width:49.89%"></i></div>
+                <strong id="delta-time">20.72 s</strong>
+              </div>
+              <p class="grid-note" id="grid-note">双网格对照保留原生 J/K。</p>
+            </div>
+            <div class="ratio-group">
+              <span>原生耗时 / 增量耗时</span>
+              <strong id="ratio">2.00×</strong>
+              <span id="motion">用时缩短 50.1%</span>
+            </div>
+          </div>
+          <dl class="metrics">
+            <div><dt>相对原生的最大 |ΔE|</dt><dd id="error">2.14e−11 Eh</dd></div>
+            <div><dt>回退次数 / 总次数</dt><dd id="fallback">0 / 3</dd></div>
+            <div id="cache-cell"><dt>K 缓存 / 上限</dt><dd id="cache">300.64 / 384 MB</dd></div>
+          </dl>
+          <p id="note" class="notice" hidden></p>
+        </div>
+      </div>
+      <div class="context">
+        <p>Intel Core Ultra 9 275HX，请求使用一条 CPU 线程。耗时含建模、试算、目标网格复查及回退。同组比较固定几何、基组、泛函、目标网格与最终 J/K 模型。</p>
+        <p>能量差以 Hartree（Eh）计，衡量同一模型下的数值一致性，无法据此判断与实验的偏差。单次运行不足以确定可重复的加速比。</p>
+      </div>
+      <p class="examples">对照算例 <a data-case="large-2" href="?case=large-2#benchmarks">大缓存</a> <a data-case="eri-2" href="?case=eri-2#benchmarks">四中心 J/K</a> <a data-case="functionals-3" href="?case=functionals-3#benchmarks">原生回退</a> <a data-case="m06grid-1" href="?case=m06grid-1#benchmarks">增量较慢</a></p>
+    </div>
+  </section>
+
+  <section class="methods" id="methods">
+    <div class="wrap">
+      <div class="heading">
+        <div><p class="kicker">02 &nbsp;/&nbsp; 方法对照</p>
+        <h2>时间省在哪一步？</h2></div>
+        <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/FINDINGS.md">完整对照 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="method-grid">
+        <div>
+          <h3>分开看网格和交换更新</h3>
+          <p>即便仍用原生库仑矩阵（J）和交换矩阵（K），粗网格试算也能节省时间。混合精度方案用 FP32 重建 K。增量方案还会复用已有结果，做带符号的低秩更新，用 FP64 累加。</p>
+          <p>求解器在目标网格检查轨道梯度和占据、虚轨道的分块间隙。试算未达标时，回到原生迭代。</p>
+        </div>
+        <div>
+          <table>
+            <caption>咖啡因 · 耗时中位数（秒）</caption>
+            <thead><tr><th scope="col">方法</th><th scope="col"><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/results/core-4.json">全程 SCF</a></th><th scope="col"><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/results/k-global-core-4.json">只回放 K</a></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">原生</th><td>41.54</td><td>11.626</td></tr>
+              <tr><th scope="row">双网格</th><td>29.49</td><td>—</td></tr>
+              <tr><th scope="row">FP32 重建</th><td>—</td><td>5.905</td></tr>
+              <tr><th scope="row">增量 K</th><td>20.72</td><td>3.950</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">SCF 各运行 3 次。K 回放固定相同密度，各运行 2 次，含缓存构建和刷新，不含 J 与网格工作。两列计时范围不同，横线表示没有这一项对照。</p>
+        </div>
+      </div>
+      <aside class="boundary">
+        <h3>增量更新也可能更慢</h3>
+        <p><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/experiments/observations/toluene-4.json">四线程甲苯测试</a>中，双网格对照耗时 2.09 秒，增量 K 耗时 2.13 秒。在单线程 M06-2X 测试中，<a data-case="m06grid-1" href="?case=m06grid-1#benchmarks">加密试算网格</a>也曾慢于原生 PySCF。</p>
+      </aside>
+      <div class="research">
+        <div>
+          <p class="kicker">研究选项 &nbsp;/&nbsp; ATG</p>
+          <h3>几何界改变了什么？</h3>
+        </div>
+        <div>
+          <p>张量算术几何（ATG）为可选筛选规则提供下界。默认基态路径不调用这条规则。八张固定的单重态 TDA 交换表全部触发偏迹保护。直接保护两个偏迹时，系数和测试向量上的交换作用均逐位一致。</p>
+          <p><strong>现有对照没有显示可归因于 ATG 筛选的 CPU 提速。</strong></p>
+          <p>另一项应用是<a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/v0.2.0/CENTERED.md">预先排除存储方案</a>。两份 β-胡萝卜素相距 80 Å，扣除单体项后，要求相对误差不超过 10%。在谱定理假设下，受限稠密网络至少约需 202.42 MB。用<a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/v0.2.0/LOCAL.md">另一种表示</a>只需保留 125.61 MB 的数组。<a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/v0.2.0/COMPARISON.zh-CN.md">查看同行对照和适用条件</a>。</p>
+          <div class="links"><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/THEORY.md">推导 <span aria-hidden="true">↗</span></a><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/experiments/observations/no-floor.json">八张交换表的对照 <span aria-hidden="true">↗</span></a><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/results/photo-azobenzene.json">单重态 TDA 数据 <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="install">
+    <div class="wrap">
+      <p class="kicker">03 &nbsp;/&nbsp; 快速上手</p>
+      <h2>用自己的分子试算</h2>
+      <div class="install-grid">
+        <div>
+          <p>在有兼容 PySCF 安装包的新环境中安装 v0.2.0 wheel。参考环境使用 CPython 3.12 和 PySCF 2.15.1。</p>
+          <div class="links"><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.2.0/sk_pyscf_delta_k-0.2.0-py3-none-any.whl">下载 wheel ↓</a><a href="https://colab.research.google.com/github/ShokouP/Sk-pyscf-delta-k/blob/main/examples/quickstart.ipynb">Colab 示例 <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-head"><span>安装并检查</span><button type="button" data-copy="install-code" hidden>复制</button></div>
+          <pre><code id="install-code">python -m pip install "https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.2.0/sk_pyscf_delta_k-0.2.0-py3-none-any.whl#sha256=a71aba1b7a1529fe5adeb49e78f999829c374d5d0fe72115f171e4fbc6da469e"
+python -m deltak --version</code></pre>
+        </div>
+        <div>
+          <p>将 <code>molecule.xyz</code> 换成自己的 XYZ 文件，坐标单位为埃。适用于有至少一个空轨道、采用实轨道的闭壳层单重态。离子需指定 <code>--charge</code>。比较命令还会运行原生 PySCF。</p>
+          <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/README.zh-CN.md">参数和输出 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="terminal">
+          <div class="terminal-head"><span>估算并对照</span><button type="button" data-copy="run-code" hidden>复制</button></div>
+          <pre><code id="run-code">python -m deltak molecule.xyz --estimate
+python -m deltak molecule.xyz --compare</code></pre>
+        </div>
+      </div>
+      <p class="memory">三组大分子实测采用 <code>--basis "6-31g*" --level 2 --memory 3200 --cap-mb 1500</code>。默认的 384 MB 上限会使这些缓存禁用。请查输出中的 <code>disabled_reason</code>，距离分离杂化还需查看 <code>lr_disabled_reason</code>。缓存上限只约束额外的交换数组。</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-grid">
+    <span>Sk-pyscf-delta-k &nbsp;·&nbsp; <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/LICENSE">MIT</a></span>
+    <div class="links">
+      <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/ALGORITHM.zh-CN.md">算法</a>
+      <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/REFERENCES.md">出处</a>
+      <a href="../media/poster-zh.png" lang="zh-CN">中文海报</a>
+      <a href="https://github.com/ShokouP/Sk-pyscf-delta-k">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" id="toast"></div>
+</body>
+</html>

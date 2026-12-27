@@ -1,0 +1,215 @@
+{
+  "xyz_sha256": "d0817d3235e4da12fa7241c1b443d8ad54528158f7c865cbd2406032e450b026",
+  "basis": "cc-pv5z",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pyscf": "2.15.1",
+  "threads": 4,
+  "geometry": "caffeine",
+  "moment_data": {
+    "n": 1824,
+    "lambda_min": 3.0230593130940143e-06,
+    "ortho_max": 7.052961686904169e-11,
+    "center_bohr": [
+      -0.036565640950222175,
+      -0.007589294428418557,
+      0.007507355710177678
+    ],
+    "max_atom_radius": 7.968836219004235,
+    "cov_bohr2": [
+      [
+        18.492367635592178,
+        -1.9770825325145607,
+        -1.1363303231192048
+      ],
+      [
+        -1.9770825325145607,
+        12.617821565157659,
+        -3.8990535533855324
+      ],
+      [
+        -1.1363303231192048,
+        -3.8990535533855324,
+        4.176083461164319
+      ]
+    ],
+    "mean_r4_bohr4": 1818.8427634909358,
+    "mean_kinetic_Eh": 10.073750752290318,
+    "full_f64_TB": 88.550154436608,
+    "symmetric_f64_TB": 22.16181888,
+    "dipole_pair_MB": 53.231616
+  },
+  "rows": [
+    {
+      "distance_A": 18.0,
+      "axis": [
+        0.11138291802056956,
+        0.374672780478235,
+        0.920442368180611
+      ],
+      "radius_bohr": 16.916752425255282,
+      "one_fragment_tail": 0.012124821390353981,
+      "min_F_Eh": 52.05912061119043,
+      "cosine_lower": 0.019364889133151906,
+      "quadratic_scaled_F": 50.059040725269114,
+      "monopole_rel_upper": 51.63016819143417,
+      "product_rel_upper": 51.56529875486825,
+      "preferred": "unresolved",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 0.0,
+        "cosine_lower": 0.019364889133151906,
+        "rtol": 0.1,
+        "reject": false,
+        "min_relative_F": 0.0,
+        "response_lower": 0.0,
+        "product_lower": 0.0,
+        "product_lower_eV": 0.0
+      },
+      "feasible_cost": null,
+      "cost_ratio_upper": null
+    },
+    {
+      "distance_A": 24.0,
+      "axis": [
+        0.11138291802056956,
+        0.374672780478235,
+        0.920442368180611
+      ],
+      "radius_bohr": 20.512035379168598,
+      "one_fragment_tail": 1.4319305336675027e-07,
+      "min_F_Eh": 39.54480596729064,
+      "cosine_lower": 0.8669016571471152,
+      "quadratic_scaled_F": 0.5165729909470598,
+      "monopole_rel_upper": 0.5750124018168362,
+      "product_rel_upper": 0.5265720267310389,
+      "preferred": "unresolved",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 27018.11077510816,
+        "cosine_lower": 0.8669016571471152,
+        "rtol": 0.1,
+        "reject": false,
+        "min_relative_F": 0.0,
+        "response_lower": 0.0,
+        "product_lower": 0.0,
+        "product_lower_eV": 0.0
+      },
+      "feasible_cost": null,
+      "cost_ratio_upper": null
+    },
+    {
+      "distance_A": 30.0,
+      "axis": [
+        0.11138291802056956,
+        0.374672780478235,
+        0.920442368180611
+      ],
+      "radius_bohr": 21.666310432793395,
+      "one_fragment_tail": 1.7727168606597497e-09,
+      "min_F_Eh": 31.826447047846447,
+      "cosine_lower": 0.9865486171656793,
+      "quadratic_scaled_F": 0.1248496178579869,
+      "monopole_rel_upper": 0.1656969725315683,
+      "product_rel_upper": 0.12698398330217922,
+      "preferred": "unresolved",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 38112.82743803755,
+        "cosine_lower": 0.9865486171656793,
+        "rtol": 0.1,
+        "reject": true,
+        "min_relative_F": 0.2194331887251591,
+        "response_lower": 0.003828826075384524,
+        "product_lower": 0.00012671564839530068,
+        "product_lower_eV": 0.00344810842325912
+      },
+      "feasible_cost": null,
+      "cost_ratio_upper": null
+    },
+    {
+      "distance_A": 40.0,
+      "axis": [
+        0.11138291802056956,
+        0.374672780478235,
+        0.920442368180611
+      ],
+      "radius_bohr": 22.58089995615731,
+      "one_fragment_tail": 4.1872254218957353e-11,
+      "min_F_Eh": 23.98282399613947,
+      "cosine_lower": 0.9975746412052259,
+      "quadratic_scaled_F": 0.04031166720051139,
+      "monopole_rel_upper": 0.07003339189861948,
+      "product_rel_upper": 0.04099154384700917,
+      "preferred": "dipole_product",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 39737.364046329785,
+        "cosine_lower": 0.9975746412052259,
+        "rtol": 0.1,
+        "reject": true,
+        "min_relative_F": 0.31055545741895474,
+        "response_lower": 0.004083331620789132,
+        "product_lower": 0.0001351385525886978,
+        "product_lower_eV": 0.0036773073206751257
+      },
+      "feasible_cost": 40905.861866642794,
+      "cost_ratio_upper": 1.0294055191720985
+    },
+    {
+      "distance_A": 60.0,
+      "axis": [
+        0.11138291802056956,
+        0.374672780478235,
+        0.920442368180611
+      ],
+      "radius_bohr": 23.463951909750055,
+      "one_fragment_tail": 8.980698046924774e-13,
+      "min_F_Eh": 16.043013138813933,
+      "cosine_lower": 0.9994956763918488,
+      "quadratic_scaled_F": 0.01222641339430012,
+      "monopole_rel_upper": 0.031842243668196,
+      "product_rel_upper": 0.012451135599045236,
+      "preferred": "dipole_product",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 40198.01686966411,
+        "cosine_lower": 0.9994956763918488,
+        "rtol": 0.1,
+        "reject": true,
+        "min_relative_F": 0.3463504584551136,
+        "response_lower": 0.003046329471288167,
+        "product_lower": 0.00010081879055872923,
+        "product_lower_eV": 0.0027434190279631127
+      },
+      "feasible_cost": 40905.861866642794,
+      "cost_ratio_upper": 1.017608953179799
+    }
+  ],
+  "scope": "Exact-arithmetic bounds evaluated numerically. ATG cost is conditional."
+}

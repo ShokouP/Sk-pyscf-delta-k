@@ -1,0 +1,121 @@
+{
+  "sha": "e0c9a135754de15e53cc9e77188b4ccce449731ef85000b64c1bd472a66462c0",
+  "basis": "6-31g*",
+  "xc": "CAM-B3LYP",
+  "level": 2,
+  "o": 74,
+  "v": 254,
+  "dimension": 18796,
+  "cap_mb": 384,
+  "soft_memory": 3200,
+  "ground_E_Eh": -850.3411693131472,
+  "reference_s": 6.309953599993605,
+  "reloaded": true,
+  "reference_checks": {
+    "orthogonality_max": 3.7220920789948764e-13,
+    "grad": 5.6325452691320804e-08,
+    "canonical_max_Eh": 2.9310234239687816e-08,
+    "energy_diff_Eh": 0.0
+  },
+  "excited": {
+    "mode": "witness",
+    "xc": "CAM-B3LYP",
+    "nstates": 3,
+    "singlet": true,
+    "eV": [
+      5.228312139647972,
+      6.223251457910146,
+      7.062235624188649
+    ],
+    "oscillator": [
+      0.04017985636670842,
+      0.039693117766400894,
+      0.0002679026079677753
+    ],
+    "solve_s": 450.65895420000015,
+    "tol": 5e-07,
+    "dimension": 18796,
+    "occ": 74,
+    "virtual": 254,
+    "cap_bytes": 384000000,
+    "dense_equivalent_MB": 1413.158464,
+    "trace_bytes": 559936,
+    "protected": true,
+    "layout": "double_triangle",
+    "groups": null,
+    "table_bytes": 359473500,
+    "spmv_calls_per_vector": 5476,
+    "retained_K_bytes": 360033436,
+    "retained_K_MB": 360.033436,
+    "storage_dtype": "float32",
+    "K_F": 15.35448162418999,
+    "storage_error_F": 1.8106496175766851e-07,
+    "relative_storage_F": 1.1792320065850507e-08,
+    "gamma": 0.8720492532872193,
+    "budget_floor": 705.5189458460057,
+    "budget": 16.0,
+    "dropped_couplings": 0,
+    "partial_traces": "witness",
+    "applications": {
+      "batches": 19,
+      "vectors": 324
+    },
+    "omega": 0.33,
+    "full_weight": 0.19,
+    "lr_additional_weight": 0.46,
+    "ov_MB": 293.518336,
+    "precompute_s": 7.879075399992871,
+    "residual_Eh": [
+      1.8864203411726178e-07,
+      6.908295949589586e-08,
+      3.2547137101899457e-07
+    ],
+    "residual_limit": 4e-06,
+    "total_s": 461.0803706000006,
+    "implementation": "pairpack",
+    "cache_builds": 1,
+    "orthogonality_F": 3.942405871583009e-15
+  },
+  "groups_requested": null,
+  "environment": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pyscf": "2.15.1",
+    "deltak": "0.1.0",
+    "threads": 4,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 4
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 4
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 4
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "source_sha256": {
+    "grouped": "1a221574a19753057dee1a5b684bfc5884c4fa18792a6cd465dc73cb56ec02e7",
+    "packed": "b776ce9fd01e3b97e3ac7c28c8adba887cfadcec355b15619c40ce466b187fab",
+    "adapter": "05168a5c25d1105c1f987e8d5c2c51f17d4e35bbb257c842b5335e193ede931d",
+    "tda": "dd8dde93bcff71e3818e58bea380f2ff6edfc1266dd34dc4c465294e18e7e6b1",
+    "witness": "df2d2601e3743c3565d44bf2cece09892faec1eb69e0d021bb271d6aeae708ab"
+  },
+  "cap_scope": "Retained K arrays including FP64 trace corrections. OV, DF factors, setup and action workspace are separate."
+}

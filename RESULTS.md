@@ -154,6 +154,9 @@ Source files are linked in the first column of each table. Times are in seconds.
 | [check-delta-core-4](results/check-delta-core-4.json) | 4.55e-13 | 1.57e-06 | 9.95e-14 | 2.96e-12 | 6.59e-07 | 3.25e-08 | 6.78e-07 |
 | [check-delta-eri-2](results/check-delta-eri-2.json) | 0.00e+00 | 1.41e-06 | 0.00e+00 | 4.77e-12 | 6.41e-07 | 3.90e-08 | 2.30e-06 |
 | [check-delta-functionals-1](results/check-delta-functionals-1.json) | 0.00e+00 | 1.10e-06 | 2.84e-14 | 6.82e-13 | 4.96e-07 | 3.12e-08 | 1.96e-06 |
+| [check-delta-large-1](results/check-delta-large-1.json) | 0.00e+00 | 2.14e-06 | 2.84e-14 | 4.55e-13 | 1.11e-06 | 3.92e-08 | 4.47e-06 |
+| [check-delta-large-2](results/check-delta-large-2.json) | 0.00e+00 | 2.39e-06 | 5.68e-14 | -2.27e-12 | 1.18e-06 | 3.79e-08 | 5.12e-06 |
+| [check-delta-large-3](results/check-delta-large-3.json) | 0.00e+00 | 2.33e-06 | 8.53e-14 | 0.00e+00 | 1.09e-06 | 4.06e-08 | 3.23e-06 |
 
 ## One frozen-Fock step, calculated from each recorded gradient and block gap
 
@@ -201,6 +204,9 @@ These diagnostics concern a fixed matrix. They do not bound the self-consistent 
 | [check-delta-core-4](results/check-delta-core-4.json) | 9.46e-07 | 5.48e-06 | 8.53e-13 | 6.09e-12 |
 | [check-delta-eri-2](results/check-delta-eri-2.json) | 1.27e-06 | 5.58e-06 | 9.77e-13 | 5.58e-12 |
 | [check-delta-functionals-1](results/check-delta-functionals-1.json) | 1.02e-06 | 2.47e-06 | 6.74e-13 | 1.91e-12 |
+| [check-delta-large-1](results/check-delta-large-1.json) | 1.47e-06 | 6.78e-06 | 1.80e-12 | 1.03e-11 |
+| [check-delta-large-2](results/check-delta-large-2.json) | 1.68e-06 | 8.09e-06 | 2.31e-12 | 1.37e-11 |
+| [check-delta-large-3](results/check-delta-large-3.json) | 1.36e-06 | 6.12e-06 | 1.84e-12 | 1.01e-11 |
 
 ## S66 interaction energies in kcal/mol, no counterpoise
 

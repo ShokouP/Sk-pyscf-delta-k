@@ -1,0 +1,119 @@
+{
+  "environment": {
+    "deltak": "0.1.0",
+    "python": "3.12.10",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "threads": 4,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 4
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 4
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 4
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "geometry": "azobenzene",
+  "sha": "12c6c1424f53e05e618c686fb83f3877030b57cdee3a173598ff65d4ba8d0b9c",
+  "basis": "6-31+g*",
+  "xc": "CAM-B3LYP",
+  "level": 2,
+  "nao": 272,
+  "o": 48,
+  "v": 224,
+  "dimension": 10752,
+  "dense_K_MB": 462.422016,
+  "cap_mb": 384.0,
+  "soft_memory": 2600,
+  "ground_E_Eh": -572.4475448657606,
+  "reference_s": 2.5215833999973256,
+  "reloaded": true,
+  "method": "native",
+  "dense_refused": "projected K needs 462.4 MB, cap 384.0 MB",
+  "excited": {
+    "mode": "native",
+    "xc": "CAM-B3LYP",
+    "nstates": 5,
+    "singlet": true,
+    "eV": [
+      2.9060001199653387,
+      4.224150953870955,
+      4.747287140744024,
+      4.761431801182527,
+      5.5271510537782085
+    ],
+    "oscillator": [
+      2.790237965981592e-27,
+      0.9957423810197787,
+      0.0352553981353819,
+      3.5825848714968903e-23,
+      1.2147117887484054e-25
+    ],
+    "solve_s": 328.90160620000097,
+    "tol": 5e-07,
+    "residual_Eh": [
+      2.2330673234554493e-07,
+      1.8700674754768585e-07,
+      1.325579806441042e-07,
+      9.71024193980207e-08,
+      2.8129830746106074e-07
+    ],
+    "residual_limit": 4e-06,
+    "total_s": 337.0212220000103,
+    "parity": {
+      "inversion": [
+        1.000000000000003,
+        -1.0000000000000033,
+        -1.0,
+        1.0000000000000024,
+        1.0000000000000107
+      ],
+      "mirror_xy": [
+        -1.000000000000003,
+        1.000000000000003,
+        1.0,
+        1.0000000000000027,
+        1.0000000000000107
+      ],
+      "C2h": [
+        "Bg",
+        "Bu",
+        "Bu",
+        "Ag",
+        "Ag"
+      ]
+    },
+    "residual_eV": [
+      6.076485694719443e-06,
+      5.088712795864768e-06,
+      3.6070863813384077e-06,
+      2.6422914177154775e-06,
+      7.65451683109557e-06
+    ],
+    "orthogonality_F": 1.1184169819125572e-13
+  }
+}

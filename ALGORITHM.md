@@ -1,5 +1,7 @@
 # How Sk-pyscf-delta-k spends precision
 
+A separate question in version 0.2.0 is **which representations to try**. We use one-electron moments to bound a fragment interaction, [test candidate network sizes](CENTERED.md) and [protect a chosen orbital space](LOCAL.md). Only the exclusion of competing networks needs the ATG hypothesis. [Numerical and literature comparisons](COMPARISON.md) explain the distinction.
+
 [中文算法简介](ALGORITHM.zh-CN.md) · [Install](README.md) · [Exact definitions and proofs](THEORY.md) · [Controls and limitations](FINDINGS.md) · [Raw measurements](RESULTS.md)
 
 Hybrid density functional theory mixes a density functional with a fraction of Hartree–Fock exchange. Computing that exchange matrix can require repeated passes over a large integral tensor. The program addresses two different workloads. A ground-state calculation has a changing density. A vertical excitation calculation has repeated response vectors on fixed orbitals.

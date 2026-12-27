@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 PC = {
+    "beta-carotene": (5280489, 96, "OENHQHLEOONYIE-JLTXGRSLSA-N"),
     "estradiol": (5757, 44, "VOXZDWNPVJITMN-ZBRFXRBCSA-N"),
     "strychnine": (441071, 47, "QMGVPVSNSZLJIA-FVWCLLPLSA-N"),
     "tetrodotoxin": (11174599, 39, "CFMYXEVWODSLAX-QOZOJKKESA-N"),

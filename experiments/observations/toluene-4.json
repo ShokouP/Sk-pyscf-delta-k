@@ -1,0 +1,4900 @@
+{
+  "complete": true,
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "deltak": "0.1.0",
+    "threads": 4,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 4
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 4
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 4
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "case": {
+    "name": "toluene",
+    "xyz_sha256": "59f8412f3f694d3c917e88888a444fa92cd3cac557e928db79826e4afca98c89",
+    "basis": "def2-svp",
+    "xc": "PBE0",
+    "target": "df",
+    "nao": 138,
+    "electrons": 50,
+    "atoms": 15,
+    "methods": [
+      "native",
+      "grid",
+      "mixed",
+      "delta"
+    ],
+    "warmup": [
+      {
+        "method": "native",
+        "target": "df",
+        "accepted": "native",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.0428870282272,
+        "grad": 1.4488951448353246e-06,
+        "gap": 0.2516578233830264,
+        "frozen_fock": {
+          "projector_F": 4.071097684819379e-06,
+          "sin_theta_max": 2.878700779808637e-06,
+          "linear_drop_Eh": 4.170935583298397e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "native",
+            "cycles": 10,
+            "converged": true
+          }
+        ],
+        "coarse_points": 0,
+        "disabled_reason": null,
+        "fine_calls": 11,
+        "coarse_calls": 0,
+        "fine_s": 3.3631134999741334,
+        "coarse_s": 0.0,
+        "jk_s": 0.24004609999246895,
+        "native_jk_calls": 11,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 0.0,
+        "seconds": 3.4390256000042427,
+        "wall_s": 3.443013600000995,
+        "run": -1,
+        "position": 1,
+        "df_check": {
+          "energy_Eh": -271.0428870282272,
+          "grad": 1.4488951110646404e-06,
+          "block_gap_Eh": 0.25165782338302695,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.5055982878518914e-13,
+          "fine_points": 177296,
+          "check_s": 0.6314941000018734,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 0.0,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 0.0,
+        "dDip_D": 0.0,
+        "dE_Eh": 0.0,
+        "df_verified": true
+      },
+      {
+        "method": "grid",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822697,
+        "grad": 7.828962789013869e-07,
+        "gap": 0.2516578393452984,
+        "frozen_fock": {
+          "projector_F": 2.1997775599483933e-06,
+          "sin_theta_max": 1.555477629741506e-06,
+          "linear_drop_Eh": 1.2177776482389744e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.0428435752271,
+            "fine_grad": 0.015561651900521186,
+            "fine_gap": 0.25161843569604675
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.0428870279696,
+            "fine_grad": 3.27071059645728e-05,
+            "fine_gap": 0.2516578274001855,
+            "defect": 7.059117052010677e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.04288702822697,
+            "fine_grad": 7.828962789013869e-07,
+            "fine_gap": 0.2516578393452984,
+            "defect": 8.082978730783452e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 1.0970006999850739,
+        "coarse_s": 1.2545637000002898,
+        "jk_s": 0.5270672000187915,
+        "native_jk_calls": 27,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 5.944767933278112e-10,
+        "seconds": 2.5085303999949247,
+        "wall_s": 2.5174946000042837,
+        "run": -1,
+        "position": 3,
+        "df_check": {
+          "energy_Eh": -271.04288702822697,
+          "grad": 7.82896281751894e-07,
+          "block_gap_Eh": 0.25165783934529645,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.552418338602567e-13,
+          "fine_points": 177296,
+          "check_s": 0.6733379999932367,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 2.2737367544323206e-13,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 6.593663804981642e-07,
+        "dDip_D": 5.878136822929104e-06,
+        "dE_Eh": 2.2737367544323206e-13,
+        "df_verified": true
+      },
+      {
+        "method": "mixed",
+        "target": "df",
+        "accepted": "fallback",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.0428870282265,
+        "grad": 2.1773111486811107e-06,
+        "gap": 0.25165778094570534,
+        "frozen_fock": {
+          "projector_F": 6.117798035887665e-06,
+          "sin_theta_max": 4.32593647710591e-06,
+          "linear_drop_Eh": 9.418909720088986e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.04284357571197,
+            "fine_grad": 0.0155618243798476,
+            "fine_gap": 0.25161845983880227
+          },
+          {
+            "stage": "match",
+            "cycles": 60,
+            "converged": false
+          },
+          {
+            "stage": "native",
+            "cycles": 7,
+            "converged": true
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 9,
+        "coarse_calls": 71,
+        "fine_s": 3.1368096000078367,
+        "coarse_s": 3.080310799938161,
+        "jk_s": 1.0876200000056997,
+        "native_jk_calls": 9,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.09937899999204092,
+        "correction_round_F": 5.889439349945345e-10,
+        "update_counts": {
+          "build": 70,
+          "native": 9,
+          "reuse": 1
+        },
+        "setup_s": 0.0360484999982873,
+        "cache_MB": 50.961744,
+        "naux": 669,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.010628500007442199
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008595399995101616
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007327400002395734
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007197500002803281
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008311599987791851
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01261819999490399
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0072216999978991225
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007631600004970096
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008104599997750483
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007345499994698912
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.0004873999860137701
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006997499993303791
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007280299992999062
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008775100010097958
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00831490001291968
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007646699988981709
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009321200006525032
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007769300005747937
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0075739000021712855
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009158700006082654
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008124899992253631
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007905299993581139
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007857200005673803
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008727799999178387
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007457200001226738
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008038600004510954
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00686649999988731
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007134100000257604
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00873620000493247
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0066144000011263415
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00693390000378713
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007034899987047538
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009044200007338077
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007295300005353056
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007499599989387207
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007587200001580641
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009357200004160404
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007365199999185279
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007104599993908778
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007250700000440702
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009249499998986721
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008024599999771453
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007612200002768077
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007260300000780262
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008935699996072799
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007599599994136952
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006928899994818494
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007102899995516054
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009263400002964772
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008629599993582815
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00849259999813512
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008221999989473261
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009016600000904873
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010730199996032752
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009202600005664863
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008772400004090741
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01024679999682121
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00923270000203047
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010012500002630986
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008158600001479499
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007325799990212545
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008850500002154149
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008434200004558079
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009663899996667169
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009009000001242384
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008602899994002655
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010672900010831654
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008866099989973009
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010808499995619059
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008887100004358217
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00930220000736881
+          }
+        ],
+        "overlap_condition": null,
+        "seconds": 6.6626173999975435,
+        "wall_s": 6.670777799998177,
+        "run": -1,
+        "position": 2,
+        "df_check": {
+          "energy_Eh": -271.0428870282265,
+          "grad": 2.177311245449037e-06,
+          "block_gap_Eh": 0.2516577809457125,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.578387757514559e-13,
+          "fine_points": 177296,
+          "check_s": 0.6169064999994589,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 6.821210263296962e-13,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 1.0895318563176037e-06,
+        "dDip_D": 1.4596195453202082e-05,
+        "dE_Eh": 6.821210263296962e-13,
+        "df_verified": true
+      },
+      {
+        "method": "delta",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822845,
+        "grad": 1.4343827273763587e-06,
+        "gap": 0.2516578458520251,
+        "frozen_fock": {
+          "projector_F": 4.0303204134595675e-06,
+          "sin_theta_max": 2.8498668947118304e-06,
+          "linear_drop_Eh": 4.087799849096349e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.04284357534067,
+            "fine_grad": 0.01556178069524743,
+            "fine_gap": 0.2516185041481569
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.0428870279589,
+            "fine_grad": 3.344888283517824e-05,
+            "fine_gap": 0.25165784188868395,
+            "defect": 7.058331157050457e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.04288702822845,
+            "fine_grad": 1.4343827273763587e-06,
+            "fine_gap": 0.2516578458520251,
+            "defect": 7.497960585745034e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 1.0419045000016922,
+        "coarse_s": 1.125558500047191,
+        "jk_s": 0.40231230002245866,
+        "native_jk_calls": 3,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.09664990000601392,
+        "correction_round_F": 6.595840032638202e-10,
+        "update_counts": {
+          "build": 11,
+          "low_rank": 2,
+          "tail": 9,
+          "native": 3,
+          "reuse": 2
+        },
+        "setup_s": 0.05128050000348594,
+        "cache_MB": 50.961744,
+        "naux": 669,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.015209999997750856
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008540900002117269
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008329100004630163
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009162600006675348
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0095253000035882
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00955410000460688
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01149720000103116
+          },
+          {
+            "kind": "low_rank",
+            "rank": 9,
+            "tail_F": 0.0003780413971953345,
+            "seconds": 0.010762499994598329
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.00039463251643023225,
+            "seconds": 0.0008170000073732808
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.00037629572528337786,
+            "seconds": 0.0007348000071942806
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00041849999979604036
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01309370000672061
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009097400004975498
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009656600013840944
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008879299988620915
+          },
+          {
+            "kind": "low_rank",
+            "rank": 14,
+            "tail_F": 7.707183442161132e-05,
+            "seconds": 0.012309199999435805
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.810067107830851e-05,
+            "seconds": 0.0008569000056013465
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.235662645556036e-05,
+            "seconds": 0.0007819000020390376
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.324121115078373e-05,
+            "seconds": 0.0007785999914631248
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00036499999987427145
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 3.532423680163598e-05,
+            "seconds": 0.0007214000070234761
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.2670793935424265e-05,
+            "seconds": 0.0007819000020390376
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.508979842433779e-05,
+            "seconds": 0.0006678999925497919
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.5280639009837312e-05,
+            "seconds": 0.0018179000035161152
+          }
+        ],
+        "overlap_condition": 21858.884010802503,
+        "seconds": 2.314372300010291,
+        "wall_s": 2.3259198000014294,
+        "run": -1,
+        "position": 0,
+        "df_check": {
+          "energy_Eh": -271.04288702822845,
+          "grad": 1.4343826838902701e-06,
+          "block_gap_Eh": 0.25165784585202894,
+          "trace_error": 7.105427357601002e-14,
+          "idempotency_F": 4.5092527712812193e-13,
+          "fine_points": 177296,
+          "check_s": 0.6147742000030121,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": -1.2505552149377763e-12,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 7.990921867153688e-07,
+        "dDip_D": 5.689616256127066e-06,
+        "dE_Eh": -1.2505552149377763e-12,
+        "df_verified": true
+      }
+    ],
+    "runs": [
+      {
+        "method": "native",
+        "target": "df",
+        "accepted": "native",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822674,
+        "grad": 1.448895156579455e-06,
+        "gap": 0.25165782338302056,
+        "frozen_fock": {
+          "projector_F": 4.071097717818067e-06,
+          "sin_theta_max": 2.878700803142233e-06,
+          "linear_drop_Eh": 4.1709356509141686e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "native",
+            "cycles": 10,
+            "converged": true
+          }
+        ],
+        "coarse_points": 0,
+        "disabled_reason": null,
+        "fine_calls": 11,
+        "coarse_calls": 0,
+        "fine_s": 3.4369435000262456,
+        "coarse_s": 0.0,
+        "jk_s": 0.22891400002117734,
+        "native_jk_calls": 11,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 0.0,
+        "seconds": 3.5165062000014586,
+        "wall_s": 3.5217485000030138,
+        "run": 0,
+        "position": 0,
+        "df_check": {
+          "energy_Eh": -271.04288702822674,
+          "grad": 1.4488951216916267e-06,
+          "block_gap_Eh": 0.2516578233830235,
+          "trace_error": 4.973799150320701e-14,
+          "idempotency_F": 4.4500297321439077e-13,
+          "fine_points": 177296,
+          "check_s": 0.6206792999873869,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 0.0,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 0.0,
+        "dDip_D": 0.0,
+        "dE_Eh": 0.0,
+        "df_verified": true
+      },
+      {
+        "method": "grid",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822697,
+        "grad": 7.828962899659467e-07,
+        "gap": 0.2516578393452936,
+        "frozen_fock": {
+          "projector_F": 2.199777591037573e-06,
+          "sin_theta_max": 1.5554776517248757e-06,
+          "linear_drop_Eh": 1.2177776826603482e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.0428435752263,
+            "fine_grad": 0.015561651900517792,
+            "fine_gap": 0.2516184356960458
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.04288702797004,
+            "fine_grad": 3.270710596948859e-05,
+            "fine_gap": 0.25165782740018705,
+            "defect": 7.059118121988117e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.04288702822697,
+            "fine_grad": 7.828962899659467e-07,
+            "fine_gap": 0.2516578393452936,
+            "defect": 7.904857324270154e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 1.0922434000094654,
+        "coarse_s": 1.131434899958549,
+        "jk_s": 0.45134969998616725,
+        "native_jk_calls": 27,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 5.944761956967797e-10,
+        "seconds": 2.3637563999945996,
+        "wall_s": 2.3685427000018535,
+        "run": 0,
+        "position": 1,
+        "df_check": {
+          "energy_Eh": -271.04288702822697,
+          "grad": 7.828962939069992e-07,
+          "block_gap_Eh": 0.2516578393452969,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.4818633818941095e-13,
+          "fine_points": 177296,
+          "check_s": 0.5825840000034077,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": -2.2737367544323206e-13,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 6.593663831804978e-07,
+        "dDip_D": 5.878137114235523e-06,
+        "dE_Eh": -2.2737367544323206e-13,
+        "df_verified": true
+      },
+      {
+        "method": "mixed",
+        "target": "df",
+        "accepted": "fallback",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822686,
+        "grad": 2.177304770341083e-06,
+        "gap": 0.25165778094275415,
+        "frozen_fock": {
+          "projector_F": 6.117780114131323e-06,
+          "sin_theta_max": 4.325923804510469e-06,
+          "linear_drop_Eh": 9.418854535692691e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.04284357567934,
+            "fine_grad": 0.015561826834121075,
+            "fine_gap": 0.25161845994224324
+          },
+          {
+            "stage": "match",
+            "cycles": 60,
+            "converged": false
+          },
+          {
+            "stage": "native",
+            "cycles": 7,
+            "converged": true
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 9,
+        "coarse_calls": 71,
+        "fine_s": 2.7350508000090485,
+        "coarse_s": 3.006410300004063,
+        "jk_s": 0.9988832000090042,
+        "native_jk_calls": 9,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.09968249998928513,
+        "correction_round_F": 5.947121270987306e-10,
+        "update_counts": {
+          "build": 70,
+          "native": 9,
+          "reuse": 1
+        },
+        "setup_s": 0.03721019999647979,
+        "cache_MB": 50.961744,
+        "naux": 669,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.01056369999423623
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006946200010133907
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007412199993268587
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006690800000797026
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008769799998844974
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006945300003280863
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006553400002303533
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006001900008413941
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006765500002074987
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009614700000383891
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.0003495999990263954
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007288599997991696
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010121300001628697
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006880400003865361
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.012457699995138682
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0069532000052277
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006750300002750009
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007535900003858842
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008997400000225753
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006756899994798005
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00668500000028871
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007026399995083921
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006909999996423721
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008355800004210323
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006877099993289448
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0064298000070266426
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.016526699997484684
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006441699995775707
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007808999987901188
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007263399995281361
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0071060000045690686
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007264500003657304
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0064436000102432445
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006740299999364652
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007173000005423091
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007776099999318831
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010018599990871735
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007496999998693354
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008621100001619197
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00714499999594409
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006951200004550628
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007549100002506748
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007992299986653961
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.011320599995087832
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007129200006602332
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00786800000059884
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006654200013144873
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00670650000392925
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006768799998098984
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006948900001589209
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010162900012801401
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007474400001228787
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007618699994054623
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006786199999623932
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006732200010446832
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007337899995036423
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007009099994320422
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008686899993335828
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007721999994828366
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006933999989996664
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006193499997607432
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006950399998459034
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00743250000232365
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007728999989922158
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009033800000906922
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01180690000182949
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007165300004999153
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.014524300000630319
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007447600000887178
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007440999994287267
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007398100002319552
+          }
+        ],
+        "overlap_condition": null,
+        "seconds": 6.185985100004473,
+        "wall_s": 6.192639499990037,
+        "run": 0,
+        "position": 3,
+        "df_check": {
+          "energy_Eh": -271.04288702822686,
+          "grad": 2.1773048684222774e-06,
+          "block_gap_Eh": 0.25165778094275365,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.511675348825032e-13,
+          "fine_points": 177296,
+          "check_s": 0.6020921000017552,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": -1.1368683772161603e-13,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 1.0895262862671107e-06,
+        "dDip_D": 1.4596074984863612e-05,
+        "dE_Eh": -1.1368683772161603e-13,
+        "df_verified": true
+      },
+      {
+        "method": "delta",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822583,
+        "grad": 1.4343315931550065e-06,
+        "gap": 0.25165784663662577,
+        "frozen_fock": {
+          "projector_F": 4.0301767242508105e-06,
+          "sin_theta_max": 2.8497652910979346e-06,
+          "linear_drop_Eh": 4.087508390098341e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.0428435791385,
+            "fine_grad": 0.015561263024224727,
+            "fine_gap": 0.25161873388782463
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.042887027958,
+            "fine_grad": 3.323742525435745e-05,
+            "fine_gap": 0.2516578511858947,
+            "defect": 7.058335211446165e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.04288702822583,
+            "fine_grad": 1.4343315931550065e-06,
+            "fine_gap": 0.25165784663662577,
+            "defect": 7.376668720304735e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 0.9875528999837115,
+        "coarse_s": 1.0610760000126902,
+        "jk_s": 0.375927400047658,
+        "native_jk_calls": 3,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.08399050000298303,
+        "correction_round_F": 6.54405882738499e-10,
+        "update_counts": {
+          "build": 11,
+          "low_rank": 2,
+          "tail": 9,
+          "native": 3,
+          "reuse": 2
+        },
+        "setup_s": 0.05335420000483282,
+        "cache_MB": 50.961744,
+        "naux": 669,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.010758199990959838
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006791200008592568
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008118400000967085
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010873699997318909
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009967299993149936
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009110699989832938
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010028400007286109
+          },
+          {
+            "kind": "low_rank",
+            "rank": 9,
+            "tail_F": 0.00037805130105659146,
+            "seconds": 0.009315400006016716
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.00039407102553969483,
+            "seconds": 0.0007181999972090125
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.0003760426555964021,
+            "seconds": 0.0008050999895203859
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00039200000173877925
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.013261600004625507
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008440400008112192
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008576699998229742
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008496999987983145
+          },
+          {
+            "kind": "low_rank",
+            "rank": 14,
+            "tail_F": 7.690932185224243e-05,
+            "seconds": 0.009330600005341694
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.791671419870298e-05,
+            "seconds": 0.0007781000022077933
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.21898100350605e-05,
+            "seconds": 0.0008658000006107613
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.309011009326832e-05,
+            "seconds": 0.0007332999957725406
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00034749999758787453
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 3.5258272097711475e-05,
+            "seconds": 0.0008230999956140295
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.26523691125004e-05,
+            "seconds": 0.000665100000333041
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.50576294100229e-05,
+            "seconds": 0.0007840000034775585
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.524933659565956e-05,
+            "seconds": 0.0007905999955255538
+          }
+        ],
+        "overlap_condition": 21858.884010802503,
+        "seconds": 2.186447100000805,
+        "wall_s": 2.196169500006363,
+        "run": 0,
+        "position": 2,
+        "df_check": {
+          "energy_Eh": -271.04288702822583,
+          "grad": 1.4343315575444848e-06,
+          "block_gap_Eh": 0.2516578466366224,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.390400362617644e-13,
+          "fine_points": 177296,
+          "check_s": 0.5994052000023657,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 9.094947017729282e-13,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 7.989937226658698e-07,
+        "dDip_D": 5.690005891245274e-06,
+        "dE_Eh": 9.094947017729282e-13,
+        "df_verified": true
+      },
+      {
+        "method": "native",
+        "target": "df",
+        "accepted": "native",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.0428870282265,
+        "grad": 1.4488951469880222e-06,
+        "gap": 0.2516578233830222,
+        "frozen_fock": {
+          "projector_F": 4.071097690868085e-06,
+          "sin_theta_max": 2.878700784085718e-06,
+          "linear_drop_Eh": 4.170935595692411e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "native",
+            "cycles": 10,
+            "converged": true
+          }
+        ],
+        "coarse_points": 0,
+        "disabled_reason": null,
+        "fine_calls": 11,
+        "coarse_calls": 0,
+        "fine_s": 2.9282794000027934,
+        "coarse_s": 0.0,
+        "jk_s": 0.22233479998249095,
+        "native_jk_calls": 11,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 0.0,
+        "seconds": 3.000848199997563,
+        "wall_s": 3.004755699992529,
+        "run": 1,
+        "position": 2,
+        "df_check": {
+          "energy_Eh": -271.0428870282265,
+          "grad": 1.4488951124224713e-06,
+          "block_gap_Eh": 0.25165782338302445,
+          "trace_error": 6.394884621840902e-14,
+          "idempotency_F": 4.403035237252803e-13,
+          "fine_points": 177296,
+          "check_s": 0.5787625000084518,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 0.0,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 0.0,
+        "dDip_D": 0.0,
+        "dE_Eh": 0.0,
+        "df_verified": true
+      },
+      {
+        "method": "grid",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822856,
+        "grad": 7.828962395467996e-07,
+        "gap": 0.2516578393452884,
+        "frozen_fock": {
+          "projector_F": 2.1997774493701825e-06,
+          "sin_theta_max": 1.5554775515509034e-06,
+          "linear_drop_Eh": 1.2177775258086655e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.0428435752265,
+            "fine_grad": 0.015561651900514619,
+            "fine_gap": 0.2516184356960465
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.04288702797004,
+            "fine_grad": 3.270710596527416e-05,
+            "fine_gap": 0.2516578274001823,
+            "defect": 7.059118484198379e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.04288702822856,
+            "fine_grad": 7.828962395467996e-07,
+            "fine_gap": 0.2516578393452884,
+            "defect": 8.011438734634169e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 0.8350221000000602,
+        "coarse_s": 0.9803639999881852,
+        "jk_s": 0.3955848999612499,
+        "native_jk_calls": 27,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 5.944768021066694e-10,
+        "seconds": 1.9385075999889523,
+        "wall_s": 1.943011099996511,
+        "run": 1,
+        "position": 0,
+        "df_check": {
+          "energy_Eh": -271.04288702822856,
+          "grad": 7.828962433387888e-07,
+          "block_gap_Eh": 0.2516578393452855,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.382081167316624e-13,
+          "fine_points": 177296,
+          "check_s": 0.6126064999989467,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": -2.0463630789890885e-12,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 6.593663577262789e-07,
+        "dDip_D": 5.8781368939347995e-06,
+        "dE_Eh": -2.0463630789890885e-12,
+        "df_verified": true
+      },
+      {
+        "method": "mixed",
+        "target": "df",
+        "accepted": "fallback",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822583,
+        "grad": 2.177311161713844e-06,
+        "gap": 0.2516577809457026,
+        "frozen_fock": {
+          "projector_F": 6.11779807250704e-06,
+          "sin_theta_max": 4.325936502999718e-06,
+          "linear_drop_Eh": 9.41890983284664e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.04284357571106,
+            "fine_grad": 0.015561824380139543,
+            "fine_gap": 0.251618459838863
+          },
+          {
+            "stage": "match",
+            "cycles": 60,
+            "converged": false
+          },
+          {
+            "stage": "native",
+            "cycles": 7,
+            "converged": true
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 9,
+        "coarse_calls": 71,
+        "fine_s": 2.3344175000092946,
+        "coarse_s": 2.644456900015939,
+        "jk_s": 0.8943163999792887,
+        "native_jk_calls": 9,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.08132560001104139,
+        "correction_round_F": 5.889492035264987e-10,
+        "update_counts": {
+          "build": 70,
+          "native": 9,
+          "reuse": 1
+        },
+        "setup_s": 0.034799800007021986,
+        "cache_MB": 50.961744,
+        "naux": 669,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.009400499999173917
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006950599999981932
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006782800002838485
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006611699995119125
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006823599993367679
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0068426999932853505
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006874300001072697
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006735700007993728
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006280299989157356
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006712300004437566
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00035689999640453607
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006894599995575845
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006635500001721084
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006328600007691421
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0064098000002559274
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006734599999617785
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007446700008586049
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006613399993511848
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006438800002797507
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006302299996605143
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0065273000072920695
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007063600001856685
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0065381000022171065
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006240899994736537
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006302599998889491
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006103699997765943
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006801399998948909
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006983999992371537
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0068076000025030226
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006543900002725422
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007240200007800013
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007208600000012666
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006694499999866821
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006478399998741224
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006986499996855855
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006598500011023134
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006912000011652708
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006879199994727969
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007213500008219853
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007663500000489876
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007153500002459623
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0073161000036634505
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006497300011687912
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006377300000167452
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006529300007969141
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0065636000072117895
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007662400006665848
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006855799991171807
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007422299997415394
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006648399998084642
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007004400002188049
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007177799998316914
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007257100005517714
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006666799992672168
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006434900002204813
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00714660000812728
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006748599989805371
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00656130000425037
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006821899994974956
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006687400004011579
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006554699997650459
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0071327999903587624
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007106600009137765
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006991100002778694
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006602599998586811
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006715000010444783
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0070829000032972544
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007405500000459142
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007597099989652634
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007374700013315305
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007015499999397434
+          }
+        ],
+        "overlap_condition": null,
+        "seconds": 5.373399000003701,
+        "wall_s": 5.380213099997491,
+        "run": 1,
+        "position": 1,
+        "df_check": {
+          "energy_Eh": -271.04288702822583,
+          "grad": 2.1773112614823624e-06,
+          "block_gap_Eh": 0.25165778094570024,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.554704705332486e-13,
+          "fine_points": 177296,
+          "check_s": 0.5797402000025613,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 6.821210263296962e-13,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 1.0895318462725822e-06,
+        "dDip_D": 1.4596194659860299e-05,
+        "dE_Eh": 6.821210263296962e-13,
+        "df_verified": true
+      },
+      {
+        "method": "delta",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822606,
+        "grad": 1.4347127625288943e-06,
+        "gap": 0.25165784644864553,
+        "frozen_fock": {
+          "projector_F": 4.0312477347933135e-06,
+          "sin_theta_max": 2.8505226099152613e-06,
+          "linear_drop_Eh": 4.089681168322598e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.04284357506305,
+            "fine_grad": 0.015561821323563697,
+            "fine_gap": 0.2516185065948836
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.04288702796003,
+            "fine_grad": 3.328428743997825e-05,
+            "fine_gap": 0.25165784870702146,
+            "defect": 7.058560531209013e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.04288702822606,
+            "fine_grad": 1.4347127625288943e-06,
+            "fine_gap": 0.25165784644864553,
+            "defect": 7.40400796228613e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 0.9295627000101376,
+        "coarse_s": 0.9886351999739418,
+        "jk_s": 0.3510019000095781,
+        "native_jk_calls": 3,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.08098579999932554,
+        "correction_round_F": 6.163494875563486e-10,
+        "update_counts": {
+          "build": 11,
+          "low_rank": 2,
+          "tail": 9,
+          "native": 3,
+          "reuse": 2
+        },
+        "setup_s": 0.039458300001570024,
+        "cache_MB": 50.961744,
+        "naux": 669,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.009817500002100132
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006410299989511259
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006804799995734356
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006698299999698065
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00800429999071639
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007758499996270984
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007576300005894154
+          },
+          {
+            "kind": "low_rank",
+            "rank": 9,
+            "tail_F": 0.0003780513010761417,
+            "seconds": 0.007585400002426468
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.00039465985498195666,
+            "seconds": 0.0006828999903518707
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.00037631885814301585,
+            "seconds": 0.00077860000601504
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00033569999504834414
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00928899999416899
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007725800009211525
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007963800002471544
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008798199996817857
+          },
+          {
+            "kind": "low_rank",
+            "rank": 14,
+            "tail_F": 7.708380347522116e-05,
+            "seconds": 0.010056400002213195
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.811031550578758e-05,
+            "seconds": 0.0008467000006930903
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.236564890175506e-05,
+            "seconds": 0.0006817999965278432
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.324759401807572e-05,
+            "seconds": 0.0008055999933276325
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.000484800009871833
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 3.523394388678327e-05,
+            "seconds": 0.000930299996980466
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.2564179298338312e-05,
+            "seconds": 0.0008190999942598864
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.4988855011882538e-05,
+            "seconds": 0.001037399997585453
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.518043825087763e-05,
+            "seconds": 0.0008691999973962083
+          }
+        ],
+        "overlap_condition": 21858.884010802503,
+        "seconds": 2.0549251999909757,
+        "wall_s": 2.062164400005713,
+        "run": 1,
+        "position": 3,
+        "df_check": {
+          "energy_Eh": -271.04288702822606,
+          "grad": 1.4347127186635296e-06,
+          "block_gap_Eh": 0.2516578464486443,
+          "trace_error": 6.394884621840902e-14,
+          "idempotency_F": 4.656869070638046e-13,
+          "fine_points": 177296,
+          "check_s": 0.5953311000048416,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 4.547473508864641e-13,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 7.982210636630699e-07,
+        "dDip_D": 5.69833789656368e-06,
+        "dE_Eh": 4.547473508864641e-13,
+        "df_verified": true
+      },
+      {
+        "method": "native",
+        "target": "df",
+        "accepted": "native",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822697,
+        "grad": 1.4488951365458544e-06,
+        "gap": 0.2516578233830238,
+        "frozen_fock": {
+          "projector_F": 4.071097661527713e-06,
+          "sin_theta_max": 2.878700763338942e-06,
+          "linear_drop_Eh": 4.1709355355726315e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "native",
+            "cycles": 10,
+            "converged": true
+          }
+        ],
+        "coarse_points": 0,
+        "disabled_reason": null,
+        "fine_calls": 11,
+        "coarse_calls": 0,
+        "fine_s": 3.0697712000255706,
+        "coarse_s": 0.0,
+        "jk_s": 0.22840740000538062,
+        "native_jk_calls": 11,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 0.0,
+        "seconds": 3.149069100007182,
+        "wall_s": 3.1534051000053296,
+        "run": 2,
+        "position": 3,
+        "df_check": {
+          "energy_Eh": -271.04288702822697,
+          "grad": 1.4488951045996756e-06,
+          "block_gap_Eh": 0.25165782338302334,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.42320116857379e-13,
+          "fine_points": 177296,
+          "check_s": 0.5352761999965878,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 0.0,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 0.0,
+        "dDip_D": 0.0,
+        "dE_Eh": 0.0,
+        "df_verified": true
+      },
+      {
+        "method": "grid",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822697,
+        "grad": 7.828962905863625e-07,
+        "gap": 0.25165783934528657,
+        "frozen_fock": {
+          "projector_F": 2.199777592780875e-06,
+          "sin_theta_max": 1.5554776529575767e-06,
+          "linear_drop_Eh": 1.217777684590468e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.04284357522687,
+            "fine_grad": 0.01556165190052021,
+            "fine_gap": 0.25161843569604003
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.04288702797027,
+            "fine_grad": 3.2707105970243774e-05,
+            "fine_gap": 0.2516578274001834,
+            "defect": 7.059117762553413e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.04288702822697,
+            "fine_grad": 7.828962905863625e-07,
+            "fine_gap": 0.25165783934528657,
+            "defect": 8.083950175929999e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 0.9562555000156863,
+        "coarse_s": 1.104099199961638,
+        "jk_s": 0.44374969993077684,
+        "native_jk_calls": 27,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 5.944773809413546e-10,
+        "seconds": 2.203633400000399,
+        "wall_s": 2.208694300003117,
+        "run": 2,
+        "position": 2,
+        "df_check": {
+          "energy_Eh": -271.04288702822697,
+          "grad": 7.82896294636465e-07,
+          "block_gap_Eh": 0.25165783934528474,
+          "trace_error": 4.973799150320701e-14,
+          "idempotency_F": 4.394887544973446e-13,
+          "fine_points": 177296,
+          "check_s": 0.518033700005617,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 0.0,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 6.593663872185751e-07,
+        "dDip_D": 5.878136988430515e-06,
+        "dE_Eh": 0.0,
+        "df_verified": true
+      },
+      {
+        "method": "mixed",
+        "target": "df",
+        "accepted": "fallback",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.0428870282279,
+        "grad": 2.1773534915950267e-06,
+        "gap": 0.25165778094116353,
+        "frozen_fock": {
+          "projector_F": 6.117917010906992e-06,
+          "sin_theta_max": 4.326020605148868e-06,
+          "linear_drop_Eh": 9.419276069332917e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.0428435756349,
+            "fine_grad": 0.015561854518273986,
+            "fine_gap": 0.25161846010050287
+          },
+          {
+            "stage": "match",
+            "cycles": 60,
+            "converged": false
+          },
+          {
+            "stage": "native",
+            "cycles": 7,
+            "converged": true
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 9,
+        "coarse_calls": 71,
+        "fine_s": 3.117062600009376,
+        "coarse_s": 2.937484699941706,
+        "jk_s": 1.0545603000209667,
+        "native_jk_calls": 9,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.09555589999945369,
+        "correction_round_F": 6.120019190477132e-10,
+        "update_counts": {
+          "build": 70,
+          "native": 9,
+          "reuse": 1
+        },
+        "setup_s": 0.05051130001083948,
+        "cache_MB": 50.961744,
+        "naux": 669,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.017075299998396076
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.018696300001465715
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01880429999437183
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.011000500002410263
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0062732000078540295
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006114999996498227
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006745599996065721
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01279580000846181
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006673500000033528
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007107800003723241
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00036550000368151814
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006652500000200234
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006673299998510629
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00969269999768585
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010849599988432601
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006113399998866953
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007834199990611523
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006648299997323193
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006301699992036447
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006400400001439266
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006474300011177547
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0076338999933796
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006114700008765794
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006729700005962513
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006176499999128282
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007629500003531575
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006346800000756048
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008358999999472871
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006767499988200143
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00699620001250878
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010118199992575683
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01581810000061523
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006221499992534518
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006705899999360554
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0062350999942282215
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006390599999576807
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00620570000319276
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007057200011331588
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006243499999982305
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006198100003530271
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006572600002982654
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0065790000080596656
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006700400001136586
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006416399992303923
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006152100002509542
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006126500011305325
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006229399994481355
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00983569999516476
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007078199996612966
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006650299998000264
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007442200003424659
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006255200001760386
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008229699989897199
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010644499998306856
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007847500004572794
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006639700004598126
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0073715000035008416
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006602900000871159
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006316599989077076
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006092800002079457
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00717770001210738
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007641100004548207
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006118100005551241
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010267899997415952
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006440199998905882
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007487099996069446
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006263000002945773
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006719700002577156
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006592099991394207
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006218800001079217
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006586700008483604
+          }
+        ],
+        "overlap_condition": null,
+        "seconds": 6.526540899998508,
+        "wall_s": 6.537052100000437,
+        "run": 2,
+        "position": 0,
+        "df_check": {
+          "energy_Eh": -271.0428870282279,
+          "grad": 2.1773535864811876e-06,
+          "block_gap_Eh": 0.25165778094115865,
+          "trace_error": 7.105427357601002e-14,
+          "idempotency_F": 4.434548823697645e-13,
+          "fine_points": 177296,
+          "check_s": 0.519843200003379,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": -9.094947017729282e-13,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 1.0895587532436407e-06,
+        "dDip_D": 1.4596636925602912e-05,
+        "dE_Eh": -9.094947017729282e-13,
+        "df_verified": true
+      },
+      {
+        "method": "delta",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822663,
+        "grad": 1.4329041759714611e-06,
+        "gap": 0.25165784632810656,
+        "frozen_fock": {
+          "projector_F": 4.026165980531084e-06,
+          "sin_theta_max": 2.846929267016115e-06,
+          "linear_drop_Eh": 4.079376835402762e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.0428435791385,
+            "fine_grad": 0.015561263024143058,
+            "fine_gap": 0.251618733887991
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.0428870279623,
+            "fine_grad": 3.313540190457195e-05,
+            "fine_gap": 0.25165784924569906,
+            "defect": 7.058270273113676e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.04288702822663,
+            "fine_grad": 1.4329041759714611e-06,
+            "fine_gap": 0.25165784632810656,
+            "defect": 7.513087374455552e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 1.0609875000081956,
+        "coarse_s": 1.1739625000482192,
+        "jk_s": 0.42527189997781534,
+        "native_jk_calls": 3,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.10617850000562612,
+        "correction_round_F": 6.447326862541101e-10,
+        "update_counts": {
+          "build": 11,
+          "low_rank": 2,
+          "tail": 9,
+          "native": 3,
+          "reuse": 2
+        },
+        "setup_s": 0.04978679999476299,
+        "cache_MB": 50.961744,
+        "naux": 669,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.012875799991888925
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01587590000417549
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009069899999303743
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.018405599999823608
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007293000002391636
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.01040159999683965
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007774000012432225
+          },
+          {
+            "kind": "low_rank",
+            "rank": 9,
+            "tail_F": 0.00037805130108269183,
+            "seconds": 0.007529299997258931
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.00039407102613538527,
+            "seconds": 0.0008780999924056232
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.0003760426575008896,
+            "seconds": 0.0010772999958135188
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00033680000342428684
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.010675099998479709
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009889199995086528
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009101699994062074
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009982699993997812
+          },
+          {
+            "kind": "low_rank",
+            "rank": 14,
+            "tail_F": 7.688725736890536e-05,
+            "seconds": 0.009874800001853146
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.786997965470967e-05,
+            "seconds": 0.0006926000060047954
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.212146770244567e-05,
+            "seconds": 0.0007942999945953488
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.299861723627742e-05,
+            "seconds": 0.0008594999962951988
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.0005634000117424875
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 3.512731613322598e-05,
+            "seconds": 0.00085120000585448
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.2431821937449843e-05,
+            "seconds": 0.0012593999999808148
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.4850632330333623e-05,
+            "seconds": 0.0008654999983264133
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.504804609217579e-05,
+            "seconds": 0.0008824000105960295
+          }
+        ],
+        "overlap_condition": 21858.884010802503,
+        "seconds": 2.393624100004672,
+        "wall_s": 2.400221899995813,
+        "run": 2,
+        "position": 1,
+        "df_check": {
+          "energy_Eh": -271.04288702822663,
+          "grad": 1.4329041349095328e-06,
+          "block_gap_Eh": 0.2516578463281094,
+          "trace_error": 6.394884621840902e-14,
+          "idempotency_F": 4.392213854540456e-13,
+          "fine_points": 177296,
+          "check_s": 0.5167165999882855,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 3.410605131648481e-13,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 7.969638483801015e-07,
+        "dDip_D": 5.680989972010932e-06,
+        "dE_Eh": 3.410605131648481e-13,
+        "df_verified": true
+      },
+      {
+        "method": "native",
+        "target": "df",
+        "accepted": "native",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.0428870282263,
+        "grad": 1.4488951298295475e-06,
+        "gap": 0.25165782338301906,
+        "frozen_fock": {
+          "projector_F": 4.071097642656346e-06,
+          "sin_theta_max": 2.878700749994871e-06,
+          "linear_drop_Eh": 4.170935496904234e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "native",
+            "cycles": 10,
+            "converged": true
+          }
+        ],
+        "coarse_points": 0,
+        "disabled_reason": null,
+        "fine_calls": 11,
+        "coarse_calls": 0,
+        "fine_s": 2.993281400005799,
+        "coarse_s": 0.0,
+        "jk_s": 0.21948370001337025,
+        "native_jk_calls": 11,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 0.0,
+        "seconds": 3.071314999993774,
+        "wall_s": 3.0751354999956675,
+        "run": 3,
+        "position": 1,
+        "df_check": {
+          "energy_Eh": -271.0428870282263,
+          "grad": 1.448895097582818e-06,
+          "block_gap_Eh": 0.2516578233830164,
+          "trace_error": 7.105427357601002e-14,
+          "idempotency_F": 4.75077679106884e-13,
+          "fine_points": 177296,
+          "check_s": 0.5325028999941424,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 0.0,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 0.0,
+        "dDip_D": 0.0,
+        "dE_Eh": 0.0,
+        "df_verified": true
+      },
+      {
+        "method": "grid",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.042887028228,
+        "grad": 7.828962990447748e-07,
+        "gap": 0.25165783934528835,
+        "frozen_fock": {
+          "projector_F": 2.199777616547259e-06,
+          "sin_theta_max": 1.5554776697629477e-06,
+          "linear_drop_Eh": 1.2177777109042022e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.04284357522687,
+            "fine_grad": 0.015561651900521077,
+            "fine_gap": 0.25161843569604186
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.0428870279696,
+            "fine_grad": 3.2707105959510335e-05,
+            "fine_gap": 0.2516578274001813,
+            "defect": 7.059117763247302e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.042887028228,
+            "fine_grad": 7.828962990447748e-07,
+            "fine_gap": 0.25165783934528835,
+            "defect": 8.04724342717833e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 0.837507700023707,
+        "coarse_s": 0.9940368999668863,
+        "jk_s": 0.40707339996879455,
+        "native_jk_calls": 27,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.0,
+        "correction_round_F": 5.944759437854085e-10,
+        "seconds": 1.966143400000874,
+        "wall_s": 1.9709961999906227,
+        "run": 3,
+        "position": 3,
+        "df_check": {
+          "energy_Eh": -271.042887028228,
+          "grad": 7.828963031981834e-07,
+          "block_gap_Eh": 0.2516578393452819,
+          "trace_error": 6.394884621840902e-14,
+          "idempotency_F": 4.4619826818973237e-13,
+          "fine_points": 177296,
+          "check_s": 0.531379799998831,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": -1.7053025658242404e-12,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 6.593663759246956e-07,
+        "dDip_D": 5.878136833663843e-06,
+        "dE_Eh": -1.7053025658242404e-12,
+        "df_verified": true
+      },
+      {
+        "method": "mixed",
+        "target": "df",
+        "accepted": "fallback",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.04288702822777,
+        "grad": 2.1773047670356973e-06,
+        "gap": 0.2516577809427528,
+        "frozen_fock": {
+          "projector_F": 6.1177801048439e-06,
+          "sin_theta_max": 4.32592379794327e-06,
+          "linear_drop_Eh": 9.418854507095049e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.04284357567855,
+            "fine_grad": 0.01556182683412726,
+            "fine_gap": 0.25161845994223814
+          },
+          {
+            "stage": "match",
+            "cycles": 60,
+            "converged": false
+          },
+          {
+            "stage": "native",
+            "cycles": 7,
+            "converged": true
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 9,
+        "coarse_calls": 71,
+        "fine_s": 2.299045899970224,
+        "coarse_s": 2.5820736000459874,
+        "jk_s": 0.8908972000062931,
+        "native_jk_calls": 9,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.08113360000425018,
+        "correction_round_F": 5.947136346972985e-10,
+        "update_counts": {
+          "build": 70,
+          "native": 9,
+          "reuse": 1
+        },
+        "setup_s": 0.03671270000631921,
+        "cache_MB": 50.961744,
+        "naux": 669,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.00900530000217259
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00684719999844674
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006622200002311729
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006837900000391528
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00624420000531245
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0068220000102883205
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006635099998675287
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006506699995952658
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006570799989276566
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006481100004748441
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.00032050001027528197
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0072385999956168234
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0064682999945944175
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0064433000079588965
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006693600007565692
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008924499998101965
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006261000002268702
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006254899999476038
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006825900010881014
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006598000007215887
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006702600003336556
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006495800000266172
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006623599998420104
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006725500003085472
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00624940000125207
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006624600006034598
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00695169999380596
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006637900005443953
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006576800005859695
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006580099987331778
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007114399995771237
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00716130000364501
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006135899995570071
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0068180000089341775
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0070173999993130565
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007152800011681393
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00688349999836646
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006926799993379973
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0063926000002538785
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006579900000360794
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007585700004710816
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006595799990464002
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006640099993092008
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006571399993845262
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006691100003081374
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0066079000098397955
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006305999995674938
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006299900007434189
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0063445999985560775
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006257600005483255
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0071278000104939565
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00650280000991188
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007069499988574535
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006118000004789792
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008300599991343915
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007135599997127429
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007505199988372624
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006891399985761382
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006966000000829808
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006188500003190711
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006289400000241585
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00644500000635162
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006746400002157316
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.0064652000000933185
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006412200003978796
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006043599991244264
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007335199989029206
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006796699992264621
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006610100012039766
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006837899985839613
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006662900006631389
+          }
+        ],
+        "overlap_condition": null,
+        "seconds": 5.286500700007309,
+        "wall_s": 5.292981099992176,
+        "run": 3,
+        "position": 2,
+        "df_check": {
+          "energy_Eh": -271.04288702822777,
+          "grad": 2.17730486593615e-06,
+          "block_gap_Eh": 0.2516577809427512,
+          "trace_error": 6.394884621840902e-14,
+          "idempotency_F": 4.5135826541354046e-13,
+          "fine_points": 177296,
+          "check_s": 0.5263813000055961,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": -1.4779288903810084e-12,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 1.0895262740711039e-06,
+        "dDip_D": 1.459607460459873e-05,
+        "dE_Eh": -1.4779288903810084e-12,
+        "df_verified": true
+      },
+      {
+        "method": "delta",
+        "target": "df",
+        "accepted": "matched",
+        "xc": "PBE0",
+        "alpha": 0.25,
+        "energy": -271.0428870282263,
+        "grad": 1.4399679099197763e-06,
+        "gap": 0.25165784622995957,
+        "frozen_fock": {
+          "projector_F": 4.046013621466321e-06,
+          "sin_theta_max": 2.860963668511977e-06,
+          "linear_drop_Eh": 4.119695874103607e-12
+        },
+        "nao": 138,
+        "level": 3,
+        "cheap": 0,
+        "auxbasis": "def2-svp-jkfit",
+        "fine_backend": "df",
+        "fine_points": 177296,
+        "stages": [
+          {
+            "stage": "start",
+            "cycles": 9,
+            "converged": true,
+            "fine_energy": -271.042843575385,
+            "fine_grad": 0.015561774010682934,
+            "fine_gap": 0.25161850347381426
+          },
+          {
+            "stage": "match",
+            "cycles": 8,
+            "converged": true,
+            "fine_energy": -271.0428870279571,
+            "fine_grad": 3.3488230574568365e-05,
+            "fine_gap": 0.2516578503224935,
+            "defect": 7.058550617611292e-08
+          },
+          {
+            "stage": "match",
+            "cycles": 4,
+            "converged": true,
+            "fine_energy": -271.0428870282263,
+            "fine_grad": 1.4399679099197763e-06,
+            "fine_gap": 0.25165784622995957,
+            "defect": 7.366537935205031e-13
+          }
+        ],
+        "coarse_points": 12568,
+        "disabled_reason": null,
+        "fine_calls": 3,
+        "coarse_calls": 24,
+        "fine_s": 0.8527061000058893,
+        "coarse_s": 0.9390518000145676,
+        "jk_s": 0.3390368000109447,
+        "native_jk_calls": 3,
+        "ri_anchor_calls": 0,
+        "factor_s": 0.07897440000670031,
+        "correction_round_F": 6.209739375699368e-10,
+        "update_counts": {
+          "build": 11,
+          "low_rank": 2,
+          "tail": 9,
+          "native": 3,
+          "reuse": 2
+        },
+        "setup_s": 0.0391925000003539,
+        "cache_MB": 50.961744,
+        "naux": 669,
+        "steps": [
+          {
+            "kind": "build",
+            "rank": 43,
+            "tail_F": 0.0,
+            "seconds": 0.011029899993445724
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008183800004189834
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008467699997709133
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.006888600008096546
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00819759999285452
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008020400011446327
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.007638999988557771
+          },
+          {
+            "kind": "low_rank",
+            "rank": 9,
+            "tail_F": 0.000378040641986376,
+            "seconds": 0.00759249999828171
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.00039462957585457525,
+            "seconds": 0.0007406000077025965
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 0.00037629232878515906,
+            "seconds": 0.0008253000123659149
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.0003391999925952405
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.00741020000714343
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008076600002823398
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.009309200002462603
+          },
+          {
+            "kind": "build",
+            "rank": 25,
+            "tail_F": 0.0,
+            "seconds": 0.008283300005132332
+          },
+          {
+            "kind": "low_rank",
+            "rank": 14,
+            "tail_F": 7.70510559815868e-05,
+            "seconds": 0.009921300006681122
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.807514802671258e-05,
+            "seconds": 0.0008010999881662428
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.234255725890247e-05,
+            "seconds": 0.0006719999946653843
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 7.324685151611887e-05,
+            "seconds": 0.0008047000010265037
+          },
+          {
+            "kind": "reuse",
+            "rank": 0,
+            "tail_F": 0.0,
+            "seconds": 0.000516800006153062
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 3.5366925927833274e-05,
+            "seconds": 0.0008015000057639554
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.281897689588409e-05,
+            "seconds": 0.0007278999983100221
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.5199160270770973e-05,
+            "seconds": 0.0006917999999132007
+          },
+          {
+            "kind": "tail",
+            "rank": 0,
+            "tail_F": 2.5389487979162405e-05,
+            "seconds": 0.0007112999883247539
+          }
+        ],
+        "overlap_condition": 21858.884010802503,
+        "seconds": 1.9282170999940718,
+        "wall_s": 1.93612729999586,
+        "run": 3,
+        "position": 0,
+        "df_check": {
+          "energy_Eh": -271.0428870282263,
+          "grad": 1.4399678734475777e-06,
+          "block_gap_Eh": 0.2516578462299554,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.882404434612751e-13,
+          "fine_points": 177296,
+          "check_s": 0.5411784000025364,
+          "same_grid_size": true,
+          "passes_point_tests": true,
+          "dE_vs_native_Eh": 0.0,
+          "solver_minus_df_at_same_D_Eh": 0.0
+        },
+        "dP_F": 7.985460510420446e-07,
+        "dDip_D": 5.712274668901365e-06,
+        "dE_Eh": 0.0,
+        "df_verified": true
+      }
+    ],
+    "summary": {
+      "native": {
+        "median_s": 3.1142703000004985,
+        "min_s": 3.004755699992529,
+        "max_s": 3.5217485000030138,
+        "jk_median_s": 0.2253710999939358,
+        "fallback": 0,
+        "disabled": 0,
+        "verified": 4,
+        "max_abs_dE_Eh": 0.0,
+        "max_abs_rechecked_dE_Eh": 0.0,
+        "max_dP_F": 0.0,
+        "max_dipole_D": 0.0,
+        "max_df_grad": 1.4488951216916267e-06,
+        "paired": {
+          "grid": {
+            "base_over_method": [
+              0.672547372420213,
+              0.6466452830096443,
+              0.7004156554447711,
+              0.640946130664291
+            ],
+            "median_ratio": 0.6595963277149286,
+            "ratio_of_medians": 0.6710545484752994
+          },
+          "mixed": {
+            "base_over_method": [
+              1.7583991304276092,
+              1.7905659019170403,
+              2.0730137399693396,
+              1.7212188210892276
+            ],
+            "median_ratio": 1.7744825161723248,
+            "ratio_of_medians": 1.8580359900015222
+          }
+        }
+      },
+      "grid": {
+        "median_s": 2.08984524999687,
+        "min_s": 1.943011099996511,
+        "max_s": 2.3685427000018535,
+        "jk_median_s": 0.4254115499497857,
+        "fallback": 0,
+        "disabled": 0,
+        "verified": 4,
+        "max_abs_dE_Eh": 2.0463630789890885e-12,
+        "max_abs_rechecked_dE_Eh": 2.0463630789890885e-12,
+        "max_dP_F": 6.593663872185751e-07,
+        "max_dipole_D": 5.878137114235523e-06,
+        "max_df_grad": 7.828963031981834e-07,
+        "paired": {
+          "native": {
+            "base_over_method": [
+              1.4868841081059074,
+              1.5464428895943645,
+              1.4277236555556283,
+              1.560193520418912
+            ],
+            "median_ratio": 1.516663498850136,
+            "ratio_of_medians": 1.4901918216217986
+          },
+          "mixed": {
+            "base_over_method": [
+              2.614535722740059,
+              2.769007907369727,
+              2.95969075484607,
+              2.6854344518864917
+            ],
+            "median_ratio": 2.7272211796281094,
+            "ratio_of_medians": 2.76883003657923
+          }
+        }
+      },
+      "mixed": {
+        "median_s": 5.786426299993764,
+        "min_s": 5.292981099992176,
+        "max_s": 6.537052100000437,
+        "jk_median_s": 0.9465997999941465,
+        "fallback": 4,
+        "disabled": 0,
+        "verified": 4,
+        "max_abs_dE_Eh": 1.4779288903810084e-12,
+        "max_abs_rechecked_dE_Eh": 1.4779288903810084e-12,
+        "max_dP_F": 1.0895587532436407e-06,
+        "max_dipole_D": 1.4596636925602912e-05,
+        "max_df_grad": 2.1773535864811876e-06,
+        "paired": {
+          "native": {
+            "base_over_method": [
+              0.5686990983422626,
+              0.5584826556394078,
+              0.48238947032487606,
+              0.5809836539941949
+            ],
+            "median_ratio": 0.5635908769908352,
+            "ratio_of_medians": 0.5382027072571295
+          },
+          "grid": {
+            "base_over_method": [
+              0.38247708428783306,
+              0.3611401749119226,
+              0.337873137037254,
+              0.37237922500678045
+            ],
+            "median_ratio": 0.36675969995935154,
+            "ratio_of_medians": 0.3611633747066168
+          }
+        }
+      },
+      "delta": {
+        "median_s": 2.129166950006038,
+        "min_s": 1.93612729999586,
+        "max_s": 2.400221899995813,
+        "jk_median_s": 0.36346465002861805,
+        "fallback": 0,
+        "disabled": 0,
+        "verified": 4,
+        "max_abs_dE_Eh": 9.094947017729282e-13,
+        "max_abs_rechecked_dE_Eh": 9.094947017729282e-13,
+        "max_dP_F": 7.989937226658698e-07,
+        "max_dipole_D": 5.712274668901365e-06,
+        "max_df_grad": 1.4399678734475777e-06,
+        "paired": {
+          "native": {
+            "base_over_method": [
+              1.6035868360765462,
+              1.4570883388270133,
+              1.3137973201606195,
+              1.5882919991894349
+            ],
+            "median_ratio": 1.5226901690082242,
+            "ratio_of_medians": 1.4626707877424394
+          },
+          "grid": {
+            "base_over_method": [
+              1.078488113050924,
+              0.9422193012308465,
+              0.9202042111218841,
+              1.0180096112455195
+            ],
+            "median_ratio": 0.9801144562381829,
+            "ratio_of_medians": 0.9815318850365131
+          },
+          "mixed": {
+            "base_over_method": [
+              2.8197456981221602,
+              2.609012695584593,
+              2.7235198962278613,
+              2.7337980823902917
+            ],
+            "median_ratio": 2.7286589893090767,
+            "ratio_of_medians": 2.7176949651493296
+          }
+        }
+      }
+    }
+  },
+  "sgx": {
+    "status": "completed",
+    "warmup": [
+      {
+        "method": "sgx",
+        "target": "DF-J/SGX-K",
+        "energy": -271.0429432915392,
+        "grad": 1.448913334681971e-06,
+        "wall_s": 14.604145199991763,
+        "converged": true,
+        "cycles": 10,
+        "fine_points": 177296,
+        "sgx_points": 44448,
+        "sgx_level": 2,
+        "pjs": true,
+        "direct_scf": true,
+        "direct_scf_tol": 1e-13,
+        "rebuild_nsteps": 5,
+        "fit_ovlp": true,
+        "use_opt_grids": true,
+        "sgx_tol_energy": "auto",
+        "sgx_tol_potential": "auto",
+        "bound_algo": "sample_pos",
+        "auxbasis": "def2-svp-jkfit",
+        "run": -1,
+        "position": 4,
+        "df_check": {
+          "energy_Eh": -271.04288702590105,
+          "grad": 0.00010838851277143633,
+          "block_gap_Eh": 0.2516573158374075,
+          "trace_error": 4.263256414560601e-14,
+          "idempotency_F": 4.372607320471266e-13,
+          "fine_points": 177296,
+          "check_s": 0.568901900012861,
+          "same_grid_size": true,
+          "passes_point_tests": false,
+          "dE_vs_native_Eh": 2.3261463866219856e-09,
+          "solver_minus_df_at_same_D_Eh": -5.626563813621033e-05
+        },
+        "dP_F": 3.47923526479915e-05,
+        "dDip_D": 2.830552365502471e-05,
+        "solve_plus_check_s": 15.173047100004624
+      }
+    ],
+    "runs": [
+      {
+        "method": "sgx",
+        "target": "DF-J/SGX-K",
+        "energy": -271.0429432915384,
+        "grad": 1.4489132464118776e-06,
+        "wall_s": 14.076250300000538,
+        "converged": true,
+        "cycles": 10,
+        "fine_points": 177296,
+        "sgx_points": 44448,
+        "sgx_level": 2,
+        "pjs": true,
+        "direct_scf": true,
+        "direct_scf_tol": 1e-13,
+        "rebuild_nsteps": 5,
+        "fit_ovlp": true,
+        "use_opt_grids": true,
+        "sgx_tol_energy": "auto",
+        "sgx_tol_potential": "auto",
+        "bound_algo": "sample_pos",
+        "auxbasis": "def2-svp-jkfit",
+        "run": 0,
+        "position": 4,
+        "df_check": {
+          "energy_Eh": -271.0428870259006,
+          "grad": 0.00010838851282915605,
+          "block_gap_Eh": 0.2516573158374058,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.466298906046998e-13,
+          "fine_points": 177296,
+          "check_s": 0.5202240999933565,
+          "same_grid_size": true,
+          "passes_point_tests": false,
+          "dE_vs_native_Eh": 2.3261463866219856e-09,
+          "solver_minus_df_at_same_D_Eh": -5.6265637795149814e-05
+        },
+        "dP_F": 3.4792352635930495e-05,
+        "dDip_D": 2.8305523564947125e-05,
+        "solve_plus_check_s": 14.596474399993895
+      },
+      {
+        "method": "sgx",
+        "target": "DF-J/SGX-K",
+        "energy": -271.04294329153817,
+        "grad": 1.448913176086685e-06,
+        "wall_s": 16.746859299993957,
+        "converged": true,
+        "cycles": 10,
+        "fine_points": 177296,
+        "sgx_points": 44448,
+        "sgx_level": 2,
+        "pjs": true,
+        "direct_scf": true,
+        "direct_scf_tol": 1e-13,
+        "rebuild_nsteps": 5,
+        "fit_ovlp": true,
+        "use_opt_grids": true,
+        "sgx_tol_energy": "auto",
+        "sgx_tol_potential": "auto",
+        "bound_algo": "sample_pos",
+        "auxbasis": "def2-svp-jkfit",
+        "run": 1,
+        "position": 4,
+        "df_check": {
+          "energy_Eh": -271.04288702590026,
+          "grad": 0.00010838851287918162,
+          "block_gap_Eh": 0.2516573158374158,
+          "trace_error": 4.973799150320701e-14,
+          "idempotency_F": 4.55954099989143e-13,
+          "fine_points": 177296,
+          "check_s": 0.7059073999989778,
+          "same_grid_size": true,
+          "passes_point_tests": false,
+          "dE_vs_native_Eh": 2.326260073459707e-09,
+          "solver_minus_df_at_same_D_Eh": -5.626563790883665e-05
+        },
+        "dP_F": 3.47923526517366e-05,
+        "dDip_D": 2.8305523450563948e-05,
+        "solve_plus_check_s": 17.452766699992935
+      },
+      {
+        "method": "sgx",
+        "target": "DF-J/SGX-K",
+        "energy": -271.04294329153794,
+        "grad": 1.448913344770446e-06,
+        "wall_s": 13.324797399996896,
+        "converged": true,
+        "cycles": 10,
+        "fine_points": 177296,
+        "sgx_points": 44448,
+        "sgx_level": 2,
+        "pjs": true,
+        "direct_scf": true,
+        "direct_scf_tol": 1e-13,
+        "rebuild_nsteps": 5,
+        "fit_ovlp": true,
+        "use_opt_grids": true,
+        "sgx_tol_energy": "auto",
+        "sgx_tol_potential": "auto",
+        "bound_algo": "sample_pos",
+        "auxbasis": "def2-svp-jkfit",
+        "run": 2,
+        "position": 4,
+        "df_check": {
+          "energy_Eh": -271.0428870258998,
+          "grad": 0.00010838851271736362,
+          "block_gap_Eh": 0.25165731583743195,
+          "trace_error": 6.394884621840902e-14,
+          "idempotency_F": 4.644767379496969e-13,
+          "fine_points": 177296,
+          "check_s": 0.5255378000001656,
+          "same_grid_size": true,
+          "passes_point_tests": false,
+          "dE_vs_native_Eh": 2.32716956816148e-09,
+          "solver_minus_df_at_same_D_Eh": -5.626563813621033e-05
+        },
+        "dP_F": 3.479235260891541e-05,
+        "dDip_D": 2.8305523476052542e-05,
+        "solve_plus_check_s": 13.850335199997062
+      },
+      {
+        "method": "sgx",
+        "target": "DF-J/SGX-K",
+        "energy": -271.0429432915385,
+        "grad": 1.4489132573661217e-06,
+        "wall_s": 13.532793000005768,
+        "converged": true,
+        "cycles": 10,
+        "fine_points": 177296,
+        "sgx_points": 44448,
+        "sgx_level": 2,
+        "pjs": true,
+        "direct_scf": true,
+        "direct_scf_tol": 1e-13,
+        "rebuild_nsteps": 5,
+        "fit_ovlp": true,
+        "use_opt_grids": true,
+        "sgx_tol_energy": "auto",
+        "sgx_tol_potential": "auto",
+        "bound_algo": "sample_pos",
+        "auxbasis": "def2-svp-jkfit",
+        "run": 3,
+        "position": 4,
+        "df_check": {
+          "energy_Eh": -271.04288702590037,
+          "grad": 0.00010838851274536867,
+          "block_gap_Eh": 0.2516573158374278,
+          "trace_error": 5.684341886080802e-14,
+          "idempotency_F": 4.701305704183523e-13,
+          "fine_points": 177296,
+          "check_s": 0.5340744999994058,
+          "same_grid_size": true,
+          "passes_point_tests": false,
+          "dE_vs_native_Eh": 2.3259190129465424e-09,
+          "solver_minus_df_at_same_D_Eh": -5.626563813621033e-05
+        },
+        "dP_F": 3.479235262042953e-05,
+        "dDip_D": 2.830552387827851e-05,
+        "solve_plus_check_s": 14.066867500005173
+      }
+    ],
+    "summary": {
+      "converged": 4,
+      "df_point_passes": 0,
+      "median_s": 13.804521650003153,
+      "median_with_check_s": 14.331670949999534,
+      "max_df_grad": 0.00010838851287918162,
+      "max_abs_df_dE_Eh": 2.32716956816148e-09
+    },
+    "scope": "Separate DF-J/SGX-K SCF. Single DF-JK point at its density. No DF relaxation."
+  },
+  "settings": {
+    "xc": "PBE0",
+    "auxbasis": "def2-svp-jkfit",
+    "target": "df",
+    "level": 3,
+    "cheap": 0,
+    "grad": 1e-05,
+    "defect": 1e-07,
+    "steps": 2,
+    "tail": 8e-05,
+    "memory": 850,
+    "cap_mb": 384.0,
+    "requested_threads": 4,
+    "repeat": 4,
+    "warmup": 1,
+    "sgx_requested": true
+  },
+  "source_sha256": {
+    "control": "7f9e654db7439d3f579bfa6431d9b2340bb283ee8e0d38266dfc126e6d3cf9c9",
+    "solver": "9d1ba1f6214e8da98b27365566f398c89e3250731d548cbaf80ab614c4420615",
+    "exchange": "e2467f768fb5de3fb1446c8f7c4c65f53161e7e67d50fde776be77a2d84d8b2c"
+  },
+  "df_verified": true
+}

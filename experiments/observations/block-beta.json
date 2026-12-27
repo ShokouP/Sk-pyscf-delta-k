@@ -1,0 +1,924 @@
+{
+  "geometry": "beta-carotene",
+  "xyz_sha256": "0c601e89d78c42cdd302b8aafc6a217bffd4b705b86bd78dbcce1e1073718dff",
+  "basis": "cc-pvqz",
+  "numpy": "2.5.4",
+  "pyscf": "2.15.1",
+  "scipy": "1.18.1",
+  "threads": 4,
+  "monomer": {
+    "n": 3880,
+    "lambda_min": 2.477055114524733e-06,
+    "ortho_max": 5.790590229537429e-11,
+    "center_bohr": [
+      0.011087688093238318,
+      -0.021747935343978807,
+      -0.006260086140099713
+    ],
+    "max_atom_radius": 28.83004237806292,
+    "cov_bohr2": [
+      [
+        365.08299561359433,
+        1.2602687616692925,
+        0.9502485781467515
+      ],
+      [
+        1.2602687616692925,
+        12.251097364093717,
+        -0.22395421692292397
+      ],
+      [
+        0.9502485781467515,
+        -0.22395421692292397,
+        5.304578798979662
+      ]
+    ],
+    "mean_r4_bohr4": 216475.2001645877,
+    "mean_kinetic_Eh": 6.4917505596068565,
+    "full_f64_TB": 1813.07967488,
+    "symmetric_f64_TB": 453.5035931168,
+    "dipole_pair_MB": 240.8704
+  },
+  "axes": [
+    [
+      0.9999901452825718,
+      -0.003481939236874306,
+      -0.002754167186647256
+    ],
+    [
+      0.0035700863184926768,
+      0.9994596417969763,
+      0.032675356199103445
+    ],
+    [
+      0.0026389053449869504,
+      -0.0326848668072931,
+      0.9994622232282568
+    ]
+  ],
+  "full_gram": [
+    [
+      1414018.7135745618,
+      -21.163417658806942,
+      14.074059659655621,
+      -98446.14560208264,
+      278723.75333585934,
+      -23623.198572171805
+    ],
+    [
+      -21.163417658806942,
+      45112.78791212931,
+      -42.25834865990488,
+      -277241.75186795054,
+      -24510.652313837916,
+      4239.009933644669
+    ],
+    [
+      14.074059659655621,
+      -42.25834865990488,
+      17920.31077995187,
+      24791.92189390671,
+      4231.586782675466,
+      4279.641870522174
+    ],
+    [
+      -98446.14560208264,
+      -277241.75186795054,
+      24791.92189390671,
+      261347469.77175102,
+      12968691.648883907,
+      -9751191.676605798
+    ],
+    [
+      278723.75333585934,
+      -24510.652313837916,
+      4231.586782675466,
+      12968691.648883907,
+      16968168.17453054,
+      1708344.0437091645
+    ],
+    [
+      -23623.198572171805,
+      4239.009933644669,
+      4279.641870522174,
+      -9751191.676605798,
+      1708344.0437091645,
+      8073941.086035388
+    ]
+  ],
+  "candidates": [
+    {
+      "k": 44,
+      "rank": 1936,
+      "gram": [
+        [
+          578517.8254068083,
+          15779.127380837059,
+          -8562.144854715698,
+          -46112.679597422524,
+          81248.11602390456,
+          -12860.262587544088
+        ],
+        [
+          15779.127380837059,
+          10786.673623109276,
+          824.6119313997156,
+          -141548.3402065309,
+          -6443.2756983212275,
+          3420.5542797275057
+        ],
+        [
+          -8562.144854715698,
+          824.6119313997156,
+          4330.303118208266,
+          13846.450426634421,
+          90.48349544134578,
+          1098.228736107016
+        ],
+        [
+          -46112.679597422524,
+          -141548.3402065309,
+          13846.450426634421,
+          129267395.38185386,
+          6224317.994230549,
+          -4799405.243567384
+        ],
+        [
+          81248.11602390456,
+          -6443.2756983212275,
+          90.48349544134578,
+          6224317.994230549,
+          4326786.808800782,
+          217197.96188742758
+        ],
+        [
+          -12860.262587544088,
+          3420.5542797275057,
+          1098.228736107016,
+          -4799405.243567384,
+          217197.96188742758,
+          2017179.1691740302
+        ]
+      ],
+      "traces": [
+        33337.97551997332,
+        939.4252597710474,
+        -442.86872646169553,
+        -1688.7754286581767,
+        4735.806916986199,
+        -563.4933828126159
+      ],
+      "min_half_gap": 14.73138301503378,
+      "max_half_gap": 19.3022090306126,
+      "frame_defect_F": 5.040930308859254e-12,
+      "position_defect_F": 6.610963606769869e-11
+    },
+    {
+      "k": 42,
+      "rank": 1764,
+      "gram": [
+        [
+          618835.9977063857,
+          12898.630092478079,
+          -7483.717121029736,
+          -43878.826305445036,
+          95136.51130423034,
+          -14178.145657596247
+        ],
+        [
+          12898.630092478079,
+          10281.008605671024,
+          1073.986142698823,
+          -102403.21824140615,
+          -4195.8841776453855,
+          5675.370489530696
+        ],
+        [
+          -7483.717121029736,
+          1073.986142698823,
+          3982.2745246214604,
+          6440.170910845283,
+          -2726.704699469279,
+          872.8444931997682
+        ],
+        [
+          -43878.826305445036,
+          -102403.21824140615,
+          6440.170910845283,
+          105856090.93791242,
+          6134134.68317516,
+          -4847226.106151562
+        ],
+        [
+          95136.51130423034,
+          -4195.8841776453855,
+          -2726.704699469279,
+          6134134.68317516,
+          4234849.232531783,
+          144245.0506751887
+        ],
+        [
+          -14178.145657596247,
+          5675.370489530696,
+          872.8444931997682,
+          -4847226.106151562,
+          144245.0506751887,
+          2101298.906206381
+        ]
+      ],
+      "traces": [
+        32955.05227979274,
+        738.8449408211038,
+        -376.0625769260706,
+        -1618.8738583359518,
+        4947.490000799495,
+        -598.8018484037675
+      ],
+      "min_half_gap": 16.681200821635592,
+      "max_half_gap": 20.355218116127453,
+      "frame_defect_F": 4.9063226587523164e-12,
+      "position_defect_F": 6.638224658547983e-11
+    },
+    {
+      "k": 40,
+      "rank": 1600,
+      "gram": [
+        [
+          644147.9112658384,
+          5266.3066207106895,
+          -4917.387348957139,
+          -37046.59910217636,
+          111956.68873394426,
+          -17582.64113601592
+        ],
+        [
+          5266.3066207106895,
+          8931.052371251779,
+          792.9290320414674,
+          -62353.43763764885,
+          -2986.654434686843,
+          4441.710433312302
+        ],
+        [
+          -4917.387348957139,
+          792.9290320414674,
+          3507.021282392375,
+          -4142.489766451576,
+          -3269.5734855273113,
+          1058.5890791461372
+        ],
+        [
+          -37046.59910217636,
+          -62353.43763764885,
+          -4142.489766451576,
+          81302650.30564858,
+          5085760.778443241,
+          -4483094.213678987
+        ],
+        [
+          111956.68873394426,
+          -2986.654434686843,
+          -3269.5734855273113,
+          5085760.778443241,
+          4331089.420990614,
+          345700.3532855299
+        ],
+        [
+          -17582.64113601592,
+          4441.710433312302,
+          1058.5890791461372,
+          -4483094.213678987,
+          345700.3532855299,
+          2228082.460894403
+        ]
+      ],
+      "traces": [
+        32056.980235855022,
+        290.66577749841576,
+        -234.61371023236217,
+        -1570.319971258432,
+        5492.54585630702,
+        -723.6499548460852
+      ],
+      "min_half_gap": 18.021641211415297,
+      "max_half_gap": 21.349566034123203,
+      "frame_defect_F": 3.451933899002219e-12,
+      "position_defect_F": 6.419023623089001e-11
+    }
+  ],
+  "moments": {
+    "m6_upper": 278426289.9074166,
+    "m8_upper": 346881675851.21826,
+    "M8_upper": 17619223641975.78,
+    "M4": 1259650.7243650453,
+    "M2": 765.2773435533354
+  },
+  "rows": [
+    {
+      "distance_A": 30.0,
+      "cubic_error_scaled_F": 322599279019.201,
+      "cutoff_bohr": 28.144165173420237,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877614,
+          "projected_norm": 1326046.9039601367,
+          "centered_norm": 3174232.221089327,
+          "projected_cosine": 0.8654329121847265,
+          "projected_only_floor": 0.0,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.098990592,
+          "projected_norm": 1378270.824846552,
+          "centered_norm": 3174232.221089327,
+          "projected_cosine": 0.8931068385109562,
+          "projected_only_floor": 0.0,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.2709354758,
+          "projected_norm": 1397776.477950219,
+          "centered_norm": 3174232.221089327,
+          "projected_cosine": 0.9189418273936798,
+          "projected_only_floor": 0.0,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        }
+      ]
+    },
+    {
+      "distance_A": 40.0,
+      "cubic_error_scaled_F": 160654946.04087514,
+      "cutoff_bohr": 36.92514470752735,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877617,
+          "projected_norm": 1254707.513174459,
+          "centered_norm": 3027817.0321332985,
+          "projected_cosine": 0.9146391662900599,
+          "projected_only_floor": 0.003060858795722509,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.0989905922,
+          "projected_norm": 1318477.776878315,
+          "centered_norm": 3027817.0321332985,
+          "projected_cosine": 0.9336092883605716,
+          "projected_only_floor": 0.03051755426910603,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.2709354758,
+          "projected_norm": 1350952.3089448402,
+          "centered_norm": 3027817.0321332985,
+          "projected_cosine": 0.9507924613110242,
+          "projected_only_floor": 0.05694485756073711,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        }
+      ]
+    },
+    {
+      "distance_A": 50.0,
+      "cubic_error_scaled_F": 10844144.941964572,
+      "cutoff_bohr": 38.95152460001361,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877621,
+          "projected_norm": 1220276.4320411154,
+          "centered_norm": 2957594.8580213883,
+          "projected_cosine": 0.94044644611238,
+          "projected_only_floor": 0.07232442808658003,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.098990592,
+          "projected_norm": 1289864.1038557934,
+          "centered_norm": 2957594.8580213883,
+          "projected_cosine": 0.9543199902307005,
+          "projected_only_floor": 0.09340375587013224,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.270935476,
+          "projected_norm": 1328720.8939210775,
+          "centered_norm": 2957594.8580213883,
+          "projected_cosine": 0.9667005891244534,
+          "projected_only_floor": 0.11295770152780485,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        }
+      ]
+    },
+    {
+      "distance_A": 60.0,
+      "cubic_error_scaled_F": 4274393.061956877,
+      "cutoff_bohr": 39.62698456417569,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877621,
+          "projected_norm": 1201159.521098908,
+          "centered_norm": 2918741.431162939,
+          "projected_cosine": 0.9554140092382151,
+          "projected_only_floor": 0.11922090647083608,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.098990592,
+          "projected_norm": 1274051.5488756911,
+          "centered_norm": 2918741.431162939,
+          "projected_cosine": 0.966164281246594,
+          "projected_only_floor": 0.1356647766141573,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.2709354758,
+          "projected_norm": 1316487.224232196,
+          "centered_norm": 2918741.431162939,
+          "projected_cosine": 0.975683810136942,
+          "projected_only_floor": 0.15043818937230433,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": null,
+          "cubic_block_relative_upper": null
+        }
+      ]
+    },
+    {
+      "distance_A": 80.0,
+      "cubic_error_scaled_F": 1533899.9865087338,
+      "cutoff_bohr": 40.30244452833778,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877621,
+          "projected_norm": 1181844.6738700906,
+          "centered_norm": 2879589.0312084095,
+          "projected_cosine": 0.9710283078315144,
+          "projected_only_floor": 0.17700584853052495,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": 1.1398621342355226,
+          "cubic_block_relative_upper": 1.8485413987862562
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.0989905922,
+          "projected_norm": 1258131.8073108417,
+          "centered_norm": 2879589.0312084095,
+          "projected_cosine": 0.9783896185103504,
+          "projected_only_floor": 0.18757095900924725,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": 1.1398621342355226,
+          "cubic_block_relative_upper": 1.5614380893307767
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.2709354756,
+          "projected_norm": 1304209.291582341,
+          "centered_norm": 2879589.0312084095,
+          "projected_cosine": 0.9848689771080199,
+          "projected_only_floor": 0.19652086967723714,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": 1.1398621342355226,
+          "cubic_block_relative_upper": 1.4275229775291414
+        }
+      ]
+    },
+    {
+      "distance_A": 100.0,
+      "cubic_error_scaled_F": 802254.5491360821,
+      "cutoff_bohr": 40.52759784972515,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877621,
+          "projected_norm": 1172796.9730092846,
+          "centered_norm": 2861285.6952225687,
+          "projected_cosine": 0.9785194370370165,
+          "projected_only_floor": 0.21002373762984342,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": 0.3896272043581727,
+          "cubic_block_relative_upper": 0.5198173199988411
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.098990592,
+          "projected_norm": 1250694.64064602,
+          "centered_norm": 2861285.6952225687,
+          "projected_cosine": 0.9842075427418272,
+          "projected_only_floor": 0.21725821950948385,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": 0.3896272043581727,
+          "cubic_block_relative_upper": 0.4721547585094305
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.2709354756,
+          "projected_norm": 1298487.0598024726,
+          "centered_norm": 2861285.6952225687,
+          "projected_cosine": 0.9892091424699077,
+          "projected_only_floor": 0.22305638625648266,
+          "lower_F_Eh": 0.0,
+          "block_relative_lower": 0.0,
+          "centered_relative_lower": 0.0,
+          "cubic_centered_relative_upper": 0.3896272043581727,
+          "cubic_block_relative_upper": 0.4470083027659282
+        }
+      ]
+    },
+    {
+      "distance_A": 120.0,
+      "cubic_error_scaled_F": 496036.178535562,
+      "cutoff_bohr": 40.75275117111251,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877614,
+          "projected_norm": 1167852.792963493,
+          "centered_norm": 2851293.895608348,
+          "projected_cosine": 0.9826620621214164,
+          "projected_only_floor": 0.23066205158079311,
+          "lower_F_Eh": 0.0036636666508383865,
+          "block_relative_lower": 0.015086991454951246,
+          "centered_relative_lower": 0.012763146405273889,
+          "cubic_centered_relative_upper": 0.2106080260091693,
+          "cubic_block_relative_upper": 0.2696333246302775
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.098990592,
+          "projected_norm": 1246636.1016090005,
+          "centered_norm": 2851293.895608348,
+          "projected_cosine": 0.9874117213530444,
+          "projected_only_floor": 0.23587875841118702,
+          "lower_F_Eh": 0.00789579022471749,
+          "block_relative_lower": 0.030801028660219165,
+          "centered_relative_lower": 0.027506630986838972,
+          "cubic_centered_relative_upper": 0.2106080260091693,
+          "cubic_block_relative_upper": 0.24836132154908025
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.2709354758,
+          "projected_norm": 1295368.0920419921,
+          "centered_norm": 2851293.895608348,
+          "projected_cosine": 0.9915909453278681,
+          "projected_only_floor": 0.23985124491993082,
+          "lower_F_Eh": 0.010749833542302233,
+          "block_relative_lower": 0.04061041947703322,
+          "centered_relative_lower": 0.037449285758935094,
+          "cubic_centered_relative_upper": 0.2106080260091693,
+          "cubic_block_relative_upper": 0.23680535504925093
+        }
+      ]
+    },
+    {
+      "distance_A": 150.0,
+      "cubic_error_scaled_F": 285835.4199893406,
+      "cutoff_bohr": 40.97790449249987,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877617,
+          "projected_norm": 1163791.9316361323,
+          "centered_norm": 2843092.6681328896,
+          "projected_cosine": 0.9860909004364607,
+          "projected_only_floor": 0.24959394866594037,
+          "lower_F_Eh": 0.012957509466383079,
+          "block_relative_lower": 0.11292310774090472,
+          "centered_relative_lower": 0.09431837964451795,
+          "cubic_centered_relative_upper": 0.11177421442322392,
+          "cubic_block_relative_upper": 0.13999541467985463
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.0989905917,
+          "projected_norm": 1243305.6246603115,
+          "centered_norm": 2843092.6681328896,
+          "projected_cosine": 0.9900567282697709,
+          "projected_only_floor": 0.2530427959705388,
+          "lower_F_Eh": 0.015076801799006046,
+          "block_relative_lower": 0.12385581545415603,
+          "centered_relative_lower": 0.10974481782884947,
+          "cubic_centered_relative_upper": 0.11177421442322392,
+          "cubic_block_relative_upper": 0.1298793889772014
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.2709354758,
+          "projected_norm": 1292810.6124866786,
+          "centered_norm": 2843092.6681328896,
+          "projected_cosine": 0.9935525424445812,
+          "projected_only_floor": 0.2555063901709854,
+          "lower_F_Eh": 0.016456508266693173,
+          "block_relative_lower": 0.13052863821245414,
+          "centered_relative_lower": 0.11978777236073111,
+          "cubic_centered_relative_upper": 0.11177421442322392,
+          "cubic_block_relative_upper": 0.12428784427223087
+        }
+      ]
+    },
+    {
+      "distance_A": 200.0,
+      "cubic_error_scaled_F": 146101.72735389075,
+      "cutoff_bohr": 41.20305781388723,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877617,
+          "projected_norm": 1160623.6608935418,
+          "centered_norm": 2836697.543105007,
+          "projected_cosine": 0.9887827316084897,
+          "projected_only_floor": 0.26607671436167907,
+          "lower_F_Eh": 0.008734157547888245,
+          "block_relative_lower": 0.19110718583259614,
+          "centered_relative_lower": 0.15808242207847928,
+          "cubic_centered_relative_upper": 0.054300882540064634,
+          "cubic_block_relative_upper": 0.0671687117073018
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.0989905922,
+          "projected_norm": 1240709.072898203,
+          "centered_norm": 2836697.543105007,
+          "projected_cosine": 0.9921287156506414,
+          "projected_only_floor": 0.2680891735047292,
+          "lower_F_Eh": 0.009616069211924134,
+          "block_relative_lower": 0.19757780627169022,
+          "centered_relative_lower": 0.17404443457317756,
+          "cubic_centered_relative_upper": 0.054300882540064634,
+          "cubic_block_relative_upper": 0.06256185508742747
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.2709354758,
+          "projected_norm": 1290817.958547014,
+          "centered_norm": 2836697.543105007,
+          "projected_cosine": 0.9950863035569495,
+          "projected_only_floor": 0.26944288862917054,
+          "lower_F_Eh": 0.010178469073172429,
+          "block_relative_lower": 0.2014496198544631,
+          "centered_relative_lower": 0.18422349669282376,
+          "cubic_centered_relative_upper": 0.054300882540064634,
+          "cubic_block_relative_upper": 0.05998754933080175
+        }
+      ]
+    },
+    {
+      "distance_A": 300.0,
+      "cubic_error_scaled_F": 59447.483860920074,
+      "cutoff_bohr": 41.653364456661954,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877621,
+          "projected_norm": 1158355.3048552643,
+          "centered_norm": 2832120.755464782,
+          "projected_cosine": 0.9907190211652327,
+          "projected_only_floor": 0.27913660606436647,
+          "lower_F_Eh": 0.003222914585064297,
+          "block_relative_lower": 0.24713475696575263,
+          "centered_relative_lower": 0.20308400299206672,
+          "cubic_centered_relative_upper": 0.021440493717650506,
+          "cubic_block_relative_upper": 0.0263360895680005
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.0989905922,
+          "projected_norm": 1238851.0611105522,
+          "centered_norm": 2832120.755464782,
+          "projected_cosine": 0.9936166966569242,
+          "projected_only_floor": 0.2801124924011108,
+          "lower_F_Eh": 0.0034828227758950487,
+          "block_relative_lower": 0.2501184130020275,
+          "centered_relative_lower": 0.21946147574574879,
+          "cubic_centered_relative_upper": 0.021440493717650506,
+          "cubic_block_relative_upper": 0.024582805680559493
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.2709354758,
+          "projected_norm": 1289392.748904851,
+          "centered_norm": 2832120.755464782,
+          "projected_cosine": 0.9961862062792335,
+          "projected_only_floor": 0.28079706145329336,
+          "lower_F_Eh": 0.003647911921896073,
+          "block_relative_lower": 0.25193677384077023,
+          "centered_relative_lower": 0.22986416056271575,
+          "cubic_centered_relative_upper": 0.021440493717650506,
+          "cubic_block_relative_upper": 0.023596469997982827
+        }
+      ]
+    },
+    {
+      "distance_A": 600.0,
+      "cubic_error_scaled_F": 13691.061082204962,
+      "cutoff_bohr": 42.103671099436674,
+      "decisions": [
+        {
+          "k": 44,
+          "rank": 1936,
+          "q": 0.8342949285004209,
+          "price": 37128.35706154527,
+          "projected_parallel": 1147604.6337877614,
+          "projected_norm": 1156992.1565518822,
+          "centered_norm": 2829371.1292476747,
+          "projected_cosine": 0.9918862693139616,
+          "projected_only_floor": 0.2876472773948117,
+          "lower_F_Eh": 0.00044724356795606304,
+          "block_relative_lower": 0.2800735161553122,
+          "centered_relative_lower": 0.22930213371124122,
+          "cubic_centered_relative_upper": 0.004862434918298529,
+          "cubic_block_relative_upper": 0.00595187638366234
+        },
+        {
+          "k": 42,
+          "rank": 1764,
+          "q": 0.8505270299176442,
+          "price": 33184.13055342039,
+          "projected_parallel": 1230943.0989905917,
+          "projected_norm": 1237734.9152546495,
+          "centered_norm": 2829371.1292476747,
+          "projected_cosine": 0.9945127052809524,
+          "projected_only_floor": 0.28801490196672896,
+          "lower_F_Eh": 0.00047973506435553925,
+          "block_relative_lower": 0.28093047011775285,
+          "centered_relative_lower": 0.24596054980858112,
+          "cubic_centered_relative_upper": 0.004862434918298529,
+          "cubic_block_relative_upper": 0.005561450627584683
+        },
+        {
+          "k": 40,
+          "rank": 1600,
+          "q": 0.8678906610976761,
+          "price": 29496.80316599105,
+          "projected_parallel": 1284475.2709354756,
+          "projected_norm": 1288536.8664578306,
+          "centered_norm": 2829371.1292476747,
+          "projected_cosine": 0.9968479011908131,
+          "projected_only_floor": 0.28841250449150446,
+          "lower_F_Eh": 0.0005005139149665467,
+          "block_relative_lower": 0.2816038067899854,
+          "centered_relative_lower": 0.2566138830760574,
+          "cubic_centered_relative_upper": 0.004862434918298529,
+          "cubic_block_relative_upper": 0.005341013354206864
+        }
+      ]
+    }
+  ],
+  "scope": "R^3 scaled norms except lower_F_Eh. Conditional ATG lower bounds. Floating-point estimates."
+}

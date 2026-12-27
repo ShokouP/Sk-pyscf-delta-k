@@ -47,7 +47,7 @@ class PairResponse:
     """Static DF two-electron part of the singlet TDA matrix on OV vectors."""
 
     def __init__(self, mf, *, mode="witness", cap_mb=384.0, budget=16.0, table_rtol=3.0e-8):
-        if mode not in {"fp64", "fp32", "scalar", "witness", "adaptive"}:
+        if mode not in {"fp64", "fp32", "scalar", "witness", "adaptive", "always"}:
             raise ValueError("choose fp64, fp32, scalar, witness or adaptive")
         if not (0 < table_rtol < 1):
             raise ValueError("require a relative table tolerance in (0,1)")
@@ -86,8 +86,12 @@ class PairResponse:
         norm = float(np.sqrt(wi @ np.einsum("ij,ij,j->i", h, h, wa)))
         tr = float(h[np.ix_(di, da)].sum())
         gamma = min(1.0, abs(tr) / (np.sqrt(d) * norm)) if norm else 0.0
-        floor = float(network_floor(o, v, gamma, 0.1)) if min(o, v) >= 2 else 0.0
-        self.protect = mode in ("witness", "adaptive") and floor > budget * (1.0 + 1.0e-10)
+        floor = None
+        if mode in ("witness", "adaptive"):
+            floor = float(network_floor(o, v, gamma, 0.1)) if min(o, v) >= 2 else 0.0
+        self.protect = mode == "always" or (
+            floor is not None and floor > budget * (1.0 + 1.0e-10)
+        )
         self.shift = 0.0
         if mode == "scalar":
             # Unconditional one-dimensional projection onto the identity.
@@ -157,6 +161,7 @@ def roots(
     mf,
     *,
     mode="witness",
+    layout="dense",
     nstates=3,
     tol=1.0e-6,
     cap_mb=384.0,
@@ -168,7 +173,22 @@ def roots(
 
     A fresh AO response is used for the external residual check. Returned X
     arrays have unit Euclidean norm and shape (nstates, nocc, nvir).
+
+    mode="always" protects both traces without invoking a geometric score.
+    layout="packed" picks balanced occupied groups or a doubly packed table.
+    It accepts "witness", "always" or "fp32". layout="sector" requires
+    "always" and a centered xy-planar inversion-symmetric molecule with
+    real s,p,d spherical AOs. Its measured storage and projection error must
+    satisfy table_rtol. All compact layouts require native validation.
     """
+    if layout not in {"dense", "packed", "sector"}:
+        raise ValueError("choose dense, packed or sector layout")
+    if layout != "dense" and (not validate or mode == "native"):
+        raise ValueError("compact layouts require projected response and native validation")
+    if not (np.isfinite(tol) and tol > 0 and np.isfinite(residual_limit) and residual_limit > 0):
+        raise ValueError("need positive finite solver and residual tolerances")
+    if mode != "native" and (not np.isfinite(cap_mb) or cap_mb <= 0):
+        raise ValueError("require a positive finite table cap")
     if (
         not mf.converged
         or mf.mol.spin
@@ -181,8 +201,16 @@ def roots(
     td.verbose, td.chkfile, td.max_cycle = 0, None, 80
     detail = {}
     if mode != "native":
-        response = PairResponse(mf, mode=mode, cap_mb=cap_mb, table_rtol=table_rtol)
+        factory = PairResponse
+        if layout == "packed":
+            from .grouped import PackedResponse
+            factory = PackedResponse
+        elif layout == "sector":
+            from .sectors import SectorResponse
+            factory = SectorResponse
+        response = factory(mf, mode=mode, cap_mb=cap_mb, table_rtol=table_rtol)
         detail = dict(response.stats)
+        detail["requested_layout"] = layout
         detail["precompute_s"] = time.perf_counter() - start
         # Use a private copy for the grid-only part of PySCF's TDA action.
         # The actual mean field and the final AO residual check stay untouched.

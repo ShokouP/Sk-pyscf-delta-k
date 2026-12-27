@@ -2,6 +2,8 @@
 
 The [results](RESULTS.md) link to machine-readable runs. Each comparison uses the same molecule, orbital basis, auxiliary-basis policy, exchange–correlation functional, target integral model, starting-guess policy, target grid and stopping thresholds. The geometric inputs are fixed. The tests are single-point electronic-structure calculations. No biological, toxicological or clinical properties are evaluated.
 
+For the v0.2.0 calculations see the [additional reproduction guide](experiments/README.md). It covers thread counts, grid-only and SGX controls, symmetry and packed storage, the 88-orbital test and the conditional storage floor. The original single-thread measurements remain in their original setting. The three large organic cases require `--cap-mb 1500` for the reported incremental runs. Check the JSON for `disabled_reason`.
+
 ## Setup
 
 The original machine was a shared Windows 11 laptop with an Intel Core Ultra 9 275HX and 32 GB host memory. The scripts request one thread through the environment, PySCF and threadpoolctl. The saved environment records report the information each library exposed. A pool with an unknown thread count is not an independently verified single thread. No GPU code is used. Background work, CPU placement, thermals, BLAS implementation and memory pressure can change absolute and relative performance.

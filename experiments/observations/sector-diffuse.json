@@ -1,0 +1,145 @@
+{
+  "environment": {
+    "deltak": "0.1.0",
+    "python": "3.12.10",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "threads": 4,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 4
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 4
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 4
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "geometry": "azobenzene",
+  "sha": "12c6c1424f53e05e618c686fb83f3877030b57cdee3a173598ff65d4ba8d0b9c",
+  "basis": "6-31+g*",
+  "xc": "CAM-B3LYP",
+  "level": 2,
+  "nao": 272,
+  "o": 48,
+  "v": 224,
+  "dimension": 10752,
+  "dense_K_MB": 462.422016,
+  "cap_mb": 384.0,
+  "soft_memory": 2600,
+  "ground_E_Eh": -572.4475448657606,
+  "reference_s": 4.900729700006195,
+  "reloaded": true,
+  "method": "sector",
+  "dense_refused": "projected K needs 462.4 MB, cap 384.0 MB",
+  "excited": {
+    "mode": "parity-sectors",
+    "xc": "CAM-B3LYP",
+    "nstates": 5,
+    "singlet": true,
+    "eV": [
+      2.9060001401001245,
+      4.224150954328576,
+      4.747287141706923,
+      4.761431802541768,
+      5.527151055568983
+    ],
+    "oscillator": [
+      1.0184745486362155e-24,
+      0.995742377182678,
+      0.03525539472129764,
+      4.460073679680173e-20,
+      4.0587404137736854e-21
+    ],
+    "solve_s": 137.15698149999662,
+    "tol": 5e-07,
+    "dimension": 10752,
+    "occ": 48,
+    "virtual": 224,
+    "sector_dimensions": [
+      3520,
+      3522,
+      1856,
+      1854
+    ],
+    "parity_max_errors": [
+      4.323319602317355e-07,
+      5.366551357349218e-10
+    ],
+    "dense_equivalent_MB": 462.422016,
+    "retained_K_MB": 127.2136,
+    "sector_table_MB": 126.707744,
+    "ov_MB": 123.346944,
+    "K_F": 11.949698174176703,
+    "gamma": 0.8611740468457719,
+    "forbidden_K_F": 2.1208778483664446e-07,
+    "storage_error_F": 1.4014620411883704e-07,
+    "relative_representation_F": 2.1273252252393258e-08,
+    "partial_traces": "unconditional",
+    "dtype": "float32",
+    "max_automatic_relative_error": 1e-06,
+    "precompute_s": 4.150851700003841,
+    "residual_Eh": [
+      2.2338628795679367e-07,
+      1.8721876401518933e-07,
+      1.3270589459735573e-07,
+      9.713511430253048e-08,
+      2.814276619874748e-07
+    ],
+    "residual_limit": 4e-06,
+    "total_s": 144.66164020000724,
+    "parity": {
+      "inversion": [
+        1.0000000000000033,
+        -1.0000000000000004,
+        -1.0000000000000036,
+        1.0000000000000016,
+        1.0000000000000049
+      ],
+      "mirror_xy": [
+        -1.0000000000000033,
+        1.0000000000000002,
+        1.0000000000000036,
+        1.0000000000000016,
+        1.0000000000000049
+      ],
+      "C2h": [
+        "Bg",
+        "Bu",
+        "Bu",
+        "Ag",
+        "Ag"
+      ]
+    },
+    "residual_eV": [
+      6.078650513167189e-06,
+      5.094482057804602e-06,
+      3.611111325018079e-06,
+      2.6431810913829797e-06,
+      7.658036747047257e-06
+    ],
+    "orthogonality_F": 1.0442441495672171e-13
+  }
+}

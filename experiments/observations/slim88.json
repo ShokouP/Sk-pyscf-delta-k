@@ -1,0 +1,47 @@
+{
+  "large_sha256": "33b39406bbe77ba4f957db5cb1e0a404b1a24476b48c50ab43b78f11b988a326",
+  "small_sha256": "498179fdef2dce1ad40f269ad00175a7bdb6619a144258a95b051f9a10e2c78f",
+  "pair_sha256": "e37ce10e033aaa0338e44040c7853225a58559a11c1e2ed946658234f49a9ae6",
+  "frame_shape": [
+    3880,
+    88
+  ],
+  "embedded_small_initial_Eh": 3.0912230669134894e-05,
+  "crosscheck_difference_Eh": 9.304705829121951e-13,
+  "product_transition_abs_upper_Eh": 3.4868514633914306e-10,
+  "narrow_in_large_relative_range": [
+    0.010988671419270459,
+    0.010988671980800406
+  ],
+  "tolerance": 1e-07,
+  "max_rank": 64,
+  "rank": 13,
+  "error_path_Eh": [
+    0.00013212182520554646,
+    0.0001055973160021206,
+    7.624352728230611e-05,
+    2.6783630360686715e-05,
+    5.027760526428815e-06,
+    4.0964850858644425e-06,
+    1.2972598937656089e-06,
+    6.269818375305802e-08,
+    3.7866569664865895e-08,
+    1.6410045530267497e-08,
+    1.0629631406026385e-08,
+    2.747305633446692e-09,
+    1.7362288518341237e-09,
+    6.940882234560502e-10
+  ],
+  "saved_delta_error_Eh": 6.940882234560502e-10,
+  "initial_local_relative": 0.011302376086262026,
+  "final_local_relative_range": [
+    5.909508851825897e-08,
+    5.965661846417037e-08
+  ],
+  "stored_dtype": "float64",
+  "file_sha256": "a18401503beb15577ac8b24be2e6b4c447abbf6144e0847323fa1a898215ff7a",
+  "total_bytes": 123981248,
+  "local_bytes": 3546048,
+  "local_file_bytes": 3546554,
+  "scope": "Full residual on the local table. FP32 reference loss included via triangle inequality. The smaller subspace is included in the larger."
+}

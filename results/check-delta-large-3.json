@@ -1,0 +1,71 @@
+{
+  "benchmark": "large-3.json",
+  "xyz_sha256": "954e4be4792ddf6c557d856dc016208e910b9b4ffc423cb4e5406b85a50562b2",
+  "environment": {
+    "deltak": "0.1.0",
+    "python": "3.12.10",
+    "os": "Windows",
+    "architecture": "AMD64",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pyscf": "2.15.1",
+    "libxc": "7.1.2",
+    "threads": 1,
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "num_threads": 1
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "version": null,
+        "num_threads": 1
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.34",
+        "num_threads": null
+      }
+    ]
+  },
+  "checks": {
+    "rechecked_E_Eh": -1194.0831716672465,
+    "rechecked_grad": 2.326733083700413e-06,
+    "frozen_gap_Eh": 0.26872587324579544,
+    "frozen_change_F": 1.359360192811052e-06,
+    "frozen_drop_Eh": 1.8420297289748882e-12,
+    "frozen_bounds": {
+      "projector_F": 6.122405408835048e-06,
+      "sin_theta_max": 4.329194381760459e-06,
+      "linear_drop_Eh": 1.0072879783759317e-11
+    },
+    "trace_error": 8.526512829121202e-14,
+    "idempotency_F": 7.24971457545507e-13,
+    "min_overlap": 0.0013060882490771716,
+    "points": 337256,
+    "energy_closure_Eh": 0.0,
+    "grad_closure": 2.322071791712463e-15,
+    "tight_E_Eh": -1194.0831716672465,
+    "tight_grad": 9.262513994637947e-08,
+    "delta_tight_Eh": 0.0,
+    "delta_P_F": 1.088766527198678e-06,
+    "delta_weighted_K_F": 5.912219640060961e-07,
+    "relative_weighted_K_F": 4.0560327017293464e-08,
+    "delta_dipole_D": 3.2339749356955865e-06,
+    "same_energy_window": true,
+    "accepted": "matched",
+    "method": "delta",
+    "vs_benchmark_native_Eh": -1.0913936421275139e-11
+  }
+}

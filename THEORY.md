@@ -2,6 +2,8 @@
 
 This note describes the algorithm in the source tree. It separates identities in exact arithmetic, a conditional network bound, finite-precision choices and the checks made on a numerical solution. The calculations concern fixed nuclei and real closed-shell, spin-summed densities.
 
+**Additional results in 0.2.0.** See [cost and cancellation across cuts](NETWORK.md), [monomer moments](MOMENTS.md), [four projections after removing free terms](CENTERED.md), [degree-five construction](experiments/fifth.md), [direct orbital checks](LOCAL.md) and [archived calculations](experiments/README.md). Those arguments concern reusable intermolecular Coulomb blocks. Their conditional storage bound gives no speed estimate for the iterative solver below.
+
 ## 1. The target and a trial exchange
 
 Let $S$ be positive definite. A density $D=2 C_o C_o^\top$ uses $C_o^\top S C_o=I$. With real symmetric, Coulomb-metric orthogonalized density-fitting (DF) factors $B_p$, the fitted exchange map is

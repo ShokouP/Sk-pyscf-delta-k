@@ -1,0 +1,1288 @@
+{
+  "scope": "Direct bare Coulomb coupling of identical uncoupled monomer transitions",
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pyscf": "2.15.1",
+  "libxc": "7.1.2",
+  "threads": 1,
+  "bohr_A": 0.52917721092,
+  "Eh_to_eV": 27.21138602,
+  "Eh_to_cm_inverse": 219474.63111558527,
+  "monomer_A": [
+    [
+      "C",
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "O",
+      [
+        0.0,
+        0.0,
+        1.208
+      ]
+    ],
+    [
+      "H",
+      [
+        0.94,
+        0.0,
+        -0.588
+      ]
+    ],
+    [
+      "H",
+      [
+        -0.94,
+        0.0,
+        -0.588
+      ]
+    ]
+  ],
+  "xc": "CAM-B3LYP",
+  "basis": "def2-svp",
+  "nao": 38,
+  "axis": [
+    0.30151134457776363,
+    0.9045340337332909,
+    0.30151134457776363
+  ],
+  "cos2_mu_axis": 0.09090909090906484,
+  "state": {
+    "scf_energy_Eh": -114.36420521706772,
+    "scf_tol": 1e-11,
+    "grid_level": 3,
+    "tda_tol": 1e-07,
+    "attempts": [
+      {
+        "nstates": 3,
+        "energy_Eh": [
+          0.14675069118608838,
+          0.31914543945679186,
+          0.36755904002970735
+        ],
+        "f": [
+          1.4091511083937765e-30,
+          0.16891065309113762,
+          0.0004936540058814113
+        ]
+      }
+    ],
+    "min_f": 0.02,
+    "root_one_based": 2,
+    "energy_eV": 8.684389749581301,
+    "X_norm_squared": 0.4999999999999999,
+    "S_orthogonality_max": 8.089205152937415e-15,
+    "transition_charge": -3.098751452917242e-16,
+    "center_bohr": [
+      5.736366407248659e-17,
+      -1.1746348294158617e-16,
+      0.49218636250608266
+    ],
+    "mu_au": [
+      -0.8910043589491623,
+      4.880445999515467e-16,
+      1.2631323938194772e-13
+    ],
+    "pyscf_mu_au": [
+      -0.891004358949162,
+      4.880445999515425e-16,
+      1.2650084484626839e-13
+    ],
+    "f_from_mu": 0.16891065309113773,
+    "pyscf_f": 0.16891065309113762,
+    "D_mo_norm_F": 0.9999999999999998
+  },
+  "rows": [
+    {
+      "R_A": 8.0,
+      "R_bohr": 15.117808996520495,
+      "four_center_Eh": 0.00016488433060592248,
+      "four_center_ov_Eh": 0.00016488433060590866,
+      "four_center_cm_inverse": 36.187927636475045,
+      "R3_J_au": 0.5696996432587783,
+      "full_norm_F_Eh": 2.4967068751812884,
+      "identity_cosine": 0.9964223032580505,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 0.00016488433060592248,
+        "relative_error": 1.0,
+        "full_relative_F": 0.08514411702544418
+      },
+      "dipole_product": {
+        "coupling_Eh": -2.0888170807695615e-05,
+        "coupling_cm_inverse": -4.5844235826983315,
+        "abs_error_Eh": 0.0001857725014136181,
+        "relative_error": 1.1266837832978736,
+        "full_relative_F": 0.021637286513142347
+      },
+      "corrected_product": {
+        "coupling_Eh": 0.0001671053664616308,
+        "coupling_cm_inverse": 36.67538866160112,
+        "abs_error_Eh": 2.221035855708327e-06,
+        "relative_error": 0.013470266383387611,
+        "full_relative_F": 0.017652539832608675
+      },
+      "direction": "default",
+      "prediction": {
+        "distance_A": 8.0,
+        "axis": [
+          0.30151134457776363,
+          0.9045340337332909,
+          0.30151134457776363
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": 0.5773736492119955,
+        "C4": -1.1972294639655132,
+        "dipole_Eh": 0.00016710536646163097,
+        "through_fourth_Eh": 0.000165589248034516,
+        "lo_Eh": -0.12544409871591655,
+        "hi_Eh": 0.12577527721198556,
+        "err_dipole_Eh": 0.1256112040823782,
+        "err_fourth_Eh": 0.12560968796395106,
+        "sign": "unresolved",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": -0.026660918834293976,
+          "hi_Eh": 0.026990687495928627,
+          "midpoint_Eh": 0.00016488433081732548,
+          "sign": "unresolved",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 0.00016558924803451616,
+              "error_Eh": 0.10252886672293415,
+              "cut_bohr": 15.042219951537891
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 0.00016477984165428288,
+              "error_Eh": 0.10053387442207896,
+              "cut_bohr": 0.07834489558092651
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 0.00016489284544428026,
+              "error_Eh": 0.06037542520204996,
+              "cut_bohr": 0.07834489558092651
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 0.00016488389917934215,
+              "error_Eh": 0.04133287908993982,
+              "cut_bohr": 0.07834489558092651
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 0.00016488434056330113,
+              "error_Eh": 0.03167398336873962,
+              "cut_bohr": 0.07834489558092651
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 0.00016488433081732678,
+              "error_Eh": 0.026825803165111302,
+              "cut_bohr": 0.07834489558092651
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 12.0,
+      "R_bohr": 22.676713494780742,
+      "four_center_Eh": 4.9268513359572554e-05,
+      "four_center_ov_Eh": 4.92685133595798e-05,
+      "four_center_cm_inverse": 10.813188795205471,
+      "R3_J_au": 0.5745261453178283,
+      "full_norm_F_Eh": 1.6706750093258556,
+      "identity_cosine": 0.9984042046871134,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 4.9268513359572554e-05,
+        "relative_error": 1.0,
+        "full_relative_F": 0.05666030767319599
+      },
+      "dipole_product": {
+        "coupling_Eh": -6.1890876467246266e-06,
+        "coupling_cm_inverse": -1.3583477282069132,
+        "abs_error_Eh": 5.545760100629718e-05,
+        "relative_error": 1.1256195331398633,
+        "full_relative_F": 0.009578387972390984
+      },
+      "corrected_product": {
+        "coupling_Eh": 4.951270117381654e-05,
+        "coupling_cm_inverse": 10.866781825659592,
+        "abs_error_Eh": 2.4418781424398803e-07,
+        "relative_error": 0.004956265119303502,
+        "full_relative_F": 0.007724993800266577
+      },
+      "direction": "default",
+      "prediction": {
+        "distance_A": 12.0,
+        "axis": [
+          0.30151134457776363,
+          0.9045340337332909,
+          0.30151134457776363
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": 0.5773736492119955,
+        "C4": -1.1972294639655132,
+        "dipole_Eh": 4.951270117381659e-05,
+        "through_fourth_Eh": 4.931304771839404e-05,
+        "lo_Eh": -0.00016648390698430018,
+        "hi_Eh": 0.0002651100024210883,
+        "err_dipole_Eh": 0.00021599660815811676,
+        "err_fourth_Eh": 0.00021579695470269424,
+        "sign": "unresolved",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": 4.886159537246848e-05,
+          "hi_Eh": 4.967543134713313e-05,
+          "midpoint_Eh": 4.9268513359800805e-05,
+          "sign": "positive",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 4.931304771839408e-05,
+              "error_Eh": 3.57978760999551e-05,
+              "cut_bohr": 22.44581258393545
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 4.926567505416461e-05,
+              "error_Eh": 4.755936528225051e-06,
+              "cut_bohr": 22.44581258393545
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 4.926861454207188e-05,
+              "error_Eh": 1.0222403963755538e-06,
+              "cut_bohr": 22.32829524056406
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 4.9268511114124504e-05,
+              "error_Eh": 4.966820405168603e-07,
+              "cut_bohr": 22.32829524056406
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 4.926851338205728e-05,
+              "error_Eh": 4.1606687273474843e-07,
+              "cut_bohr": 22.32829524056406
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 4.9268513359800805e-05,
+              "error_Eh": 4.0691798733232157e-07,
+              "cut_bohr": 22.32829524056406
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 18.0,
+      "R_bohr": 34.01507024217111,
+      "four_center_Eh": 1.4641440831723843e-05,
+      "four_center_ov_Eh": 1.4641440831726489e-05,
+      "four_center_cm_inverse": 3.2134248255432585,
+      "R3_J_au": 0.5762327440805166,
+      "full_norm_F_Eh": 1.115648898097274,
+      "identity_cosine": 0.999289231234605,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 1.4641440831723843e-05,
+        "relative_error": 1.0,
+        "full_relative_F": 0.0377527155984284
+      },
+      "dipole_product": {
+        "coupling_Eh": -1.833803747177667e-06,
+        "coupling_cm_inverse": -0.40247340095019646,
+        "abs_error_Eh": 1.6475244578901508e-05,
+        "relative_error": 1.125247492255293,
+        "full_relative_F": 0.004248372987827065
+      },
+      "corrected_product": {
+        "coupling_Eh": 1.467042997742712e-05,
+        "coupling_cm_inverse": 3.2197872076028413,
+        "abs_error_Eh": 2.898914570327787e-08,
+        "relative_error": 0.0019799380427414377,
+        "full_relative_F": 0.0034077900233521665
+      },
+      "direction": "default",
+      "prediction": {
+        "distance_A": 18.0,
+        "axis": [
+          0.30151134457776363,
+          0.9045340337332909,
+          0.30151134457776363
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": 0.5773736492119955,
+        "C4": -1.1972294639655132,
+        "dipole_Eh": 1.4670429977427136e-05,
+        "through_fourth_Eh": 1.4644138164367377e-05,
+        "lo_Eh": 5.557038102900632e-06,
+        "hi_Eh": 2.373123822583412e-05,
+        "err_dipole_Eh": 9.113391874526504e-06,
+        "err_fourth_Eh": 9.087100061466745e-06,
+        "sign": "positive",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": 1.4641432265055167e-05,
+          "hi_Eh": 1.4641449398372583e-05,
+          "midpoint_Eh": 1.4641440831713875e-05,
+          "sign": "positive",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 1.4644138164367387e-05,
+              "error_Eh": 1.9209968949443467e-06,
+              "cut_bohr": 27.14650631879104
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 1.464136555301788e-05,
+              "error_Eh": 1.0387257661234241e-07,
+              "cut_bohr": 26.970230303733956
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 1.4641442015844102e-05,
+              "error_Eh": 6.625832427171303e-09,
+              "cut_bohr": 26.793954288676872
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 1.464144082011154e-05,
+              "error_Eh": 4.899015007546887e-10,
+              "cut_bohr": 26.617678273619788
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 1.4641440831764702e-05,
+              "error_Eh": 4.5094901752452064e-11,
+              "cut_bohr": 26.4414022585627
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 1.4641440831713875e-05,
+              "error_Eh": 8.566658707588651e-12,
+              "cut_bohr": 26.265126243505616
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 24.0,
+      "R_bohr": 45.353426989561484,
+      "four_center_Eh": 6.182484068267328e-06,
+      "four_center_ov_Eh": 6.182484068263194e-06,
+      "four_center_cm_inverse": 1.3568984102609547,
+      "R3_J_au": 0.5767576081392572,
+      "full_norm_F_Eh": 0.8372290247056288,
+      "identity_cosine": 0.9995998578314881,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 6.182484068267328e-06,
+        "relative_error": 1.0,
+        "full_relative_F": 0.028310179653181815
+      },
+      "dipole_product": {
+        "coupling_Eh": -7.736359558405783e-07,
+        "coupling_cm_inverse": -0.16979346602586415,
+        "abs_error_Eh": 6.956120024107906e-06,
+        "relative_error": 1.125133513859162,
+        "full_relative_F": 0.0023879019975289397
+      },
+      "corrected_product": {
+        "coupling_Eh": 6.189087646727068e-06,
+        "coupling_cm_inverse": 1.358347728207449,
+        "abs_error_Eh": 6.603578459739972e-09,
+        "relative_error": 0.0010681108736913668,
+        "full_relative_F": 0.0019117061370446586
+      },
+      "direction": "default",
+      "prediction": {
+        "distance_A": 24.0,
+        "axis": [
+          0.30151134457776363,
+          0.9045340337332909,
+          0.30151134457776363
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": 0.5773736492119955,
+        "C4": -1.1972294639655132,
+        "dipole_Eh": 6.189087646727074e-06,
+        "through_fourth_Eh": 6.182848476245119e-06,
+        "lo_Eh": 5.072493260563828e-06,
+        "hi_Eh": 7.29320369192641e-06,
+        "err_dipole_Eh": 1.1165943861632455e-06,
+        "err_fourth_Eh": 1.1103552156812909e-06,
+        "sign": "positive",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": 6.182484029041033e-06,
+          "hi_Eh": 6.18248410749375e-06,
+          "midpoint_Eh": 6.182484068267391e-06,
+          "sign": "positive",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 6.182848476245124e-06,
+              "error_Eh": 2.5012875055112707e-07,
+              "cut_bohr": 28.90926646936189
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 6.182478377305832e-06,
+              "error_Eh": 7.57195930143739e-09,
+              "cut_bohr": 28.67423178261911
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 6.18248411849315e-06,
+              "error_Eh": 2.702323676687327e-10,
+              "cut_bohr": 28.20416240913355
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 6.182484067991223e-06,
+              "error_Eh": 1.108843358356385e-11,
+              "cut_bohr": 27.96912772239077
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 6.18248406826807e-06,
+              "error_Eh": 5.25283878472298e-13,
+              "cut_bohr": 27.499058348905212
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 6.182484068267391e-06,
+              "error_Eh": 3.922635797741906e-14,
+              "cut_bohr": 27.02898897541965
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 40.0,
+      "R_bohr": 75.58904498260247,
+      "four_center_Eh": 1.3363474710743864e-06,
+      "four_center_ov_Eh": 1.3363474710712627e-06,
+      "four_center_cm_inverse": 0.29329436825629623,
+      "R3_J_au": 0.5771596630370639,
+      "full_norm_F_Eh": 0.502581072264591,
+      "identity_cosine": 0.999855844766788,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 1.3363474710743864e-06,
+        "relative_error": 1.0,
+        "full_relative_F": 0.016984222864831554
+      },
+      "dipole_product": {
+        "coupling_Eh": -1.6710536646156492e-07,
+        "coupling_cm_inverse": -0.03667538866158666,
+        "abs_error_Eh": 1.5034528375359512e-06,
+        "relative_error": 1.1250463446660446,
+        "full_relative_F": 0.0008590953860323004
+      },
+      "corrected_product": {
+        "coupling_Eh": 1.3368429316930464e-06,
+        "coupling_cm_inverse": 0.29340310929280894,
+        "abs_error_Eh": 4.954606186600333e-10,
+        "relative_error": 0.0003707573287520024,
+        "full_relative_F": 0.0006866599757185432
+      },
+      "direction": "default",
+      "prediction": {
+        "distance_A": 40.0,
+        "axis": [
+          0.30151134457776363,
+          0.9045340337332909,
+          0.30151134457776363
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": 0.5773736492119955,
+        "C4": -1.1972294639655132,
+        "dipole_Eh": 1.336842931693048e-06,
+        "through_fourth_Eh": 1.3363577737963711e-06,
+        "lo_Eh": 1.3070599851139428e-06,
+        "hi_Eh": 1.3656555624787994e-06,
+        "err_dipole_Eh": 2.9782946579105082e-08,
+        "err_fourth_Eh": 2.9297788682428294e-08,
+        "sign": "positive",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": 1.3363474710648977e-06,
+          "hi_Eh": 1.3363474710746767e-06,
+          "midpoint_Eh": 1.3363474710697872e-06,
+          "sign": "positive",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 1.336357773796372e-06,
+              "error_Eh": 6.8645765445777984e-09,
+              "cut_bohr": 31.337958232370614
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 1.336347413394705e-06,
+              "error_Eh": 7.453877063466616e-11,
+              "cut_bohr": 30.94623375446598
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 1.3363474712526455e-06,
+              "error_Eh": 9.541926591690747e-13,
+              "cut_bohr": 30.162784798656716
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 1.336347471069426e-06,
+              "error_Eh": 1.4028493051569834e-14,
+              "cut_bohr": 29.77106032075208
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 1.3363474710697876e-06,
+              "error_Eh": 2.331409799289722e-16,
+              "cut_bohr": 28.98761136494282
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 1.3363474710697872e-06,
+              "error_Eh": 4.889416358264616e-18,
+              "cut_bohr": 28.204162409133552
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 60.0,
+      "R_bohr": 113.38356747390371,
+      "four_center_Eh": 3.960371154169069e-07,
+      "four_center_ov_Eh": 3.9603711541532366e-07,
+      "four_center_cm_inverse": 0.08692009981420612,
+      "R3_J_au": 0.5772796402001115,
+      "full_norm_F_Eh": 0.33510487906301806,
+      "identity_cosine": 0.9999359161493674,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 3.960371154169069e-07,
+        "relative_error": 1.0,
+        "full_relative_F": 0.011322455817255422
+      },
+      "dipole_product": {
+        "coupling_Eh": -4.951270117379701e-08,
+        "coupling_cm_inverse": -0.010866781825655304,
+        "abs_error_Eh": 4.455498165907039e-07,
+        "relative_error": 1.1250203560382848,
+        "full_relative_F": 0.00038174273289144666
+      },
+      "corrected_product": {
+        "coupling_Eh": 3.961016093905323e-07,
+        "coupling_cm_inverse": 0.08693425460527672,
+        "abs_error_Eh": 6.449397362536445e-11,
+        "relative_error": 0.00016284830667315578,
+        "full_relative_F": 0.0003049646018663139
+      },
+      "direction": "default",
+      "prediction": {
+        "distance_A": 60.0,
+        "axis": [
+          0.30151134457776363,
+          0.9045340337332909,
+          0.30151134457776363
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": 0.5773736492119955,
+        "C4": -1.1972294639655132,
+        "dipole_Eh": 3.9610160939053266e-07,
+        "through_fourth_Eh": 3.9603772028479744e-07,
+        "lo_Eh": 3.943386200465689e-07,
+        "hi_Eh": 3.97736820523026e-07,
+        "err_dipole_Eh": 1.7629893439637485e-09,
+        "err_fourth_Eh": 1.6991002382285322e-09,
+        "sign": "positive",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": 3.9603711541759255e-07,
+          "hi_Eh": 3.9603711541760165e-07,
+          "midpoint_Eh": 3.960371154175971e-07,
+          "sign": "positive",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 3.9603772028479776e-07,
+              "error_Eh": 3.9933009015701474e-10,
+              "cut_bohr": 32.90485614398914
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 3.9603711391469563e-07,
+              "error_Eh": 1.925044404923357e-12,
+              "cut_bohr": 32.317269427132196
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 3.960371154197134e-07,
+              "error_Eh": 1.0940665478603625e-14,
+              "cut_bohr": 31.729682710275245
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 3.9603711541759525e-07,
+              "error_Eh": 7.140922843582651e-17,
+              "cut_bohr": 30.554509276561348
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 3.960371154175971e-07,
+              "error_Eh": 5.257281578928811e-19,
+              "cut_bohr": 29.966922559704397
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 3.960371154175971e-07,
+              "error_Eh": 4.5574036209368894e-21,
+              "cut_bohr": 28.7917491259905
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 8.0,
+      "R_bohr": 15.117808996520495,
+      "four_center_Eh": 1.6664551600612844e-05,
+      "four_center_ov_Eh": 1.666455160060637e-05,
+      "four_center_cm_inverse": 3.65744631525114,
+      "R3_J_au": 0.05757847981702412,
+      "full_norm_F_Eh": 2.4997232633241095,
+      "identity_cosine": 0.9961145479002778,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 1.6664551600612844e-05,
+        "relative_error": 1.0,
+        "full_relative_F": 0.08857086236567609
+      },
+      "dipole_product": {
+        "coupling_Eh": -7.658995962823927e-05,
+        "coupling_cm_inverse": -16.80955313656538,
+        "abs_error_Eh": 9.325451122885211e-05,
+        "relative_error": 5.595980825876086,
+        "full_relative_F": 0.020402365903107848
+      },
+      "corrected_product": {
+        "coupling_Eh": -1.285297488981925e-19,
+        "coupling_cm_inverse": -2.8209019226809602e-14,
+        "abs_error_Eh": 1.6664551600612973e-05,
+        "relative_error": 1.0000000000000078,
+        "full_relative_F": 0.015733584492020978
+      },
+      "direction": "magic",
+      "prediction": {
+        "distance_A": 8.0,
+        "axis": [
+          -0.5773502691896254,
+          0.8164965809277264,
+          8.184806508173556e-14
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": -4.440892098500626e-16,
+        "C4": 13.472027970690974,
+        "dipole_Eh": -1.285297488981925e-19,
+        "through_fourth_Eh": 1.7060380212594843e-05,
+        "lo_Eh": -0.12559262758373846,
+        "hi_Eh": 0.12562674834416365,
+        "err_dipole_Eh": 0.12562674834416365,
+        "err_fourth_Eh": 0.12560968796395106,
+        "sign": "unresolved",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": -0.026809138614511206,
+          "hi_Eh": 0.026842467715711398,
+          "midpoint_Eh": 1.6664550600096334e-05,
+          "sign": "unresolved",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 1.706038021259489e-05,
+              "error_Eh": 0.10252886672293415,
+              "cut_bohr": 15.042219951537891
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 1.675551011407378e-05,
+              "error_Eh": 0.10053387442207896,
+              "cut_bohr": 0.07834489558092651
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 1.6661281049845237e-05,
+              "error_Eh": 0.06037542520204996,
+              "cut_bohr": 0.07834489558092651
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 1.6664054839136753e-05,
+              "error_Eh": 0.04133287908993982,
+              "cut_bohr": 0.07834489558092651
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 1.6664601084284016e-05,
+              "error_Eh": 0.03167398336873962,
+              "cut_bohr": 0.07834489558092651
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 1.6664550600094867e-05,
+              "error_Eh": 0.026825803165111302,
+              "cut_bohr": 0.07834489558092651
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 12.0,
+      "R_bohr": 22.676713494780742,
+      "four_center_Eh": 2.226374742337732e-06,
+      "four_center_ov_Eh": 2.2263747423366546e-06,
+      "four_center_cm_inverse": 0.48863277529962995,
+      "R3_J_au": 0.025962027500465418,
+      "full_norm_F_Eh": 1.6716299399504289,
+      "identity_cosine": 0.9982547375832018,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 2.226374742337732e-06,
+        "relative_error": 1.0,
+        "full_relative_F": 0.05920381047220667
+      },
+      "dipole_product": {
+        "coupling_Eh": -2.2693321371330153e-05,
+        "coupling_cm_inverse": -4.980608336760113,
+        "abs_error_Eh": 2.4919696113667885e-05,
+        "relative_error": 11.192947727884198,
+        "full_relative_F": 0.008957866678683852
+      },
+      "corrected_product": {
+        "coupling_Eh": -3.80828885624274e-20,
+        "coupling_cm_inverse": -8.358227919054696e-15,
+        "abs_error_Eh": 2.22637474233777e-06,
+        "relative_error": 1.000000000000017,
+        "full_relative_F": 0.006755510929578521
+      },
+      "direction": "magic",
+      "prediction": {
+        "distance_A": 12.0,
+        "axis": [
+          -0.5773502691896254,
+          0.8164965809277264,
+          8.184806508173556e-14
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": -4.440892098500626e-16,
+        "C4": 13.472027970690974,
+        "dipole_Eh": -3.80828885624274e-20,
+        "through_fourth_Eh": 2.2466344312881884e-06,
+        "lo_Eh": -0.00021355032027140603,
+        "hi_Eh": 0.0002180435891339824,
+        "err_dipole_Eh": 0.00021804358913398242,
+        "err_fourth_Eh": 0.0002157969547026942,
+        "sign": "unresolved",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": 1.8194567545029014e-06,
+          "hi_Eh": 2.6332927291675444e-06,
+          "midpoint_Eh": 2.226374741835223e-06,
+          "sign": "positive",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 2.2466344312882033e-06,
+              "error_Eh": 3.57978760999551e-05,
+              "cut_bohr": 22.44581258393545
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 2.2287910967611333e-06,
+              "error_Eh": 4.755936528225051e-06,
+              "cut_bohr": 22.44581258393545
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 2.226339982556743e-06,
+              "error_Eh": 1.0222403963755538e-06,
+              "cut_bohr": 22.32829524056406
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 2.2263720503900625e-06,
+              "error_Eh": 4.966820405168603e-07,
+              "cut_bohr": 22.32829524056406
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 2.226374857123859e-06,
+              "error_Eh": 4.1606687273474843e-07,
+              "cut_bohr": 22.32829524056406
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 2.226374741835223e-06,
+              "error_Eh": 4.0691798733232157e-07,
+              "cut_bohr": 22.32829524056406
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 18.0,
+      "R_bohr": 34.01507024217111,
+      "four_center_Eh": 2.947453909487409e-07,
+      "four_center_ov_Eh": 2.9474539095317435e-07,
+      "four_center_cm_inverse": 0.06468913595149386,
+      "R3_J_au": 0.011600084129936064,
+      "full_norm_F_Eh": 1.1159403774550485,
+      "identity_cosine": 0.9992200885954392,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 2.947453909487409e-07,
+        "relative_error": 1.0,
+        "full_relative_F": 0.039530935210943266
+      },
+      "dipole_product": {
+        "coupling_Eh": -6.723947072986711e-06,
+        "coupling_cm_inverse": -1.4757358034844776,
+        "abs_error_Eh": 7.018692463935452e-06,
+        "relative_error": 23.81273017143149,
+        "full_relative_F": 0.00395714394763838
+      },
+      "corrected_product": {
+        "coupling_Eh": -1.1283818833311821e-20,
+        "coupling_cm_inverse": -2.4765119760162056e-15,
+        "abs_error_Eh": 2.9474539094875215e-07,
+        "relative_error": 1.0000000000000382,
+        "full_relative_F": 0.0029515276929923525
+      },
+      "direction": "magic",
+      "prediction": {
+        "distance_A": 18.0,
+        "axis": [
+          -0.5773502691896254,
+          0.8164965809277264,
+          8.184806508173556e-14
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": -4.440892098500626e-16,
+        "C4": 13.472027970690974,
+        "dipole_Eh": -1.1283818833311821e-20,
+        "through_fourth_Eh": 2.9585309383218323e-07,
+        "lo_Eh": -8.791246967634561e-06,
+        "hi_Eh": 9.382953155298928e-06,
+        "err_dipole_Eh": 9.38295315529894e-06,
+        "err_fourth_Eh": 9.087100061466745e-06,
+        "sign": "unresolved",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": 2.947368242849434e-07,
+          "hi_Eh": 2.947539576023586e-07,
+          "midpoint_Eh": 2.94745390943651e-07,
+          "sign": "positive",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 2.9585309383218773e-07,
+              "error_Eh": 1.9209968949443467e-06,
+              "cut_bohr": 27.14650631879104
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 2.948087651538773e-07,
+              "error_Eh": 1.0387257661234241e-07,
+              "cut_bohr": 26.970230303733956
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 2.9474500604842345e-07,
+              "error_Eh": 6.625832427171303e-09,
+              "cut_bohr": 26.793954288676872
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 2.94745376785284e-07,
+              "error_Eh": 4.899015007546887e-10,
+              "cut_bohr": 26.617678273619788
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 2.9474539120693086e-07,
+              "error_Eh": 4.5094901752452064e-11,
+              "cut_bohr": 26.4414022585627
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 2.94745390943651e-07,
+              "error_Eh": 8.566658707588651e-12,
+              "cut_bohr": 26.265126243505616
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 24.0,
+      "R_bohr": 45.353426989561484,
+      "four_center_Eh": 7.006315359444388e-08,
+      "four_center_ov_Eh": 7.006315358787012e-08,
+      "four_center_cm_inverse": 0.015377084789935163,
+      "R3_J_au": 0.00653611985726472,
+      "full_norm_F_Eh": 0.8373532853314568,
+      "identity_cosine": 0.9995604121664636,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 7.006315359444388e-08,
+        "relative_error": 1.0,
+        "full_relative_F": 0.029666204332218064
+      },
+      "dipole_product": {
+        "coupling_Eh": -2.836665171416269e-06,
+        "coupling_cm_inverse": -0.6225760420950142,
+        "abs_error_Eh": 2.906728325010713e-06,
+        "relative_error": 41.48726079097332,
+        "full_relative_F": 0.0022209204111476046
+      },
+      "corrected_product": {
+        "coupling_Eh": -4.760361070303425e-21,
+        "coupling_cm_inverse": -1.044778489881837e-15,
+        "abs_error_Eh": 7.006315359444864e-08,
+        "relative_error": 1.000000000000068,
+        "full_relative_F": 0.0016498347851538395
+      },
+      "direction": "magic",
+      "prediction": {
+        "distance_A": 24.0,
+        "axis": [
+          -0.5773502691896254,
+          0.8164965809277264,
+          8.184806508173556e-14
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": -4.440892098500626e-16,
+        "C4": 13.472027970690974,
+        "dipole_Eh": -4.760361070303425e-21,
+        "through_fourth_Eh": 7.020732597775231e-08,
+        "lo_Eh": -1.0401478897035381e-06,
+        "hi_Eh": 1.1805625416590428e-06,
+        "err_dipole_Eh": 1.1805625416590475e-06,
+        "err_fourth_Eh": 1.1103552156812905e-06,
+        "sign": "unresolved",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": 7.006311436519537e-08,
+          "hi_Eh": 7.006319281791134e-08,
+          "midpoint_Eh": 7.006315359155335e-08,
+          "sign": "positive",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 7.020732597775426e-08,
+              "error_Eh": 2.5012875055112707e-07,
+              "cut_bohr": 28.90926646936189
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 7.006792492676153e-08,
+              "error_Eh": 7.57195930143739e-09,
+              "cut_bohr": 28.67423178261911
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 7.006313759433107e-08,
+              "error_Eh": 2.702323676687327e-10,
+              "cut_bohr": 28.20416240913355
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 7.006315325245282e-08,
+              "error_Eh": 1.108843358356385e-11,
+              "cut_bohr": 27.96912772239077
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 7.006315359507169e-08,
+              "error_Eh": 5.25283878472298e-13,
+              "cut_bohr": 27.499058348905212
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 7.006315359155335e-08,
+              "error_Eh": 3.922635797741906e-14,
+              "cut_bohr": 27.02898897541965
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 40.0,
+      "R_bohr": 75.58904498260247,
+      "four_center_Eh": 5.455371140855935e-09,
+      "four_center_ov_Eh": 5.45537114207359e-09,
+      "four_center_cm_inverse": 0.001197315568737966,
+      "R3_J_au": 0.002356138831816796,
+      "full_norm_F_Eh": 0.5026081451698553,
+      "identity_cosine": 0.9998414777465844,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 5.455371140855935e-09,
+        "relative_error": 1.0,
+        "full_relative_F": 0.017809045515553366
+      },
+      "dipole_product": {
+        "coupling_Eh": -6.127196770259141e-07,
+        "coupling_cm_inverse": -0.13447642509252306,
+        "abs_error_Eh": 6.181750481667701e-07,
+        "relative_error": 113.3149390216886,
+        "full_relative_F": 0.0007980253613330698
+      },
+      "corrected_product": {
+        "coupling_Eh": -1.02823799118554e-21,
+        "coupling_cm_inverse": -2.256721538144768e-16,
+        "abs_error_Eh": 5.455371140856963e-09,
+        "relative_error": 1.0000000000001885,
+        "full_relative_F": 0.0005908044358855481
+      },
+      "direction": "magic",
+      "prediction": {
+        "distance_A": 40.0,
+        "axis": [
+          -0.5773502691896254,
+          0.8164965809277264,
+          8.184806508173556e-14
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": -4.440892098500626e-16,
+        "C4": 13.472027970690974,
+        "dipole_Eh": -1.02823799118554e-21,
+        "through_fourth_Eh": 5.459321668029363e-09,
+        "lo_Eh": -2.3838467014399035e-08,
+        "hi_Eh": 3.475711035045776e-08,
+        "err_dipole_Eh": 3.4757110350458784e-08,
+        "err_fourth_Eh": 2.92977886824284e-08,
+        "sign": "unresolved",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": 5.455371137851449e-09,
+          "hi_Eh": 5.455371147630282e-09,
+          "midpoint_Eh": 5.4553711427408655e-09,
+          "sign": "positive",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 5.459321668029786e-09,
+              "error_Eh": 6.8645765445777984e-09,
+              "cut_bohr": 31.337958232370614
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 5.455419330768716e-09,
+              "error_Eh": 7.453877063466616e-11,
+              "cut_bohr": 30.94623375446598
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 5.4553710854878316e-09,
+              "error_Eh": 9.541926591690747e-13,
+              "cut_bohr": 30.162784798656716
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 5.455371142295036e-09,
+              "error_Eh": 1.4028493051569834e-14,
+              "cut_bohr": 29.77106032075208
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 5.45537114274252e-09,
+              "error_Eh": 2.331409799289722e-16,
+              "cut_bohr": 28.98761136494282
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 5.4553711427408655e-09,
+              "error_Eh": 4.889416358264616e-18,
+              "cut_bohr": 28.204162409133552
+            }
+          ]
+        }
+      }
+    },
+    {
+      "R_A": 60.0,
+      "R_bohr": 113.38356747390371,
+      "four_center_Eh": 7.186933675919106e-10,
+      "four_center_ov_Eh": 7.186933659700908e-10,
+      "four_center_cm_inverse": 0.00015773496173745232,
+      "R3_J_au": 0.0010475963805082118,
+      "full_norm_F_Eh": 0.33511292236154705,
+      "identity_cosine": 0.999929507435583,
+      "monopole": {
+        "coupling_Eh": 0.0,
+        "coupling_cm_inverse": 0.0,
+        "abs_error_Eh": 7.186933675919106e-10,
+        "relative_error": 1.0,
+        "full_relative_F": 0.011874693777598597
+      },
+      "dipole_product": {
+        "coupling_Eh": -1.8154657097064119e-07,
+        "coupling_cm_inverse": -0.0398448666940809,
+        "abs_error_Eh": 1.822652643382331e-07,
+        "relative_error": 253.60643712205118,
+        "full_relative_F": 0.0003544660076817132
+      },
+      "corrected_product": {
+        "coupling_Eh": -3.046631084994192e-22,
+        "coupling_cm_inverse": -6.686582335243756e-17,
+        "abs_error_Eh": 7.186933675922153e-10,
+        "relative_error": 1.0000000000004239,
+        "full_relative_F": 0.0002621395008271662
+      },
+      "direction": "magic",
+      "prediction": {
+        "distance_A": 60.0,
+        "axis": [
+          -0.5773502691896254,
+          0.8164965809277264,
+          8.184806508173556e-14
+        ],
+        "steps": 192,
+        "removed_charge": 0.0,
+        "C2": -4.440892098500626e-16,
+        "C4": 13.472027970690974,
+        "dipole_Eh": -3.046631084994192e-22,
+        "through_fourth_Eh": 7.189230180119278e-10,
+        "lo_Eh": -9.801772202166161e-10,
+        "hi_Eh": 2.418023256240472e-09,
+        "err_dipole_Eh": 2.4180232562407767e-09,
+        "err_fourth_Eh": 1.6991002382285442e-09,
+        "sign": "unresolved",
+        "refined": {
+          "degree": 16,
+          "lo_Eh": 7.186933690141217e-10,
+          "hi_Eh": 7.186933690232366e-10,
+          "midpoint_Eh": 7.186933690186792e-10,
+          "sign": "positive",
+          "trials": [
+            {
+              "first_omitted": 6,
+              "value_Eh": 7.189230180120536e-10,
+              "error_Eh": 3.9933009015701474e-10,
+              "cut_bohr": 32.90485614398914
+            },
+            {
+              "first_omitted": 8,
+              "value_Eh": 7.186946233301072e-10,
+              "error_Eh": 1.925044404923357e-12,
+              "cut_bohr": 32.317269427132196
+            },
+            {
+              "first_omitted": 10,
+              "value_Eh": 7.186933683596345e-10,
+              "error_Eh": 1.0940665478603625e-14,
+              "cut_bohr": 31.729682710275245
+            },
+            {
+              "first_omitted": 12,
+              "value_Eh": 7.186933690163838e-10,
+              "error_Eh": 7.140922843582651e-17,
+              "cut_bohr": 30.554509276561348
+            },
+            {
+              "first_omitted": 14,
+              "value_Eh": 7.18693369018683e-10,
+              "error_Eh": 5.257281578928811e-19,
+              "cut_bohr": 29.966922559704397
+            },
+            {
+              "first_omitted": 16,
+              "value_Eh": 7.186933690186792e-10,
+              "error_Eh": 4.5574036209368894e-21,
+              "cut_bohr": 28.7917491259905
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "high_checks": {
+    "int1e_ovlp": {
+      "max_abs": 6.661338147750939e-16,
+      "max_scaled": 3.625237586900059e-17
+    },
+    "int1e_r": {
+      "max_abs": 2.157562323246154e-15,
+      "max_scaled": 1.5683799927982898e-16
+    },
+    "int1e_rr": {
+      "max_abs": 7.105427357601002e-15,
+      "max_scaled": 1.4877213758265284e-16
+    },
+    "int1e_rrr": {
+      "max_abs": 7.206041319207657e-15,
+      "max_scaled": 2.0859463759423945e-16
+    },
+    "int1e_rrrr": {
+      "max_abs": 9.947598300641403e-14,
+      "max_scaled": 3.657153108941857e-16
+    },
+    "int1e_r4": {
+      "max_abs": 5.684341886080802e-14,
+      "max_scaled": 9.215933126305326e-17
+    },
+    "W2": {
+      "max_abs": 2.1316282072803006e-14,
+      "max_scaled": 4.1165598196862596e-16
+    },
+    "W4": {
+      "max_abs": 6.821210263296962e-13,
+      "max_scaled": 3.5823206143347635e-16
+    }
+  }
+}

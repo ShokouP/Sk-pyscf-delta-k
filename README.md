@@ -1,6 +1,6 @@
 # Sk-pyscf-delta-k
 
-**Arithmetic Tensor Geometry for quantum chemistry** · 张量算术几何优化的杂化 DFT 与激发态计算
+**PySCF hybrid DFT and singlet TDA with experimental Arithmetic Tensor Geometry (ATG) bounds**
 
 [How the algorithm works](ALGORITHM.md) · [中文算法简介](ALGORITHM.zh-CN.md) · [Download the wheel](https://github.com/ShokouP/Sk-pyscf-delta-k/releases) · [What the controls show](FINDINGS.md)
 
@@ -10,11 +10,23 @@ A CPU research implementation of mixed-precision exchange updates for molecular 
 
 The default method uses a coarse grid for trial iterations, updates a density-fitted exchange matrix using signed low-rank increments when useful, and tests the result on the requested fine grid with native J/K. It returns to native fine-grid iterations when the trial fails. The optional four-center target checks the full conventional J/K at the fine-grid density. Both paths include nuclear repulsion.
 
-## Two ways to spend less on exchange
+## New in 0.2.0
+
+**Decide which tensor layouts can reach a target.** At 80 Å, calculations on two translated copies of β-carotene give a concrete example. We remove all one-body terms, ask for 10% relative Frobenius error on the remaining direct Coulomb block and choose a 200 MB storage budget. Two explicit cycles occupy 198.66 MB. Assuming the cited ATG correlation theorem, even a sum of dense four-core networks needs **at least 202.42 MB** under the stated diagonal constraint. This test can rule out a fit before forming the full integral table. It does not predict a CPU speedup.
+
+**Protect the quantities of interest.** An alternative layout with one product and a local correction occupies **125.61 MB**. The predicted global relative error is at most about 7.34%. Direct four-center integrals were evaluated on an 88-orbital carbon subspace. The local relative error estimate there is below 7e-10. The corrected model reproduced all 80 tested signs above a fixed magnitude threshold. Those probes are inside the fitted subspace. They are illustrative orbital products, without a physical state assignment. The large fragment separation and the class of competing layouts limit the result. The 200 MB cap was chosen for illustration. All caps concern retained arrays.
+
+[What ATG rules out](CENTERED.md) · [Direct checks on carbon orbitals](LOCAL.md) · [Run the experiments](experiments/README.md) · [Underlying hypothesis and prior work](NETWORK.md) · [Quick notebook](examples/quickstart.ipynb)
+
+**Fit larger TDA calculations in the exchange budget.** For fixed-orbital CAM-B3LYP, the new layouts stored the exchange data for five trans-azobenzene singlets in 127.21 MB and three estradiol singlets in 360.03 MB. The dense FP32 equivalents need 462.42 and 1,413.16 MB. Separate Coulomb factors and workspace still require memory. These savings come from pair symmetry or checked parity sectors. See [roots, timings and residuals](experiments/README.md).
+
+## What changes the result
 
 **Ground-state speed.** Reuse the represented density, apply the important changes in FP32, accumulate in FP64 and verify the result with native PySCF. [Caffeine](results/core-4.json) took **20.72 s instead of 41.54 s** for a full PBE0 calculation. The default path uses incremental exchange and grid corrections.
 
-**ATG-guided precision.** An optional [Arithmetic Tensor Geometry](THEORY.md) screen identifies repeated index structure to protect in double precision. In singlet TDA the partial-trace split reduced maximum numerical excitation-energy differences by **5.2× on [formaldehyde](results/photo-control-formaldehyde.json)** and **22.9× on [acrolein](results/photo-control-acrolein.json)** against a plain FP32 table. On [trans-azobenzene](results/photo-azobenzene.json), five states took **405 s** with the projected response and native validation versus **825 s** for the native solver. Plain projection also saved time. [Controls](FINDINGS.md) show where the screen helps and where a simpler correction is enough.
+**Projection and precision.** At fixed orbitals, [trans-azobenzene](results/photo-azobenzene.json) took 405 s for five singlet states with projection and a native residual check. The corresponding native solver and check took 842 s. The [partial-trace split](THEORY.md) changed the largest numerical discrepancy on [acrolein](results/photo-control-acrolein.json) from roughly 2.9e-7 to 1.3e-8 eV. A scalar shift did even better there. These are sub-microelectronvolt numerical effects. No improved agreement with experiment follows.
+
+**Ablating the original score.** The optional v0.1 TDA score exceeded 16 in every tested case. On eight fixed tables, removing the score and always protecting both partial traces gave bitwise-identical coefficients and exchange actions on the tested inputs. The default ground-state path never calls that score. See [the controls](FINDINGS.md) for the attribution and [the conditional bound](THEORY.md) for its scope.
 
 ## What changed on this CPU
 
@@ -25,18 +37,18 @@ The first five small and medium cases used one warm-up per method followed by th
 | [Caffeine](results/core-4.json) | def2-SVP | 246 | 41.54 | 20.72 | 2.00× | 2.14e-11 |
 | [Estradiol](results/large-1.json) | 6-31G(d) | 328 | 85.39 | 55.98 | 1.53× | 4.55e-12 |
 | [Strychnine](results/large-2.json) | 6-31G(d) | 394 | 158.16 | 92.39 | 1.71× | 1.82e-12 |
-| [Tetrodotoxin](results/large-3.json) | 6-31G(d) | 342 | 102.35 | 60.05 | 1.70× | 1.09e-11 |
+| [Tetrodotoxin](results/large-3.json) | 6-31G(d) | 342 | 102.35 | 60.04 | 1.70× | 1.09e-11 |
 
-All four use PBE0. Caffeine used grid level 3, the other three used 2. The three larger geometries are individual neutral conformers. Grid correction alone took 29.49 s on caffeine. On its [same-density K replay](results/k-global-core-4.json), native, mixed rebuild and delta took 11.63, 5.91 and 3.95 s, respectively. The latter times exclude J and grid work. A [denser trial grid with M06-2X](results/m06grid-1.json) was slower than the baseline. See [limitations and controls](FINDINGS.md) and [all measurements](RESULTS.md).
+**To reproduce the last three rows**, use `--basis "6-31g*" --level 2 --memory 3200 --cap-mb 1500`. Their expanded exchange caches were 840.02, 1400.85 and 903.43 MB, respectively. At the default 384 MB, these caches are disabled. Inspect `disabled_reason` in the JSON. The cap governs additional exchange arrays only. Caffeine used the default 384 MB cap, grid level 3 and `--memory 850`. All four use PBE0. The three larger geometries are individual neutral conformers. Grid correction alone took 29.49 s on caffeine. On its [same-density K replay](results/k-global-core-4.json), native, mixed rebuild and delta took 11.63, 5.91 and 3.95 s, respectively. The latter times exclude J and grid work. A [denser trial grid with M06-2X](results/m06grid-1.json) was slower than the baseline. See [limitations and controls](FINDINGS.md) and [all measurements](RESULTS.md).
 
-The default speedups come from grid correction, mixed precision and incremental exchange. Optional arithmetic tensor geometry screens select which trace components to protect. Those experimental paths have separate [equations and assumptions](THEORY.md) and can cost more.
+A second, four-thread test on toluene gave 3.11 s for native DF, 2.09 s for grid correction and 2.13 s for delta. Incremental exchange did not improve the median over the grid-only path in this case.
 
 ## Install from GitHub
 
-Install the 0.1.0 wheel without cloning the repository. The wheel contains the solver. Sample geometries and benchmark commands below require a checkout.
+Install the 0.2.0 wheel without cloning the repository. The wheel contains the solver. Sample geometries and benchmark commands below require a checkout.
 
 ~~~bash
-python -m pip install https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.1.0/sk_pyscf_delta_k-0.1.0-py3-none-any.whl
+python -m pip install https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.2.0/sk_pyscf_delta_k-0.2.0-py3-none-any.whl
 python -m deltak --version
 python -m deltak --help
 ~~~
@@ -124,6 +136,8 @@ print(info["accepted"], info["energy"], info["grad"], dm.shape)
 `solve` creates a fresh solver per call. It does not patch PySCF classes. The separate low-level `DeltaK` object is mutable and valid only for a fixed set of real DF integrals and overlap matrix. Never reuse the cache across geometries, kernels, basis sets or processes. See [the exchange implementation](deltak/exchange.py) and [tests](tests/test_math.py) for its input contract.
 
 ## Vertical excitations
+
+For a dense FP32 table the 384 MB cap allows at most 9,797 occupied–virtual combinations. Coulomb factors, grid data, transient arrays and library allocations require additional memory.
 
 The optional singlet Tamm–Dancoff (TDA) path compares a projected two-electron action to the unmodified PySCF action on the **same converged orbitals**. A separate native residual check is included. This example uses a small fixed geometry.
 

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sk-pyscf-delta-k · Incremental exchange for PySCF</title>
+  <meta name="description" content="Explore measured hybrid DFT timings, numerical checks and singlet TDA controls. Try the CPU solver on two small molecules in Colab.">
+  <meta name="theme-color" content="#091f2b">
+  <link rel="canonical" href="https://shokoup.github.io/Sk-pyscf-delta-k/">
+  <link rel="alternate" hreflang="en" href="https://shokoup.github.io/Sk-pyscf-delta-k/">
+  <link rel="alternate" hreflang="zh-CN" href="https://shokoup.github.io/Sk-pyscf-delta-k/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://shokoup.github.io/Sk-pyscf-delta-k/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sk-pyscf-delta-k">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Sk-pyscf-delta-k · Incremental exchange for PySCF">
+  <meta property="og:description" content="Explore measured hybrid DFT timings, numerical checks and singlet TDA controls. Try the CPU solver on two small molecules in Colab.">
+  <meta property="og:url" content="https://shokoup.github.io/Sk-pyscf-delta-k/">
+  <meta property="og:image" content="https://shokoup.github.io/Sk-pyscf-delta-k/media/card-en.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Caffeine PBE0 benchmark. Native 41.54 s, two grids 29.49 s, delta 20.72 s.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sk-pyscf-delta-k · Incremental exchange for PySCF">
+  <meta name="twitter:description" content="Explore measured hybrid DFT timings, numerical checks and singlet TDA controls. Try the CPU solver on two small molecules in Colab.">
+  <meta name="twitter:image" content="https://shokoup.github.io/Sk-pyscf-delta-k/media/card-en.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="cases.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#benchmarks">Skip to measurements</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="./">
+      <svg width="33" height="31" viewBox="0 0 36 33" aria-hidden="true" fill="currentColor">
+        <path fill="none" stroke="currentColor" stroke-width="3.5" d="M4 28 18 4 32 28Z"/>
+        <circle cx="4" cy="28" r="4"/><circle cx="18" cy="4" r="4"/><circle cx="32" cy="28" r="4" fill="#ffb47e"/>
+      </svg>
+      Sk-pyscf-delta-k
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#methods">Methods</a>
+      <a href="#install">Install</a>
+      <a class="language" id="language" hreflang="zh-CN" lang="zh-CN" href="zh/">中文</a>
+      <a class="source" href="https://github.com/ShokouP/Sk-pyscf-delta-k">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="intro" aria-labelledby="page-title">
+    <div class="wrap intro-grid">
+      <div>
+        <p class="kicker">CPU &nbsp;/&nbsp; Hybrid DFT &nbsp;/&nbsp; Singlet TDA</p>
+        <h1 id="page-title">Incremental exchange<br>for <em>PySCF</em></h1>
+        <p class="lead">Update the exchange matrix from changes in the density matrix during trial iterations. Native PySCF checks the final energy and orbital gradient on the target grid.</p>
+        <div class="actions">
+          <a class="button primary" href="https://colab.research.google.com/github/ShokouP/Sk-pyscf-delta-k/blob/main/examples/quickstart.ipynb">Open in Colab <span aria-hidden="true">↗</span></a>
+          <a class="button outline" href="#install">Install v0.2.0 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="molecule">
+        <div class="diagram">
+          <img src="media/caffeine.svg" width="500" height="388" alt="Molecular structure of caffeine">
+        </div>
+        <figcaption>
+          <div class="molecule-caption"><strong>Caffeine</strong> <span>C₈H₁₀N₄O₂</span></div>
+          <a href="?case=core-4#benchmarks" data-case="core-4" class="sample" aria-label="View caffeine results, native 41.54 seconds and delta 20.72 seconds">41.54<small>s</small> <span>→ 20.72<small>s</small></span></a>
+          <span class="sample-note">Native → Delta K · PBE0 / def2-SVP<br>1 CPU thread requested · median of 3 runs</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="measurements">
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <p class="kicker">01 &nbsp;/&nbsp; Ground state</p>
+          <h2>Compare measured runs</h2>
+        </div>
+        <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/BENCHMARKS.md">Reproduction protocol <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="explorer">
+        <div id="picker" class="picker" hidden>
+          <label for="case"><span id="count"></span> cases</label>
+          <select id="case"></select>
+          <div class="steps">
+            <button type="button" id="previous" aria-label="Previous case">←</button>
+            <button type="button" id="next" aria-label="Next case">→</button>
+          </div>
+          <button type="button" class="link-copy" data-copy="link" hidden>Copy link</button>
+        </div>
+        <noscript><p class="notice">Enable JavaScript to switch cases or read the <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/RESULTS.md">full results</a>.</p></noscript>
+        <div id="record" aria-live="polite" aria-atomic="true">
+          <div class="record-top">
+            <div>
+              <h3 id="molecule-name">Caffeine</h3>
+              <p id="spec">PBE0 · def2-SVP · 246 AO · DF-JK · Grid 3</p>
+            </div>
+            <a id="raw" href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/results/core-4.json">Raw JSON <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="chart-flex">
+            <div class="chart">
+              <p class="chart-title" id="stat">SCF wall time · median of 3 runs</p>
+              <div class="bar-row">
+                <span>Native PySCF</span>
+                <div class="track" aria-hidden="true"><i id="native-bar" style="width:100%"></i></div>
+                <strong id="native-time">41.54 s</strong>
+              </div>
+              <div class="bar-row" id="grid-row">
+                <span>Two grids</span>
+                <div class="track" aria-hidden="true"><i id="grid-bar" style="width:71%"></i></div>
+                <strong id="grid-time">29.49 s</strong>
+              </div>
+              <div class="bar-row delta">
+                <span>Delta K</span>
+                <div class="track" aria-hidden="true"><i id="delta-bar" style="width:49.89%"></i></div>
+                <strong id="delta-time">20.72 s</strong>
+              </div>
+              <p class="grid-note" id="grid-note">The grid-only control keeps native J/K.</p>
+            </div>
+            <div class="ratio-group">
+              <span>Native time / Delta time</span>
+              <strong id="ratio">2.00×</strong>
+              <span id="motion">50.1% less elapsed time</span>
+            </div>
+          </div>
+          <dl class="metrics">
+            <div><dt>Max |ΔE| vs native</dt><dd id="error">2.14e−11 Eh</dd></div>
+            <div><dt>Fallbacks / runs</dt><dd id="fallback">0 / 3</dd></div>
+            <div id="cache-cell"><dt>K cache / cap</dt><dd id="cache">300.64 / 384 MB</dd></div>
+          </dl>
+          <p id="note" class="notice" hidden></p>
+        </div>
+      </div>
+      <div class="context">
+        <p>One CPU thread requested on an Intel Core Ultra 9 275HX. Time includes setup, trial iterations, target checks and fallback. Each comparison fixes the geometry, basis, functional, target grid and final J/K model.</p>
+        <p>The energy difference measures numerical agreement in Hartree (Eh). It does not measure experimental accuracy. A single run cannot establish a repeatable speedup.</p>
+      </div>
+      <p class="examples">Explore <a data-case="large-2" href="?case=large-2#benchmarks">Larger cache</a> <a data-case="eri-2" href="?case=eri-2#benchmarks">Four-center J/K</a> <a data-case="functionals-3" href="?case=functionals-3#benchmarks">Fallback</a> <a data-case="m06grid-1" href="?case=m06grid-1#benchmarks">Slower trial</a></p>
+    </div>
+  </section>
+
+  <section class="methods" id="methods">
+    <div class="wrap">
+      <div class="heading">
+        <div><p class="kicker">02 &nbsp;/&nbsp; Controls</p>
+        <h2>Where does the time go?</h2></div>
+        <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/FINDINGS.md">All controls <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="method-grid">
+        <div>
+          <h3>Separate the grid from exchange</h3>
+          <p>A coarse trial grid saves time even with native Coulomb (J) and exchange (K) matrices. The mixed method rebuilds K in FP32. Delta K also reuses previous work through signed low-rank updates, with FP64 accumulation.</p>
+          <p>The solver checks the orbital gradient and occupied–virtual block gap on the target grid. It returns to native iterations if the trial fails.</p>
+        </div>
+        <div>
+          <table>
+            <caption>Caffeine · median seconds</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col"><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/results/core-4.json">Full SCF</a></th><th scope="col"><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/results/k-global-core-4.json">K replay</a></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Native</th><td>41.54</td><td>11.626</td></tr>
+              <tr><th scope="row">Two grids</th><td>29.49</td><td>—</td></tr>
+              <tr><th scope="row">FP32 rebuild</th><td>—</td><td>5.905</td></tr>
+              <tr><th scope="row">Delta K</th><td>20.72</td><td>3.950</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">Full SCF uses three runs. K replay uses two runs at identical densities, including cache setup and refreshes, excluding J and grid work. The columns time different tasks. Dashes mark unreported comparisons.</p>
+        </div>
+      </div>
+      <aside class="boundary">
+        <h3>When delta takes longer</h3>
+        <p>On four threads, <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/experiments/observations/toluene-4.json">toluene</a> took 2.09 s with the grid control and 2.13 s with Delta K. On one thread, a <a data-case="m06grid-1" href="?case=m06grid-1#benchmarks">denser M06-2X trial grid</a> took longer than native PySCF.</p>
+      </aside>
+      <div class="research">
+        <div>
+          <p class="kicker">Research option &nbsp;/&nbsp; ATG</p>
+          <h3>What does the bound change?</h3>
+        </div>
+        <div>
+          <p>Arithmetic Tensor Geometry (ATG) supplies a bound for an optional selection rule. The default ground-state path does not use it. In eight fixed singlet TDA tables the rule selected partial-trace protection every time. Always protecting both traces gave bitwise-identical coefficients and tested actions.</p>
+          <p><strong>These controls show no CPU speedup attributable to the ATG rule.</strong></p>
+          <p>A separate <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/v0.2.0/CENTERED.md">storage test</a> rules out a restricted class of dense networks, conditional on the spectral theorem. For two β-carotene copies 80 Å apart, 10% relative error after centering requires about 202.42 MB or more in that class. A <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/v0.2.0/LOCAL.md">different layout</a> uses 125.61 MB of arrays. <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/v0.2.0/COMPARISON.md">Compare methods and assumptions</a>.</p>
+          <div class="links"><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/THEORY.md">Theory <span aria-hidden="true">↗</span></a><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/experiments/observations/no-floor.json">Eight-table control <span aria-hidden="true">↗</span></a><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/results/photo-azobenzene.json">Singlet TDA data <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="install">
+    <div class="wrap">
+      <p class="kicker">03 &nbsp;/&nbsp; Quick start</p>
+      <h2>Try your own molecule</h2>
+      <div class="install-grid">
+        <div>
+          <p>Install the v0.2.0 wheel in a fresh environment with compatible PySCF wheels. The reference setup used CPython 3.12 and PySCF 2.15.1.</p>
+          <div class="links"><a href="https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.2.0/sk_pyscf_delta_k-0.2.0-py3-none-any.whl">Download wheel ↓</a><a href="https://colab.research.google.com/github/ShokouP/Sk-pyscf-delta-k/blob/main/examples/quickstart.ipynb">Colab examples <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-head"><span>Install and check</span><button type="button" data-copy="install-code" hidden>Copy</button></div>
+          <pre><code id="install-code">python -m pip install "https://github.com/ShokouP/Sk-pyscf-delta-k/releases/download/v0.2.0/sk_pyscf_delta_k-0.2.0-py3-none-any.whl#sha256=a71aba1b7a1529fe5adeb49e78f999829c374d5d0fe72115f171e4fbc6da469e"
+python -m deltak --version</code></pre>
+        </div>
+        <div>
+          <p>Replace <code>molecule.xyz</code> with an XYZ file in angstroms. Use a closed-shell singlet with real orbitals and at least one empty orbital. Set <code>--charge</code> for ions. The comparison also runs native PySCF.</p>
+          <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/README.md">Options and output <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="terminal">
+          <div class="terminal-head"><span>Estimate and compare</span><button type="button" data-copy="run-code" hidden>Copy</button></div>
+          <pre><code id="run-code">python -m deltak molecule.xyz --estimate
+python -m deltak molecule.xyz --compare</code></pre>
+        </div>
+      </div>
+      <p class="memory">The three large-molecule runs used <code>--basis "6-31g*" --level 2 --memory 3200 --cap-mb 1500</code>. The default 384 MB cap disables their caches. Check <code>disabled_reason</code> and, for range-separated hybrids, <code>lr_disabled_reason</code>. The cap covers extra exchange arrays only.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-grid">
+    <span>Sk-pyscf-delta-k &nbsp;·&nbsp; <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/LICENSE">MIT</a></span>
+    <div class="links">
+      <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/ALGORITHM.md">Algorithm</a>
+      <a href="https://github.com/ShokouP/Sk-pyscf-delta-k/blob/main/REFERENCES.md">Sources</a>
+      <a href="media/poster-zh.png" lang="zh-CN">中文海报</a>
+      <a href="https://github.com/ShokouP/Sk-pyscf-delta-k">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" id="toast"></div>
+</body>
+</html>

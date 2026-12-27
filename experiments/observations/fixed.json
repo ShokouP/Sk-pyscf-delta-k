@@ -1,0 +1,3277 @@
+{
+  "complete": true,
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pyscf": "2.15.1",
+  "deltak": "0.1.0",
+  "threads": 1,
+  "pools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.34.106.0",
+      "num_threads": 1
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.31.dev",
+      "num_threads": 1
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "version": null,
+      "num_threads": 1
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.34",
+      "num_threads": null
+    }
+  ],
+  "source_sha256": {
+    "control": "23858a28a201dfdea154f837c621e0d4bb1d7f6ef6df494231e23424f53e7375",
+    "packed": "b776ce9fd01e3b97e3ac7c28c8adba887cfadcec355b15619c40ce466b187fab",
+    "released_tda": "8165a3a6705c71178d305efcacf94ce6d678a4d7552e6b1c49305878bcda5511"
+  },
+  "seed": 20261227,
+  "repeat": 6,
+  "warmup": 2,
+  "batches": [
+    1,
+    7
+  ],
+  "cap_MB": 384,
+  "rss_requested": true,
+  "cases": [
+    {
+      "name": "formaldehyde",
+      "capacity": {
+        "o": 8,
+        "v": 30,
+        "d": 240,
+        "K_cap_bytes": 384000000,
+        "dense_K_bytes": 230400,
+        "packed_K_bytes": 66960,
+        "packed_over_dense": 0.290625,
+        "bytes_saved": 163440,
+        "dense_fits": true,
+        "packed_fits": true,
+        "dense_max_d": 9797,
+        "dense_max_v_at_o": 1224,
+        "packed_max_v_at_o": 2308,
+        "spmv_calls_per_vector": 64,
+        "terms_per_vector": 57600
+      },
+      "memory_processes": {
+        "dense": {
+          "before_load_bytes": 99745792,
+          "with_input_bytes": 100212736,
+          "after_action_bytes": 101130240,
+          "peak_working_set_bytes": 109719552
+        },
+        "packed": {
+          "before_load_bytes": 101535744,
+          "with_input_bytes": 101871616,
+          "after_action_bytes": 102043648,
+          "peak_working_set_bytes": 110469120
+        }
+      },
+      "packed_h_sha256": "890173e76ff4e530b2186bb150e3fb06f4d9d4e8e3d3c6fa8f424f8d28713676",
+      "input_FP64_bytes": 133920,
+      "owned_K_bytes": {
+        "packed": 66960,
+        "dense": 230400
+      },
+      "coefficients": {
+        "ordered_entries": 57600,
+        "reference_tile_rows": 30,
+        "all_coefficient_bits_match": true,
+        "original_K_F": 3.4448505255336554,
+        "storage_error_F": 8.080352203389602e-08,
+        "storage_relative_F": 2.3456321670554465e-08
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "calls_to_spmv": 64,
+          "probes_sha256": "3ee9116fe50583be0f5c4b32a723b9ecdd74e5dc6823bd648e1786bc50a0ee1e",
+          "input_and_output_FP32_bytes": 1920,
+          "output_FP64_bytes": 1920,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 4.331042614824643e-09,
+              "relative_F": 7.352797419382129e-08,
+              "per_vector_l2": [
+                1.5720986331654792e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 7.438373819668165e-09,
+              "relative_F": 1.1838866781902055e-07,
+              "per_vector_l2": [
+                2.5312633035414717e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 3.689469410539381e-09,
+              "relative_F": 7.082011726588973e-08,
+              "per_vector_l2": [
+                1.514202055358773e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 7.302065174741301e-09,
+              "relative_F": 1.177417050155628e-07,
+              "per_vector_l2": [
+                2.5174306202664504e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 7.450580596923828e-09,
+            "relative_F": 1.2687167819152982e-07,
+            "per_vector_l2": [
+              2.712638204640684e-08
+            ]
+          },
+          "timing": {
+            "inner": 17,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 6.794117647058824e-06,
+                  "packed": 6.389411764705882e-05
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 6.361764705882353e-05,
+                  "dense": 3.6176470588235296e-06
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 3.476470588235294e-06,
+                  "packed": 6.146470588235294e-05
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 6.62235294117647e-05,
+                  "dense": 4.329411764705882e-06
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 3.388235294117647e-06,
+                  "packed": 6.270588235294118e-05
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 6.545882352941176e-05,
+                  "dense": 5.147058823529412e-06
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 3.4411764705882353e-06,
+                  "packed": 6.088235294117647e-05
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 7.01235294117647e-05,
+                  "dense": 4.023529411764706e-06
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 3.75e-06,
+              "packed": 6.408235294117648e-05
+            },
+            "dense_over_packed_paired": [
+              0.056560436405397645,
+              0.06537573281222242,
+              0.05403377110694184,
+              0.07863048166786486,
+              0.05652173913043478,
+              0.05737773676704975
+            ],
+            "median_paired_ratio": 0.0569690865862237,
+            "ratio_of_medians": 0.05851845052322379
+          }
+        },
+        {
+          "batch": 7,
+          "calls_to_spmv": 448,
+          "probes_sha256": "f6989c49e3ee746bd1b8af9ef8b327f8b2dba478a857062db2e724b85826685f",
+          "input_and_output_FP32_bytes": 13440,
+          "output_FP64_bytes": 13440,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 2.1631469997174246e-08,
+              "relative_F": 1.4628746867646205e-07,
+              "per_vector_l2": [
+                2.5968718011878124e-08,
+                2.7387832632706235e-08,
+                2.88409277664032e-08,
+                2.754549848904171e-08,
+                4.2027650243936554e-08,
+                3.4423434107657903e-08,
+                3.372163438076364e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.6134989656857446e-08,
+              "relative_F": 1.2862854042424667e-07,
+              "per_vector_l2": [
+                2.5312633035414717e-08,
+                2.7180229060724026e-08,
+                3.037874931777854e-08,
+                2.6617569406038675e-08,
+                3.068668318197682e-08,
+                2.9055232789609343e-08,
+                2.6367897625800473e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 2.1333068617179762e-08,
+              "relative_F": 1.4194715758562615e-07,
+              "per_vector_l2": [
+                2.5164795915196853e-08,
+                2.580250756579766e-08,
+                2.715059101931845e-08,
+                2.6581775741434154e-08,
+                4.110148846770548e-08,
+                3.260307754677762e-08,
+                3.454169158451763e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.6458692068954672e-08,
+              "relative_F": 1.2387921362186848e-07,
+              "per_vector_l2": [
+                2.5174306202664504e-08,
+                2.5480990453219807e-08,
+                2.947888374906058e-08,
+                2.5563126022357705e-08,
+                2.920532447052339e-08,
+                2.7908081434565747e-08,
+                2.5624462091847525e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 2.2351741790771484e-08,
+            "relative_F": 1.4126398241052892e-07,
+            "per_vector_l2": [
+              2.749386351389109e-08,
+              2.702611098656617e-08,
+              3.947695504049391e-08,
+              2.896257624631434e-08,
+              3.048599498042448e-08,
+              2.902708797794482e-08,
+              3.111956507220731e-08
+            ]
+          },
+          "timing": {
+            "inner": 2,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 6.165e-05,
+                  "packed": 0.0004766
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.00039965,
+                  "dense": 3.375e-05
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 3.025e-05,
+                  "packed": 0.00039665
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.00041465,
+                  "dense": 3.29e-05
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 3.165e-05,
+                  "packed": 0.0003955
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.00044045,
+                  "dense": 4.3e-05
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 3.365e-05,
+                  "packed": 0.00041875
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0004028,
+                  "dense": 3.835e-05
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 3.3274999999999996e-05,
+              "packed": 0.000408725
+            },
+            "dense_over_packed_paired": [
+              0.07626370855918316,
+              0.07934402508139395,
+              0.0800252844500632,
+              0.09762742649562947,
+              0.08035820895522387,
+              0.09520854021847071
+            ],
+            "median_paired_ratio": 0.08019174670264353,
+            "ratio_of_medians": 0.08141170713805125
+          }
+        }
+      ],
+      "status": "paired"
+    },
+    {
+      "name": "acrolein",
+      "capacity": {
+        "o": 15,
+        "v": 49,
+        "d": 735,
+        "K_cap_bytes": 384000000,
+        "dense_K_bytes": 2160900,
+        "packed_K_bytes": 588000,
+        "packed_over_dense": 0.272108843537415,
+        "bytes_saved": 1572900,
+        "dense_fits": true,
+        "packed_fits": true,
+        "dense_max_d": 9797,
+        "dense_max_v_at_o": 653,
+        "packed_max_v_at_o": 1264,
+        "spmv_calls_per_vector": 225,
+        "terms_per_vector": 540225
+      },
+      "memory_processes": {
+        "dense": {
+          "before_load_bytes": 101867520,
+          "with_input_bytes": 103120896,
+          "after_action_bytes": 105132032,
+          "peak_working_set_bytes": 109490176
+        },
+        "packed": {
+          "before_load_bytes": 101314560,
+          "with_input_bytes": 102567936,
+          "after_action_bytes": 102322176,
+          "peak_working_set_bytes": 111316992
+        }
+      },
+      "packed_h_sha256": "01fd50891341e6434db4aef20dc0780d842e5c0d5ad4e209614c3a8970e9434b",
+      "input_FP64_bytes": 1176000,
+      "owned_K_bytes": {
+        "packed": 588000,
+        "dense": 2160900
+      },
+      "coefficients": {
+        "ordered_entries": 540225,
+        "reference_tile_rows": 49,
+        "all_coefficient_bits_match": true,
+        "original_K_F": 4.952696195000558,
+        "storage_error_F": 1.2639197528469802e-07,
+        "storage_relative_F": 2.551983208909178e-08
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "calls_to_spmv": 225,
+          "probes_sha256": "aee59298b8d1dad213993e55f8dab160ade39e7e567190b0d79c342a21182281",
+          "input_and_output_FP32_bytes": 5880,
+          "output_FP64_bytes": 5880,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 5.56402762405539e-09,
+              "relative_F": 1.4489465174730793e-07,
+              "per_vector_l2": [
+                2.6817395252598256e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 9.337133569792266e-09,
+              "relative_F": 2.4777181526319555e-07,
+              "per_vector_l2": [
+                4.58581087862018e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 5.545065746848099e-09,
+              "relative_F": 1.4443771476330968e-07,
+              "per_vector_l2": [
+                2.6732824409491427e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 9.356095446999557e-09,
+              "relative_F": 2.477177238244938e-07,
+              "per_vector_l2": [
+                4.584809739596673e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative_F": 2.6696405748972883e-07,
+            "per_vector_l2": [
+              4.941024776217843e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0001386,
+                  "packed": 0.000362
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0002836,
+                  "dense": 9.55e-05
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 2.81e-05,
+                  "packed": 0.0002848
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0002565,
+                  "dense": 2.78e-05
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 2.4e-05,
+                  "packed": 0.0003162
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0002631,
+                  "dense": 3.2e-05
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 2.5e-05,
+                  "packed": 0.0002616
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0002819,
+                  "dense": 3.02e-05
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 2.7950000000000002e-05,
+              "packed": 0.0002725
+            },
+            "dense_over_packed_paired": [
+              0.09866573033707865,
+              0.10838206627680312,
+              0.07590132827324479,
+              0.12162675788673508,
+              0.095565749235474,
+              0.10713018800993258
+            ],
+            "median_paired_ratio": 0.10289795917350561,
+            "ratio_of_medians": 0.10256880733944955
+          }
+        },
+        {
+          "batch": 7,
+          "calls_to_spmv": 1575,
+          "probes_sha256": "c10e4d62ba383e15e2ba6ea1ced2ccf8f7fc8f5dc1ca30f50230241ede34631d",
+          "input_and_output_FP32_bytes": 41160,
+          "output_FP64_bytes": 41160,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 1.3077931043659063e-08,
+              "relative_F": 1.9467356864868598e-07,
+              "per_vector_l2": [
+                3.0097095886011976e-08,
+                3.107688945888044e-08,
+                3.239061860533228e-08,
+                3.1101365994493676e-08,
+                4.149814503750284e-08,
+                4.08973896672014e-08,
+                4.0595415000055365e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 2.0882555011592085e-08,
+              "relative_F": 2.6967442099313665e-07,
+              "per_vector_l2": [
+                4.58581087862018e-08,
+                5.162311674095431e-08,
+                5.120127783982141e-08,
+                5.2072074234180094e-08,
+                5.060406499773141e-08,
+                4.680357185441452e-08,
+                4.780563891223604e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 1.3124276526665923e-08,
+              "relative_F": 1.9314523064861353e-07,
+              "per_vector_l2": [
+                3.0026601565362414e-08,
+                3.037322576066578e-08,
+                3.239111453171465e-08,
+                3.0358425638321587e-08,
+                4.139244195469078e-08,
+                4.079067543643588e-08,
+                4.0235535056717476e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 2.0443095893191154e-08,
+              "relative_F": 2.679442093825705e-07,
+              "per_vector_l2": [
+                4.584809739596673e-08,
+                5.1117995956783936e-08,
+                5.066830581585133e-08,
+                5.1030778717308784e-08,
+                5.150422570593149e-08,
+                4.642716470472078e-08,
+                4.715743551755485e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 1.862645149230957e-08,
+            "relative_F": 2.827142652124136e-07,
+            "per_vector_l2": [
+              4.649731781653141e-08,
+              5.419839502659423e-08,
+              5.380012373619602e-08,
+              5.061846349982335e-08,
+              5.497428583006627e-08,
+              5.5141643018875554e-08,
+              4.707665910692706e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0004496,
+                  "packed": 0.0018536
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0018168,
+                  "dense": 0.0004612
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0003155,
+                  "packed": 0.0019735
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0018424,
+                  "dense": 0.0003153
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0002775,
+                  "packed": 0.0018017
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0023761,
+                  "dense": 0.0003542
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0002695,
+                  "packed": 0.0016988
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0017085,
+                  "dense": 0.0002738
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.00029640000000000005,
+              "packed": 0.00182205
+            },
+            "dense_over_packed_paired": [
+              0.15986825437040791,
+              0.17113547546678248,
+              0.1540212021979242,
+              0.14906780017676025,
+              0.1586413939251236,
+              0.16025753585016095
+            ],
+            "median_paired_ratio": 0.15925482414776576,
+            "ratio_of_medians": 0.16267391125380756
+          }
+        }
+      ],
+      "status": "paired"
+    },
+    {
+      "name": "acetone",
+      "capacity": {
+        "o": 16,
+        "v": 52,
+        "d": 832,
+        "K_cap_bytes": 384000000,
+        "dense_K_bytes": 2768896,
+        "packed_K_bytes": 749632,
+        "packed_over_dense": 0.2707331730769231,
+        "bytes_saved": 2019264,
+        "dense_fits": true,
+        "packed_fits": true,
+        "dense_max_d": 9797,
+        "dense_max_v_at_o": 612,
+        "packed_max_v_at_o": 1187,
+        "spmv_calls_per_vector": 256,
+        "terms_per_vector": 692224
+      },
+      "memory_processes": {
+        "dense": {
+          "before_load_bytes": 99991552,
+          "with_input_bytes": 101646336,
+          "after_action_bytes": 105168896,
+          "peak_working_set_bytes": 109887488
+        },
+        "packed": {
+          "before_load_bytes": 99450880,
+          "with_input_bytes": 101556224,
+          "after_action_bytes": 101060608,
+          "peak_working_set_bytes": 110321664
+        }
+      },
+      "packed_h_sha256": "07212705b74edb8df5c6732e0dcb40fdc879a5fb4df33367fdb4ad89ff9b832f",
+      "input_FP64_bytes": 1499264,
+      "owned_K_bytes": {
+        "packed": 749632,
+        "dense": 2768896
+      },
+      "coefficients": {
+        "ordered_entries": 692224,
+        "reference_tile_rows": 52,
+        "all_coefficient_bits_match": true,
+        "original_K_F": 5.171494371341381,
+        "storage_error_F": 1.3049475900644447e-07,
+        "storage_relative_F": 2.5233472113902112e-08
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "calls_to_spmv": 256,
+          "probes_sha256": "9b9bfc1c138449174ad479a23eeb3fd35e32c8286dffc5b4306eadbcec71bfb7",
+          "input_and_output_FP32_bytes": 6656,
+          "output_FP64_bytes": 6656,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 7.885663105139384e-09,
+              "relative_F": 1.1074331527015218e-07,
+              "per_vector_l2": [
+                2.015351700941383e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.1343067537333829e-08,
+              "relative_F": 2.1803867111015426e-07,
+              "per_vector_l2": [
+                3.967956039792525e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 8.25128546391718e-09,
+              "relative_F": 1.0663275149787766e-07,
+              "per_vector_l2": [
+                1.9405460075141214e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.1006591048301484e-08,
+              "relative_F": 2.159658273493806e-07,
+              "per_vector_l2": [
+                3.930233611487234e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 1.210719347000122e-08,
+            "relative_F": 2.34890137073488e-07,
+            "per_vector_l2": [
+              4.274625844553749e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0001593,
+                  "packed": 0.0004426
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0006155,
+                  "dense": 0.0001582
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 4.47e-05,
+                  "packed": 0.0003672
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0003052,
+                  "dense": 4.96e-05
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 3.15e-05,
+                  "packed": 0.0004218
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0004274,
+                  "dense": 0.0002499
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 3.21e-05,
+                  "packed": 0.0003205
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.000303,
+                  "dense": 4.27e-05
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 4.3700000000000005e-05,
+              "packed": 0.00034385
+            },
+            "dense_over_packed_paired": [
+              0.12173202614379086,
+              0.16251638269986893,
+              0.07467994310099572,
+              0.5846981750116986,
+              0.10015600624024962,
+              0.14092409240924092
+            ],
+            "median_paired_ratio": 0.1313280592765159,
+            "ratio_of_medians": 0.1270903010033445
+          }
+        },
+        {
+          "batch": 7,
+          "calls_to_spmv": 1792,
+          "probes_sha256": "46ecb6f8450ee9b79979b2432a35c85a81188eafb2417bc0466dd900d0b46016",
+          "input_and_output_FP32_bytes": 46592,
+          "output_FP64_bytes": 46592,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 8.339420199537928e-09,
+              "relative_F": 1.3729062627627544e-07,
+              "per_vector_l2": [
+                2.1751924556031728e-08,
+                2.2036186707541844e-08,
+                2.0968353214552042e-08,
+                2.1150525859083185e-08,
+                2.8506920455405424e-08,
+                2.9127596588701737e-08,
+                2.6721026439332815e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.919363676675112e-08,
+              "relative_F": 2.1923495808457118e-07,
+              "per_vector_l2": [
+                3.967956039792525e-08,
+                4.1385187674819674e-08,
+                4.0019731326224986e-08,
+                3.848485656909234e-08,
+                3.748281980381399e-08,
+                3.8595492005590484e-08,
+                3.871205023389941e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 7.699809838335181e-09,
+              "relative_F": 1.3399754406887828e-07,
+              "per_vector_l2": [
+                2.1065693684344123e-08,
+                2.098387967610527e-08,
+                2.0564749766057503e-08,
+                2.0996195897109453e-08,
+                2.853461022875988e-08,
+                2.7940511180776622e-08,
+                2.603927663480142e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.9290755881584687e-08,
+              "relative_F": 2.169076248171646e-07,
+              "per_vector_l2": [
+                3.930233611487234e-08,
+                4.062115486680448e-08,
+                3.991506507718661e-08,
+                3.830330523972928e-08,
+                3.7162294733177134e-08,
+                3.751256573843386e-08,
+                3.863188880360213e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 1.862645149230957e-08,
+            "relative_F": 2.2630287017288103e-07,
+            "per_vector_l2": [
+              4.1523816330644436e-08,
+              3.967678517026654e-08,
+              4.106573059901612e-08,
+              4.0807416732356356e-08,
+              3.976880749981194e-08,
+              3.9640999359257597e-08,
+              4.080621217691177e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0004634,
+                  "packed": 0.0022061
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0020621,
+                  "dense": 0.0004159
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0003561,
+                  "packed": 0.0020771
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0019924,
+                  "dense": 0.0004096
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0003487,
+                  "packed": 0.0020416
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0021124,
+                  "dense": 0.0003889
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0003379,
+                  "packed": 0.0021313
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0020977,
+                  "dense": 0.0003743
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.0003652,
+              "packed": 0.0020874
+            },
+            "dense_over_packed_paired": [
+              0.17144095132636847,
+              0.20558120859265205,
+              0.17079741379310345,
+              0.1841033895095626,
+              0.15854173509125885,
+              0.17843352242932733
+            ],
+            "median_paired_ratio": 0.1749372368778479,
+            "ratio_of_medians": 0.1749544888377886
+          }
+        }
+      ],
+      "status": "paired"
+    },
+    {
+      "name": "toluene",
+      "capacity": {
+        "o": 25,
+        "v": 89,
+        "d": 2225,
+        "K_cap_bytes": 384000000,
+        "dense_K_bytes": 19802500,
+        "packed_K_bytes": 5206500,
+        "packed_over_dense": 0.26292134831460673,
+        "bytes_saved": 14596000,
+        "dense_fits": true,
+        "packed_fits": true,
+        "dense_max_d": 9797,
+        "dense_max_v_at_o": 391,
+        "packed_max_v_at_o": 768,
+        "spmv_calls_per_vector": 625,
+        "terms_per_vector": 4950625
+      },
+      "memory_processes": {
+        "dense": {
+          "before_load_bytes": 99803136,
+          "with_input_bytes": 111607808,
+          "after_action_bytes": 122646528,
+          "peak_working_set_bytes": 137285632
+        },
+        "packed": {
+          "before_load_bytes": 99971072,
+          "with_input_bytes": 111628288,
+          "after_action_bytes": 106614784,
+          "peak_working_set_bytes": 118272000
+        }
+      },
+      "packed_h_sha256": "186396fe278984f9b55e42e9a216a9c5211ec21eed11c2bcf72b3ad48762fafb",
+      "input_FP64_bytes": 10413000,
+      "owned_K_bytes": {
+        "packed": 5206500,
+        "dense": 19802500
+      },
+      "coefficients": {
+        "ordered_entries": 4950625,
+        "reference_tile_rows": 89,
+        "all_coefficient_bits_match": true,
+        "original_K_F": 7.36819082560941,
+        "storage_error_F": 2.0291131712718647e-07,
+        "storage_relative_F": 2.7538824920485692e-08
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "calls_to_spmv": 625,
+          "probes_sha256": "ad3df1ff8ff97b4dab721a1e02f04bdad72b8d7063c70b25cd2fc760beaf9c6b",
+          "input_and_output_FP32_bytes": 17800,
+          "output_FP64_bytes": 17800,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 8.568470329095579e-09,
+              "relative_F": 3.0242264154453956e-07,
+              "per_vector_l2": [
+                4.778108266044929e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.8634386674334924e-08,
+              "relative_F": 6.054746882811489e-07,
+              "per_vector_l2": [
+                9.56616078142106e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 8.636226075421638e-09,
+              "relative_F": 3.005038064531644e-07,
+              "per_vector_l2": [
+                4.7477917545475077e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.8598199154340467e-08,
+              "relative_F": 6.046802590413654e-07,
+              "per_vector_l2": [
+                9.553609260060055e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 2.1420419216156006e-08,
+            "relative_F": 6.470238172746395e-07,
+            "per_vector_l2": [
+              1.0222613619570255e-07
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0008897,
+                  "packed": 0.0017738
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0021014,
+                  "dense": 0.0008916
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0008356,
+                  "packed": 0.0021955
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.001937,
+                  "dense": 0.0011108
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0010774,
+                  "packed": 0.0023337
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0018224,
+                  "dense": 0.000933
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0008865,
+                  "packed": 0.0024046
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0016398,
+                  "dense": 0.0011999
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.0010052,
+              "packed": 0.00206625
+            },
+            "dense_over_packed_paired": [
+              0.3805966750170804,
+              0.5734641197728446,
+              0.46167030895145045,
+              0.5119622475856014,
+              0.36866838559427767,
+              0.7317355775094524
+            ],
+            "median_paired_ratio": 0.4868162782685259,
+            "ratio_of_medians": 0.48648517846339984
+          }
+        },
+        {
+          "batch": 7,
+          "calls_to_spmv": 4375,
+          "probes_sha256": "d4ca643ba9b21ebc38df10fb1e760d25937fa7c23a4c783094414ef28d3cc987",
+          "input_and_output_FP32_bytes": 124600,
+          "output_FP64_bytes": 124600,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 1.3553325614590328e-08,
+              "relative_F": 2.814329251625827e-07,
+              "per_vector_l2": [
+                3.6914611138443805e-08,
+                3.767002471350579e-08,
+                3.744720994293915e-08,
+                3.581964766940747e-08,
+                5.2274674324139245e-08,
+                5.080458379786071e-08,
+                5.350793748130051e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 3.105804065491047e-08,
+              "relative_F": 6.019485851872108e-07,
+              "per_vector_l2": [
+                9.56616078142106e-08,
+                9.857508620807245e-08,
+                9.284828643174863e-08,
+                9.699575077115479e-08,
+                9.335024970761059e-08,
+                8.834081574374927e-08,
+                9.487968844178002e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 1.3077032496797147e-08,
+              "relative_F": 2.7819097855141197e-07,
+              "per_vector_l2": [
+                3.6272716731874264e-08,
+                3.7218066309732656e-08,
+                3.724374498157499e-08,
+                3.5359154096925565e-08,
+                5.184305015297344e-08,
+                5.032979004648491e-08,
+                5.265288918184632e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 3.15291520721489e-08,
+              "relative_F": 6.000659206548851e-07,
+              "per_vector_l2": [
+                9.553609260060055e-08,
+                9.820131564752912e-08,
+                9.250927826510845e-08,
+                9.689251355895402e-08,
+                9.275447297330284e-08,
+                8.848067798631917e-08,
+                9.422778971796367e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 3.3527612686157227e-08,
+            "relative_F": 6.205722886849803e-07,
+            "per_vector_l2": [
+              9.67059208777434e-08,
+              1.011925002634929e-07,
+              9.462605034169658e-08,
+              9.91517580270082e-08,
+              9.644863744203027e-08,
+              9.396565926762157e-08,
+              9.915001460511164e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.003007,
+                  "packed": 0.0087358
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0079476,
+                  "dense": 0.0030594
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0028573,
+                  "packed": 0.0080613
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0080842,
+                  "dense": 0.003131
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0030917,
+                  "packed": 0.008206
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.007988,
+                  "dense": 0.002936
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0030554,
+                  "packed": 0.0081701
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0082439,
+                  "dense": 0.0030448
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.0030501,
+              "packed": 0.00812715
+            },
+            "dense_over_packed_paired": [
+              0.3544465532854502,
+              0.3872986813784914,
+              0.37676090665366807,
+              0.3675513269904857,
+              0.37397339077857067,
+              0.3693397542425308
+            ],
+            "median_paired_ratio": 0.37165657251055073,
+            "ratio_of_medians": 0.37529761355456714
+          }
+        }
+      ],
+      "status": "paired"
+    },
+    {
+      "name": "uracil",
+      "capacity": {
+        "o": 29,
+        "v": 91,
+        "d": 2639,
+        "K_cap_bytes": 384000000,
+        "dense_K_bytes": 27857284,
+        "packed_K_bytes": 7283640,
+        "packed_over_dense": 0.2614626752557787,
+        "bytes_saved": 20573644,
+        "dense_fits": true,
+        "packed_fits": true,
+        "dense_max_d": 9797,
+        "dense_max_v_at_o": 337,
+        "packed_max_v_at_o": 663,
+        "spmv_calls_per_vector": 841,
+        "terms_per_vector": 6964321
+      },
+      "memory_processes": {
+        "dense": {
+          "before_load_bytes": 99721216,
+          "with_input_bytes": 115007488,
+          "after_action_bytes": 130347008,
+          "peak_working_set_bytes": 150159360
+        },
+        "packed": {
+          "before_load_bytes": 99680256,
+          "with_input_bytes": 115023872,
+          "after_action_bytes": 108048384,
+          "peak_working_set_bytes": 124313600
+        }
+      },
+      "packed_h_sha256": "7898fa6ab847ee4553277962632c48514e1fd43b329cb4da30af2e499a1d4b6f",
+      "input_FP64_bytes": 14567280,
+      "owned_K_bytes": {
+        "packed": 7283640,
+        "dense": 27857284
+      },
+      "coefficients": {
+        "ordered_entries": 6964321,
+        "reference_tile_rows": 91,
+        "all_coefficient_bits_match": true,
+        "original_K_F": 8.204392466923736,
+        "storage_error_F": 2.2817589401644337e-07,
+        "storage_relative_F": 2.781143088124339e-08
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "calls_to_spmv": 841,
+          "probes_sha256": "00f2021620cdd4ee652406908dbfd12e5f03a592d7b16bde00db5b5310c60439",
+          "input_and_output_FP32_bytes": 21112,
+          "output_FP64_bytes": 21112,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 1.0279317611515404e-08,
+              "relative_F": 2.6047945017906666e-07,
+              "per_vector_l2": [
+                4.166149133026069e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.1889649121146761e-08,
+              "relative_F": 4.9798042098019e-07,
+              "per_vector_l2": [
+                7.964776867059379e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 1.0661244461036834e-08,
+              "relative_F": 2.589206420062049e-07,
+              "per_vector_l2": [
+                4.141217310577953e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.1941066026602276e-08,
+              "relative_F": 4.954944018897576e-07,
+              "per_vector_l2": [
+                7.925015087638935e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative_F": 5.407450052623587e-07,
+            "per_vector_l2": [
+              8.648760345941924e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0010787,
+                  "packed": 0.0021439
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0022457,
+                  "dense": 0.0009233
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0007375,
+                  "packed": 0.0018991
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0023321,
+                  "dense": 0.0010178
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0011214,
+                  "packed": 0.0024437
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0023121,
+                  "dense": 0.0011111
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0013233,
+                  "packed": 0.0022645
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0025982,
+                  "dense": 0.0010986
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.00110485,
+              "packed": 0.0023221
+            },
+            "dense_over_packed_paired": [
+              0.38834184613764416,
+              0.4364306847905321,
+              0.45889429962761386,
+              0.48055879935988927,
+              0.5843674100242878,
+              0.42283119082441684
+            ],
+            "median_paired_ratio": 0.44766249220907295,
+            "ratio_of_medians": 0.4757977692605831
+          }
+        },
+        {
+          "batch": 7,
+          "calls_to_spmv": 5887,
+          "probes_sha256": "8005d62a34e2f5795747f11ee1144832ef1e6d3415c7d0af2826c60bb54ede9f",
+          "input_and_output_FP32_bytes": 147784,
+          "output_FP64_bytes": 147784,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 5.997802126483931e-09,
+              "relative_F": 2.079632639664727e-07,
+              "per_vector_l2": [
+                2.815429725966261e-08,
+                2.9421357802244625e-08,
+                2.9190981039039395e-08,
+                2.909362958689782e-08,
+                3.7991937980652206e-08,
+                3.732941044251208e-08,
+                3.788386012594582e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.892848024848126e-08,
+              "relative_F": 5.052446279303117e-07,
+              "per_vector_l2": [
+                7.964776867059379e-08,
+                8.438091047728416e-08,
+                8.600433767563694e-08,
+                7.908647318608371e-08,
+                7.528043005534142e-08,
+                7.943305215994111e-08,
+                7.705101185761867e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 6.037348431950362e-09,
+              "relative_F": 2.04282917773469e-07,
+              "per_vector_l2": [
+                2.7437752789287e-08,
+                2.9007416762367537e-08,
+                2.8418630225759724e-08,
+                2.853524749769123e-08,
+                3.7358501870407444e-08,
+                3.6860244581969225e-08,
+                3.729327792340933e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.8691116069821656e-08,
+              "relative_F": 5.036850798695722e-07,
+              "per_vector_l2": [
+                7.925015087638935e-08,
+                8.422773751134719e-08,
+                8.583800954882537e-08,
+                7.883129647009136e-08,
+                7.477182745936783e-08,
+                7.944479189200716e-08,
+                7.675703277670918e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 1.955777406692505e-08,
+            "relative_F": 5.17290984252811e-07,
+            "per_vector_l2": [
+              8.233184812383361e-08,
+              8.664955038655851e-08,
+              8.758885770376016e-08,
+              8.134442818564499e-08,
+              7.592650713953534e-08,
+              8.033179684607574e-08,
+              8.00519344857113e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0041454,
+                  "packed": 0.0113066
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0107582,
+                  "dense": 0.0040303
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.003897,
+                  "packed": 0.0110435
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0107787,
+                  "dense": 0.0041214
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0040272,
+                  "packed": 0.0114912
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0107773,
+                  "dense": 0.0038329
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0036826,
+                  "packed": 0.0113874
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0110688,
+                  "dense": 0.0039758
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.0039364,
+              "packed": 0.01105615
+            },
+            "dense_over_packed_paired": [
+              0.35287725811563364,
+              0.38236522029558295,
+              0.3504594820384294,
+              0.35564566264277697,
+              0.32339252155891596,
+              0.35918979473836365
+            ],
+            "median_paired_ratio": 0.3542614603792053,
+            "ratio_of_medians": 0.35603713770164114
+          }
+        }
+      ],
+      "status": "paired"
+    },
+    {
+      "name": "nitroaniline",
+      "capacity": {
+        "o": 36,
+        "v": 116,
+        "d": 4176,
+        "K_cap_bytes": 384000000,
+        "dense_K_bytes": 69755904,
+        "packed_K_bytes": 18077904,
+        "packed_over_dense": 0.25915948275862066,
+        "bytes_saved": 51678000,
+        "dense_fits": true,
+        "packed_fits": true,
+        "dense_max_d": 9797,
+        "dense_max_v_at_o": 272,
+        "packed_max_v_at_o": 536,
+        "spmv_calls_per_vector": 1296,
+        "terms_per_vector": 17438976
+      },
+      "memory_processes": {
+        "dense": {
+          "before_load_bytes": 102256640,
+          "with_input_bytes": 139010048,
+          "after_action_bytes": 173666304,
+          "peak_working_set_bytes": 220979200
+        },
+        "packed": {
+          "before_load_bytes": 101019648,
+          "with_input_bytes": 137252864,
+          "after_action_bytes": 119349248,
+          "peak_working_set_bytes": 159969280
+        }
+      },
+      "packed_h_sha256": "ca1c92d98ec7493c4ed5c108e7e79d49bf4591f16cb7e4a4e10b6ac394adb669",
+      "input_FP64_bytes": 36155808,
+      "owned_K_bytes": {
+        "packed": 18077904,
+        "dense": 69755904
+      },
+      "coefficients": {
+        "ordered_entries": 17438976,
+        "reference_tile_rows": 61,
+        "all_coefficient_bits_match": true,
+        "original_K_F": 9.39592340745521,
+        "storage_error_F": 2.52784671114288e-07,
+        "storage_relative_F": 2.6903653866922286e-08
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "calls_to_spmv": 1296,
+          "probes_sha256": "48ee69855c9131b74e4e4b050060c2c03796e20223919b9038ba8e002d1ceb91",
+          "input_and_output_FP32_bytes": 33408,
+          "output_FP64_bytes": 33408,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 4.925682932713227e-09,
+              "relative_F": 2.205903633464585e-07,
+              "per_vector_l2": [
+                3.159556778106075e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 8.447487619134275e-09,
+              "relative_F": 4.3712744853822025e-07,
+              "per_vector_l2": [
+                6.261057699768832e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 5.3078857246979805e-09,
+              "relative_F": 2.1901489218810827e-07,
+              "per_vector_l2": [
+                3.136991013644949e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 8.518729883826015e-09,
+              "relative_F": 4.3618558050562684e-07,
+              "per_vector_l2": [
+                6.247567152431069e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 9.313225746154785e-09,
+            "relative_F": 4.523240885827789e-07,
+            "per_vector_l2": [
+              6.478722018782498e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0030658,
+                  "packed": 0.0044122
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0047298,
+                  "dense": 0.0028006
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0028539,
+                  "packed": 0.0042567
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0043488,
+                  "dense": 0.0029813
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0028214,
+                  "packed": 0.0046614
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0045598,
+                  "dense": 0.0029587
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.003192,
+                  "packed": 0.0042169
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0041347,
+                  "dense": 0.0025541
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.0029062999999999997,
+              "packed": 0.00430275
+            },
+            "dense_over_packed_paired": [
+              0.6704489393191908,
+              0.6855454378219279,
+              0.6052688033637963,
+              0.6488661783411552,
+              0.7569541606393322,
+              0.6177231721769415
+            ],
+            "median_paired_ratio": 0.659657558830173,
+            "ratio_of_medians": 0.6754517459764103
+          }
+        },
+        {
+          "batch": 7,
+          "calls_to_spmv": 9072,
+          "probes_sha256": "8c9330a5796d1e47f11ba396545e70b026bd252f16170951a942ddff21a5bec2",
+          "input_and_output_FP32_bytes": 233856,
+          "output_FP64_bytes": 233856,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 4.697665412049801e-09,
+              "relative_F": 1.667330548448797e-07,
+              "per_vector_l2": [
+                2.128470744267326e-08,
+                2.20798391684446e-08,
+                2.1455479958456617e-08,
+                2.0255600983895364e-08,
+                2.735041233396869e-08,
+                2.7849595699056627e-08,
+                2.744454060421027e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.3245585151269723e-08,
+              "relative_F": 4.392919762323015e-07,
+              "per_vector_l2": [
+                6.261057699768832e-08,
+                6.065182775263766e-08,
+                6.525196193550064e-08,
+                6.338907882871232e-08,
+                6.226957181241713e-08,
+                6.777206419296792e-08,
+                6.350154347438028e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 4.4520279797802265e-09,
+              "relative_F": 1.625484981426503e-07,
+              "per_vector_l2": [
+                2.0736405645091327e-08,
+                2.1378279912395076e-08,
+                2.0740955663483987e-08,
+                1.955481685511373e-08,
+                2.669994132136056e-08,
+                2.7308548773740885e-08,
+                2.696588869383139e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.3140592852560473e-08,
+              "relative_F": 4.368833715760582e-07,
+              "per_vector_l2": [
+                6.247567152431069e-08,
+                6.029566132738514e-08,
+                6.48898899951883e-08,
+                6.289843154510907e-08,
+                6.194459068783071e-08,
+                6.723518433176298e-08,
+                6.327715905804285e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 1.3969838619232178e-08,
+            "relative_F": 4.4688978830515704e-07,
+            "per_vector_l2": [
+              6.367559888142192e-08,
+              6.291980832487952e-08,
+              6.6829673108096e-08,
+              6.53191709542779e-08,
+              6.285277366309917e-08,
+              6.820635790431606e-08,
+              6.339531826692596e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0104977,
+                  "packed": 0.0209738
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0210963,
+                  "dense": 0.0105918
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0097679,
+                  "packed": 0.0208329
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0211372,
+                  "dense": 0.0102736
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0101123,
+                  "packed": 0.021046
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0213384,
+                  "dense": 0.0100787
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0096748,
+                  "packed": 0.021433
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0213391,
+                  "dense": 0.0101834
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.0100955,
+              "packed": 0.0212378
+            },
+            "dense_over_packed_paired": [
+              0.4688689524742114,
+              0.48604356300739937,
+              0.480485602964934,
+              0.4723268848648446,
+              0.45139737787523915,
+              0.4772178770426119
+            ],
+            "median_paired_ratio": 0.47477238095372826,
+            "ratio_of_medians": 0.4753552627861643
+          }
+        }
+      ],
+      "status": "paired"
+    },
+    {
+      "name": "azobenzene",
+      "capacity": {
+        "o": 48,
+        "v": 168,
+        "d": 8064,
+        "K_cap_bytes": 384000000,
+        "dense_K_bytes": 260112384,
+        "packed_K_bytes": 66777984,
+        "packed_over_dense": 0.2567274305555556,
+        "bytes_saved": 193334400,
+        "dense_fits": true,
+        "packed_fits": true,
+        "dense_max_d": 9797,
+        "dense_max_v_at_o": 204,
+        "packed_max_v_at_o": 403,
+        "spmv_calls_per_vector": 2304,
+        "terms_per_vector": 65028096
+      },
+      "memory_processes": {
+        "dense": {
+          "before_load_bytes": 100990976,
+          "with_input_bytes": 234631168,
+          "after_action_bytes": 363520000,
+          "peak_working_set_bytes": 529121280
+        },
+        "packed": {
+          "before_load_bytes": 99868672,
+          "with_input_bytes": 234127360,
+          "after_action_bytes": 168325120,
+          "peak_working_set_bytes": 317906944
+        }
+      },
+      "packed_h_sha256": "342b2ceba3c227ee4bb8613e37e32367c84dd0e50f0aeed9813deb1f7888d00a",
+      "input_FP64_bytes": 133555968,
+      "owned_K_bytes": {
+        "packed": 66777984,
+        "dense": 260112384
+      },
+      "coefficients": {
+        "ordered_entries": 65028096,
+        "reference_tile_rows": 31,
+        "all_coefficient_bits_match": true,
+        "original_K_F": 11.24927477589498,
+        "storage_error_F": 2.5261065401321596e-07,
+        "storage_relative_F": 2.2455727950970827e-08
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "calls_to_spmv": 2304,
+          "probes_sha256": "26e7246bca65793062462d0452d642d022e230a024e52c212af7a320a05f0bf1",
+          "input_and_output_FP32_bytes": 64512,
+          "output_FP64_bytes": 64512,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 2.35425900302344e-09,
+              "relative_F": 2.3133230708510624e-07,
+              "per_vector_l2": [
+                2.871864464466883e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 9.02834640034711e-09,
+              "relative_F": 6.130499561920953e-07,
+              "per_vector_l2": [
+                7.610680956392926e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 2.334177389567982e-09,
+              "relative_F": 2.2882855918299533e-07,
+              "per_vector_l2": [
+                2.8407817961935944e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 9.027092008791204e-09,
+              "relative_F": 6.117452374428711e-07,
+              "per_vector_l2": [
+                7.594483576003645e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 7.916241884231567e-09,
+            "relative_F": 6.2896354411285e-07,
+            "per_vector_l2": [
+              7.808239477841136e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0110823,
+                  "packed": 0.0135604
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0134045,
+                  "dense": 0.0110687
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0110733,
+                  "packed": 0.0141166
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0131954,
+                  "dense": 0.0112252
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0113023,
+                  "packed": 0.0138845
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0133656,
+                  "dense": 0.012468
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0122356,
+                  "packed": 0.013478
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0135204,
+                  "dense": 0.0115004
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.01140135,
+              "packed": 0.0134992
+            },
+            "dense_over_packed_paired": [
+              0.7844169275887961,
+              0.8506903921063401,
+              0.8140228312146638,
+              0.9328425210989405,
+              0.9078201513577682,
+              0.8505961362089879
+            ],
+            "median_paired_ratio": 0.850643264157664,
+            "ratio_of_medians": 0.8445944944885623
+          }
+        },
+        {
+          "batch": 7,
+          "calls_to_spmv": 16128,
+          "probes_sha256": "0fbc6622b1b536237bab776c37038f536f83c761473037ab9b99142128834ff5",
+          "input_and_output_FP32_bytes": 451584,
+          "output_FP64_bytes": 451584,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 4.472285272151544e-09,
+              "relative_F": 1.7869230337146043e-07,
+              "per_vector_l2": [
+                2.0095902467284494e-08,
+                2.022262951580034e-08,
+                2.0217697356290756e-08,
+                2.0435065033135467e-08,
+                2.506713480681968e-08,
+                2.502614847876643e-08,
+                2.460740610881935e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.35646122181865e-08,
+              "relative_F": 6.127089317776845e-07,
+              "per_vector_l2": [
+                7.610680956392926e-08,
+                7.636329498552645e-08,
+                7.61442739899954e-08,
+                7.98258569948043e-08,
+                7.477685972575743e-08,
+                7.455070296692488e-08,
+                7.873162531196606e-08
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 4.584236714191836e-09,
+              "relative_F": 1.7511588690843953e-07,
+              "per_vector_l2": [
+                1.958632714372083e-08,
+                1.971971049976827e-08,
+                1.969085617705066e-08,
+                1.996301745714072e-08,
+                2.4684921439156094e-08,
+                2.4681193457517815e-08,
+                2.415406184209435e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 1.3552046968998144e-08,
+              "relative_F": 6.116097447543373e-07,
+              "per_vector_l2": [
+                7.594483576003645e-08,
+                7.6275566772283e-08,
+                7.613165181811043e-08,
+                7.957316686720749e-08,
+                7.462339062378172e-08,
+                7.442299763909162e-08,
+                7.857072634836563e-08
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 1.30385160446167e-08,
+            "relative_F": 6.28033107767815e-07,
+            "per_vector_l2": [
+              7.814728461417597e-08,
+              7.844450493990505e-08,
+              7.827962683856625e-08,
+              8.116874636356921e-08,
+              7.719351869423632e-08,
+              7.679385247891578e-08,
+              7.995450938738722e-08
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0397203,
+                  "packed": 0.0567748
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.05868,
+                  "dense": 0.0392056
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0395938,
+                  "packed": 0.0584341
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0579012,
+                  "dense": 0.0392654
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0394296,
+                  "packed": 0.0579788
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0583185,
+                  "dense": 0.0388853
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0388035,
+                  "packed": 0.0582937
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0579246,
+                  "dense": 0.0388555
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.039075349999999995,
+              "packed": 0.05813625
+            },
+            "dense_over_packed_paired": [
+              0.6775803854256333,
+              0.678144839830608,
+              0.6800692666974826,
+              0.6667746941365089,
+              0.6656551222516327,
+              0.6707944465736492
+            ],
+            "median_paired_ratio": 0.6741874159996413,
+            "ratio_of_medians": 0.6721339955707496
+          }
+        }
+      ],
+      "status": "paired"
+    },
+    {
+      "name": "caffeine",
+      "capacity": {
+        "o": 51,
+        "v": 165,
+        "d": 8415,
+        "K_cap_bytes": 384000000,
+        "dense_K_bytes": 283248900,
+        "packed_K_bytes": 72638280,
+        "packed_over_dense": 0.2564468211527035,
+        "bytes_saved": 210610620,
+        "dense_fits": true,
+        "packed_fits": true,
+        "dense_max_d": 9797,
+        "dense_max_v_at_o": 192,
+        "packed_max_v_at_o": 380,
+        "spmv_calls_per_vector": 2601,
+        "terms_per_vector": 70812225
+      },
+      "memory_processes": {
+        "dense": {
+          "before_load_bytes": 101560320,
+          "with_input_bytes": 246915072,
+          "after_action_bytes": 387854336,
+          "peak_working_set_bytes": 565956608
+        },
+        "packed": {
+          "before_load_bytes": 101548032,
+          "with_input_bytes": 247160832,
+          "after_action_bytes": 174972928,
+          "peak_working_set_bytes": 338345984
+        }
+      },
+      "packed_h_sha256": "d7329984e424549ffee8eabeed51b6f5ca18e5e4608085369596de66a2a464ae",
+      "input_FP64_bytes": 145276560,
+      "owned_K_bytes": {
+        "packed": 72638280,
+        "dense": 283248900
+      },
+      "coefficients": {
+        "ordered_entries": 70812225,
+        "reference_tile_rows": 30,
+        "all_coefficient_bits_match": true,
+        "original_K_F": 12.160259637430348,
+        "storage_error_F": 3.028698653665745e-07,
+        "storage_relative_F": 2.4906529498294135e-08
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "calls_to_spmv": 2601,
+          "probes_sha256": "165ba3141ed9cfd021a369acda94855839dffb84f4a3cb04a9acb5307d4bbbfb",
+          "input_and_output_FP32_bytes": 67320,
+          "output_FP64_bytes": 67320,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 5.260222001902959e-09,
+              "relative_F": 3.748766839390933e-07,
+              "per_vector_l2": [
+                5.0025878478602085e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 2.0394435805946853e-08,
+              "relative_F": 1.1044561283832117e-06,
+              "per_vector_l2": [
+                1.4738550150113538e-07
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 4.908917675128244e-09,
+              "relative_F": 3.72745531399737e-07,
+              "per_vector_l2": [
+                4.974148420133572e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 2.032122514445539e-08,
+              "relative_F": 1.1035463985852859e-06,
+              "per_vector_l2": [
+                1.4726410144888906e-07
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 1.955777406692505e-08,
+            "relative_F": 1.126530627275723e-06,
+            "per_vector_l2": [
+              1.5033126217929588e-07
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0128844,
+                  "packed": 0.0144624
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0134959,
+                  "dense": 0.0126023
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0117445,
+                  "packed": 0.0159375
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0147455,
+                  "dense": 0.0126068
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0121984,
+                  "packed": 0.0145884
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0131841,
+                  "dense": 0.0118641
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0130064,
+                  "packed": 0.0151939
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.016119,
+                  "dense": 0.0134547
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.0124026,
+              "packed": 0.014969699999999999
+            },
+            "dense_over_packed_paired": [
+              0.7369098039215686,
+              0.8549591400766335,
+              0.8361712045186587,
+              0.8998794001865884,
+              0.8560277479778069,
+              0.8347105899869718
+            ],
+            "median_paired_ratio": 0.845565172297646,
+            "ratio_of_medians": 0.8285135974668831
+          }
+        },
+        {
+          "batch": 7,
+          "calls_to_spmv": 18207,
+          "probes_sha256": "c079c3b0e5fbc9952245f96a282f0dae9568bfa0168ca3d30f5e1f5f4259a01c",
+          "input_and_output_FP32_bytes": 471240,
+          "output_FP64_bytes": 471240,
+          "vs_original_FP64": {
+            "dense": {
+              "max_abs": 5.680626876010397e-09,
+              "relative_F": 2.789736747198523e-07,
+              "per_vector_l2": [
+                3.2051863373464834e-08,
+                3.233378702869492e-08,
+                3.296147525091799e-08,
+                3.2604288441418486e-08,
+                4.238693019960238e-08,
+                4.240937887726462e-08,
+                4.256799965026186e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 2.6053940871059722e-08,
+              "relative_F": 1.0909075040669841e-06,
+              "per_vector_l2": [
+                1.4738550150113538e-07,
+                1.4278334889119108e-07,
+                1.5080313108536144e-07,
+                1.417794618405029e-07,
+                1.3857490454434229e-07,
+                1.469714149239605e-07,
+                1.4660712586029612e-07
+              ]
+            }
+          },
+          "vs_rounded_inputs_FP64_sum": {
+            "dense": {
+              "max_abs": 5.816855991672143e-09,
+              "relative_F": 2.7694174708150715e-07,
+              "per_vector_l2": [
+                3.182181502907031e-08,
+                3.1953168144492064e-08,
+                3.270816798190742e-08,
+                3.22131065188155e-08,
+                4.2090488791987974e-08,
+                4.222211082218971e-08,
+                4.235935130933427e-08
+              ]
+            },
+            "packed": {
+              "max_abs": 2.629008460843657e-08,
+              "relative_F": 1.090326872830203e-06,
+              "per_vector_l2": [
+                1.4726410144888906e-07,
+                1.4285832567237516e-07,
+                1.50767380699362e-07,
+                1.415996706551878e-07,
+                1.384475016841821e-07,
+                1.4691398389869476e-07,
+                1.4651006997276847e-07
+              ]
+            }
+          },
+          "packed_vs_dense": {
+            "max_abs": 2.7474015951156616e-08,
+            "relative_F": 1.10026544283786e-06,
+            "per_vector_l2": [
+              1.4778011971748566e-07,
+              1.452932211955005e-07,
+              1.5217372331966232e-07,
+              1.4294993033806102e-07,
+              1.403401623491532e-07,
+              1.469531512436934e-07,
+              1.4817460123916925e-07
+            ]
+          },
+          "timing": {
+            "inner": 1,
+            "rounds": [
+              {
+                "trial": -2,
+                "warmup": true,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0430532,
+                  "packed": 0.0648679
+                }
+              },
+              {
+                "trial": -1,
+                "warmup": true,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0659533,
+                  "dense": 0.0425606
+                }
+              },
+              {
+                "trial": 0,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0439777,
+                  "packed": 0.065472
+                }
+              },
+              {
+                "trial": 1,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0669186,
+                  "dense": 0.0435191
+                }
+              },
+              {
+                "trial": 2,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0437142,
+                  "packed": 0.0659028
+                }
+              },
+              {
+                "trial": 3,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0654299,
+                  "dense": 0.0437309
+                }
+              },
+              {
+                "trial": 4,
+                "warmup": false,
+                "order": [
+                  "dense",
+                  "packed"
+                ],
+                "seconds": {
+                  "dense": 0.0432012,
+                  "packed": 0.0661153
+                }
+              },
+              {
+                "trial": 5,
+                "warmup": false,
+                "order": [
+                  "packed",
+                  "dense"
+                ],
+                "seconds": {
+                  "packed": 0.0674252,
+                  "dense": 0.044043
+                }
+              }
+            ],
+            "median_seconds_per_batch": {
+              "dense": 0.04372255,
+              "packed": 0.06600905
+            },
+            "dense_over_packed_paired": [
+              0.6717024071358749,
+              0.6503289070602195,
+              0.663313243139897,
+              0.668362629317789,
+              0.6534221277072024,
+              0.6532127453830318
+            ],
+            "median_paired_ratio": 0.6583676854235497,
+            "ratio_of_medians": 0.6623720535290236
+          }
+        }
+      ],
+      "status": "paired"
+    }
+  ],
+  "scope": "Positive weighted exchange on fixed normalized OV probes. No J or SCF.",
+  "memory_scope": "The cap and owned bytes cover K alone. Optional process samples include libraries and allocator effects. Peaks also include setup and FP64 input.",
+  "timing_scope": "One batch K action with casts. Both coefficient arrays coexist for paired trials. No setup or validation. Ratio above one favors packed."
+}

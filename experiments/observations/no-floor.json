@@ -1,0 +1,585 @@
+{
+  "complete": true,
+  "numpy": "2.5.4",
+  "pyscf": "2.15.1",
+  "deltak": "0.1.0",
+  "threads": 1,
+  "seed": 20261227,
+  "cases": [
+    "formaldehyde",
+    "acrolein",
+    "acetone",
+    "toluene",
+    "uracil",
+    "nitroaniline",
+    "azobenzene",
+    "caffeine"
+  ],
+  "native_tda_requested": true,
+  "ground_requested": true,
+  "fixed_scope": "Preweighted exchange only. Zero J. One vector and a batch of seven.",
+  "fixed": [
+    {
+      "name": "formaldehyde",
+      "o": 8,
+      "v": 30,
+      "dimension": 240,
+      "packed_h_sha256": "890173e76ff4e530b2186bb150e3fb06f4d9d4e8e3d3c6fa8f424f8d28713676",
+      "release_score_calls": 1,
+      "released": {
+        "occ": 8,
+        "virtual": 30,
+        "dimension": 240,
+        "dense_K_MB": 0.2304,
+        "storage_dtype": "float32",
+        "fp32_envelope_F": 4.112724187809778e-08,
+        "table_rtol": null,
+        "ov_MB": 0.00192,
+        "gamma": 0.960599904128698,
+        "budget_floor": 41.5098687452016,
+        "budget": 16.0,
+        "protected": true,
+        "scalar_shift": 0.0,
+        "K_F": 3.4448505255336554,
+        "residual_K_F": 0.6900006204730921,
+        "storage_error_F": 1.7449076322013297e-08
+      },
+      "guard": {
+        "aliases": [
+          "deltak.witness.network_floor",
+          "deltak.tda.network_floor"
+        ],
+        "calls": 0
+      },
+      "differences": {
+        "left": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "right": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "k": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "matvec": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "batch": {
+          "max_abs": 0.0,
+          "same_bits": true
+        }
+      },
+      "all_same_bits": true
+    },
+    {
+      "name": "acrolein",
+      "o": 15,
+      "v": 49,
+      "dimension": 735,
+      "packed_h_sha256": "01fd50891341e6434db4aef20dc0780d842e5c0d5ad4e209614c3a8970e9434b",
+      "release_score_calls": 1,
+      "released": {
+        "occ": 15,
+        "virtual": 49,
+        "dimension": 735,
+        "dense_K_MB": 2.1609,
+        "storage_dtype": "float32",
+        "fp32_envelope_F": 9.323997583726673e-08,
+        "table_rtol": null,
+        "ov_MB": 0.00588,
+        "gamma": 0.9358268605950465,
+        "budget_floor": 85.3651401990106,
+        "budget": 16.0,
+        "protected": true,
+        "scalar_shift": 0.0,
+        "K_F": 4.952696195000558,
+        "residual_K_F": 1.5643072144566048,
+        "storage_error_F": 3.877862934481306e-08
+      },
+      "guard": {
+        "aliases": [
+          "deltak.witness.network_floor",
+          "deltak.tda.network_floor"
+        ],
+        "calls": 0
+      },
+      "differences": {
+        "left": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "right": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "k": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "matvec": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "batch": {
+          "max_abs": 0.0,
+          "same_bits": true
+        }
+      },
+      "all_same_bits": true
+    },
+    {
+      "name": "acetone",
+      "o": 16,
+      "v": 52,
+      "dimension": 832,
+      "packed_h_sha256": "07212705b74edb8df5c6732e0dcb40fdc879a5fb4df33367fdb4ad89ff9b832f",
+      "release_score_calls": 1,
+      "released": {
+        "occ": 16,
+        "virtual": 52,
+        "dimension": 832,
+        "dense_K_MB": 2.768896,
+        "storage_dtype": "float32",
+        "fp32_envelope_F": 9.018026259552049e-08,
+        "table_rtol": null,
+        "ov_MB": 0.006656,
+        "gamma": 0.9415881922131585,
+        "budget_floor": 94.7106791997569,
+        "budget": 16.0,
+        "protected": true,
+        "scalar_shift": 0.0,
+        "K_F": 5.171494371341381,
+        "residual_K_F": 1.512973744501768,
+        "storage_error_F": 3.8288058486796966e-08
+      },
+      "guard": {
+        "aliases": [
+          "deltak.witness.network_floor",
+          "deltak.tda.network_floor"
+        ],
+        "calls": 0
+      },
+      "differences": {
+        "left": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "right": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "k": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "matvec": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "batch": {
+          "max_abs": 0.0,
+          "same_bits": true
+        }
+      },
+      "all_same_bits": true
+    },
+    {
+      "name": "toluene",
+      "o": 25,
+      "v": 89,
+      "dimension": 2225,
+      "packed_h_sha256": "186396fe278984f9b55e42e9a216a9c5211ec21eed11c2bcf72b3ad48762fafb",
+      "release_score_calls": 1,
+      "released": {
+        "occ": 25,
+        "virtual": 89,
+        "dimension": 2225,
+        "dense_K_MB": 19.8025,
+        "storage_dtype": "float32",
+        "fp32_envelope_F": 1.4868340862773133e-07,
+        "table_rtol": null,
+        "ov_MB": 0.0178,
+        "gamma": 0.9266865603580472,
+        "budget_floor": 182.0849949072978,
+        "budget": 16.0,
+        "protected": true,
+        "scalar_shift": 0.0,
+        "K_F": 7.368190825609411,
+        "residual_K_F": 2.494493662163712,
+        "storage_error_F": 6.298946789745499e-08
+      },
+      "guard": {
+        "aliases": [
+          "deltak.witness.network_floor",
+          "deltak.tda.network_floor"
+        ],
+        "calls": 0
+      },
+      "differences": {
+        "left": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "right": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "k": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "matvec": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "batch": {
+          "max_abs": 0.0,
+          "same_bits": true
+        }
+      },
+      "all_same_bits": true
+    },
+    {
+      "name": "uracil",
+      "o": 29,
+      "v": 91,
+      "dimension": 2639,
+      "packed_h_sha256": "7898fa6ab847ee4553277962632c48514e1fd43b329cb4da30af2e499a1d4b6f",
+      "release_score_calls": 1,
+      "released": {
+        "occ": 29,
+        "virtual": 91,
+        "dimension": 2639,
+        "dense_K_MB": 27.857284,
+        "storage_dtype": "float32",
+        "fp32_envelope_F": 1.735301290527332e-07,
+        "table_rtol": null,
+        "ov_MB": 0.021112,
+        "gamma": 0.9243895369811204,
+        "budget_floor": 204.1159707646778,
+        "budget": 16.0,
+        "protected": true,
+        "scalar_shift": 0.0,
+        "K_F": 8.204392466923734,
+        "residual_K_F": 2.9113524576255805,
+        "storage_error_F": 7.363333545165727e-08
+      },
+      "guard": {
+        "aliases": [
+          "deltak.witness.network_floor",
+          "deltak.tda.network_floor"
+        ],
+        "calls": 0
+      },
+      "differences": {
+        "left": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "right": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "k": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "matvec": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "batch": {
+          "max_abs": 0.0,
+          "same_bits": true
+        }
+      },
+      "all_same_bits": true
+    },
+    {
+      "name": "nitroaniline",
+      "o": 36,
+      "v": 116,
+      "dimension": 4176,
+      "packed_h_sha256": "ca1c92d98ec7493c4ed5c108e7e79d49bf4591f16cb7e4a4e10b6ac394adb669",
+      "release_score_calls": 1,
+      "released": {
+        "occ": 36,
+        "virtual": 116,
+        "dimension": 4176,
+        "dense_K_MB": 69.755904,
+        "storage_dtype": "float32",
+        "fp32_envelope_F": 2.241806732301487e-07,
+        "table_rtol": null,
+        "ov_MB": 0.033408,
+        "gamma": 0.9047790608511916,
+        "budget_floor": 267.2330843627848,
+        "budget": 16.0,
+        "protected": true,
+        "scalar_shift": 0.0,
+        "K_F": 9.395923407455214,
+        "residual_K_F": 3.7611275778076223,
+        "storage_error_F": 9.483775945872249e-08
+      },
+      "guard": {
+        "aliases": [
+          "deltak.witness.network_floor",
+          "deltak.tda.network_floor"
+        ],
+        "calls": 0
+      },
+      "differences": {
+        "left": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "right": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "k": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "matvec": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "batch": {
+          "max_abs": 0.0,
+          "same_bits": true
+        }
+      },
+      "all_same_bits": true
+    },
+    {
+      "name": "azobenzene",
+      "o": 48,
+      "v": 168,
+      "dimension": 8064,
+      "packed_h_sha256": "342b2ceba3c227ee4bb8613e37e32367c84dd0e50f0aeed9813deb1f7888d00a",
+      "release_score_calls": 1,
+      "released": {
+        "occ": 48,
+        "virtual": 168,
+        "dimension": 8064,
+        "dense_K_MB": 260.112384,
+        "storage_dtype": "float32",
+        "fp32_envelope_F": 3.213718501651077e-07,
+        "table_rtol": null,
+        "ov_MB": 0.064512,
+        "gamma": 0.865753882071864,
+        "budget_floor": 380.8757274714461,
+        "budget": 16.0,
+        "protected": true,
+        "scalar_shift": 0.0,
+        "K_F": 11.249274775894975,
+        "residual_K_F": 5.3917249465396475,
+        "storage_error_F": 1.3511811821996097e-07
+      },
+      "guard": {
+        "aliases": [
+          "deltak.witness.network_floor",
+          "deltak.tda.network_floor"
+        ],
+        "calls": 0
+      },
+      "differences": {
+        "left": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "right": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "k": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "matvec": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "batch": {
+          "max_abs": 0.0,
+          "same_bits": true
+        }
+      },
+      "all_same_bits": true
+    },
+    {
+      "name": "caffeine",
+      "o": 51,
+      "v": 165,
+      "dimension": 8415,
+      "packed_h_sha256": "d7329984e424549ffee8eabeed51b6f5ca18e5e4608085369596de66a2a464ae",
+      "release_score_calls": 1,
+      "released": {
+        "occ": 51,
+        "virtual": 165,
+        "dimension": 8415,
+        "dense_K_MB": 283.2489,
+        "storage_dtype": "float32",
+        "fp32_envelope_F": 2.9328784952766344e-07,
+        "table_rtol": null,
+        "ov_MB": 0.06732,
+        "gamma": 0.8999307644387678,
+        "budget_floor": 432.63784328957945,
+        "budget": 16.0,
+        "protected": true,
+        "scalar_shift": 0.0,
+        "K_F": 12.160259637430354,
+        "residual_K_F": 4.920553601701108,
+        "storage_error_F": 1.2471409711162824e-07
+      },
+      "guard": {
+        "aliases": [
+          "deltak.witness.network_floor",
+          "deltak.tda.network_floor"
+        ],
+        "calls": 0
+      },
+      "differences": {
+        "left": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "right": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "k": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "matvec": {
+          "max_abs": 0.0,
+          "same_bits": true
+        },
+        "batch": {
+          "max_abs": 0.0,
+          "same_bits": true
+        }
+      },
+      "all_same_bits": true
+    }
+  ],
+  "source_sha256": {
+    "control": "1bbae8db7e140b5cb21f86e20619125f036d925ae5dc528fc14bc957da2e9bfb",
+    "solver": "9d1ba1f6214e8da98b27365566f398c89e3250731d548cbaf80ab614c4420615",
+    "exchange": "e2467f768fb5de3fb1446c8f7c4c65f53161e7e67d50fde776be77a2d84d8b2c",
+    "tda": "8165a3a6705c71178d305efcacf94ce6d678a4d7552e6b1c49305878bcda5511",
+    "witness": "df2d2601e3743c3565d44bf2cece09892faec1eb69e0d021bb271d6aeae708ab"
+  },
+  "ground": {
+    "name": "toluene",
+    "xyz_sha256": "59f8412f3f694d3c917e88888a444fa92cd3cac557e928db79826e4afca98c89",
+    "basis": "def2-svp",
+    "guard": {
+      "aliases": [
+        "deltak.witness.network_floor",
+        "deltak.tda.network_floor"
+      ],
+      "calls": 0
+    },
+    "used_incremental_response": true,
+    "update_counts": {
+      "build": 11,
+      "low_rank": 2,
+      "tail": 9,
+      "native": 3,
+      "reuse": 2
+    },
+    "method": "delta",
+    "xc": "PBE0",
+    "target": "df",
+    "accepted": "matched",
+    "energy": -271.0428870282247,
+    "grad": 1.4384278486450383e-06,
+    "gap": 0.25165784642290157,
+    "fine_points": 177296,
+    "auxbasis": "def2-svp-jkfit"
+  },
+  "native_tda": {
+    "name": "formaldehyde",
+    "xyz_sha256": "5b459bfa9877f27319dbd50e3ba125d3e3b06c3dd6cb3a47ce8b9700babac0c4",
+    "basis": "def2-svp",
+    "level": 2,
+    "xc": "CAM-B3LYP",
+    "scf_E_Eh": -114.36421278944358,
+    "options": {
+      "nstates": 3,
+      "tol": 5e-07,
+      "cap_mb": 384.0,
+      "validate": true,
+      "residual_limit": 4e-06
+    },
+    "guard": {
+      "aliases": [
+        "deltak.witness.network_floor",
+        "deltak.tda.network_floor"
+      ],
+      "calls": 0
+    },
+    "native": {
+      "mode": "native",
+      "eV": [
+        3.993243738841762,
+        8.684403473257564,
+        10.001918934360932
+      ],
+      "oscillator": [
+        2.0366516585634823e-30,
+        0.16888910273017424,
+        0.0004952795442305939
+      ],
+      "residual_Eh": [
+        1.0804820530348619e-08,
+        6.17256224530232e-09,
+        1.419359956862845e-07
+      ]
+    },
+    "always_trace": {
+      "mode": "always_trace",
+      "eV": [
+        3.993243737985643,
+        8.684403476580144,
+        10.001918903004213
+      ],
+      "oscillator": [
+        2.083128593914039e-30,
+        0.16888910169009397,
+        0.0004952791125305369
+      ],
+      "residual_Eh": [
+        1.0722345473187112e-08,
+        6.254841419257296e-09,
+        1.4186332029118806e-07
+      ]
+    },
+    "map_one_based": [
+      1,
+      2,
+      3
+    ],
+    "matched_abs_overlap": [
+      0.9999999999999988,
+      1.0000000000000018,
+      0.9999999999999992
+    ],
+    "matched_delta_eV": [
+      -8.561191755518394e-10,
+      3.322579544828841e-09,
+      -3.1356718110941983e-08
+    ],
+    "matched_delta_oscillator": [
+      4.647693535055662e-32,
+      -1.0400802719079394e-09,
+      -4.317000569954016e-10
+    ]
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "xyz_sha256": "e0c9a135754de15e53cc9e77188b4ccce449731ef85000b64c1bd472a66462c0",
+  "basis": "cc-pvqz",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pyscf": "2.15.1",
+  "threads": 4,
+  "geometry": "estradiol",
+  "moment_data": {
+    "n": 1820,
+    "lambda_min": 3.469617219307018e-06,
+    "ortho_max": 3.396571912617219e-11,
+    "center_bohr": [
+      0.6207870891260776,
+      -0.07581840480218485,
+      0.024151803283596587
+    ],
+    "max_atom_radius": 12.596274366132768,
+    "cov_bohr2": [
+      [
+        37.302928051011335,
+        -0.5797933544276546,
+        0.12022431060960517
+      ],
+      [
+        -0.5797933544276546,
+        10.731744686484628,
+        -0.08085910502687156
+      ],
+      [
+        0.12022431060960517,
+        -0.08085910502687156,
+        4.607049315131807
+      ]
+    ],
+    "mean_r4_bohr4": 4378.257600495589,
+    "mean_kinetic_Eh": 6.8545091963414775,
+    "full_f64_TB": 87.77595008,
+    "symmetric_f64_TB": 21.9681084168,
+    "dipole_pair_MB": 52.9984
+  },
+  "rows": [
+    {
+      "distance_A": 10.0,
+      "axis": [
+        -0.0034483190087556863,
+        0.012871477589331855,
+        0.9999112131387873
+      ],
+      "radius_bohr": 0.0,
+      "radial_quadratic_scaled_F": 199.5334962887275,
+      "directional": {
+        "axial_fourth_bohr4": 76.57559622865618,
+        "difference_axial_fourth_bohr4": 280.4201600594357,
+        "cut_bohr": 18.40561697310935,
+        "tilt_per_bohr": 2.9224804571873193,
+        "tilted_tail_upper": 0.006792024850846923,
+        "quadratic_scaled_F": 2.0226080888486804
+      },
+      "max_cost_ratio": 1.05,
+      "stop_network_search": false,
+      "one_fragment_tail": 1.0,
+      "min_F_Eh": 84.6383534141063,
+      "cosine_lower": 0.373413296331282,
+      "quadratic_scaled_F": 2.0226080888486804,
+      "monopole_rel_upper": 2.484285091664428,
+      "product_rel_upper": 2.3162077078698133,
+      "preferred": "unresolved",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 3169.165461599837,
+        "cosine_lower": 0.373413296331282,
+        "rtol": 0.1,
+        "reject": false,
+        "min_relative_F": 0.0,
+        "response_lower": 0.0,
+        "product_lower": 0.0,
+        "product_lower_eV": 0.0
+      },
+      "feasible_cost": null,
+      "cost_ratio_upper": null
+    },
+    {
+      "distance_A": 12.0,
+      "axis": [
+        -0.0034483190087556863,
+        0.012871477589331855,
+        0.9999112131387873
+      ],
+      "radius_bohr": 0.0,
+      "radial_quadratic_scaled_F": 239.00794896421633,
+      "directional": {
+        "axial_fourth_bohr4": 76.57559622865618,
+        "difference_axial_fourth_bohr4": 280.4201600594357,
+        "cut_bohr": 20.271391844356053,
+        "tilt_per_bohr": 3.040441100321522,
+        "tilted_tail_upper": 2.5808209890341653e-05,
+        "quadratic_scaled_F": 0.2832452623581943
+      },
+      "max_cost_ratio": 1.05,
+      "stop_network_search": false,
+      "one_fragment_tail": 1.0,
+      "min_F_Eh": 73.12145950270435,
+      "cosine_lower": 0.9092510078178325,
+      "quadratic_scaled_F": 0.2832452623581943,
+      "monopole_rel_upper": 0.45779245269465435,
+      "product_rel_upper": 0.3207220790431955,
+      "preferred": "unresolved",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 30375.798876173198,
+        "cosine_lower": 0.9092510078178325,
+        "rtol": 0.1,
+        "reject": false,
+        "min_relative_F": 0.0,
+        "response_lower": 0.0,
+        "product_lower": 0.0,
+        "product_lower_eV": 0.0
+      },
+      "feasible_cost": null,
+      "cost_ratio_upper": null
+    },
+    {
+      "distance_A": 15.0,
+      "axis": [
+        -0.0034483190087556863,
+        0.012871477589331855,
+        0.9999112131387873
+      ],
+      "radius_bohr": 0.0,
+      "radial_quadratic_scaled_F": 298.2725895501357,
+      "directional": {
+        "axial_fourth_bohr4": 76.57559622865618,
+        "difference_axial_fourth_bohr4": 280.4201600594357,
+        "cut_bohr": 21.55726371508013,
+        "tilt_per_bohr": 3.290838371243101,
+        "tilted_tail_upper": 4.4670690211842086e-07,
+        "quadratic_scaled_F": 0.11075832535899571
+      },
+      "max_cost_ratio": 1.05,
+      "stop_network_search": false,
+      "one_fragment_tail": 1.0,
+      "min_F_Eh": 60.37312735500089,
+      "cosine_lower": 0.9759871068989937,
+      "quadratic_scaled_F": 0.11075832535899571,
+      "monopole_rel_upper": 0.23166044478150827,
+      "product_rel_upper": 0.12388747679122875,
+      "preferred": "unresolved",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 36749.8174541522,
+        "cosine_lower": 0.9759871068989937,
+        "rtol": 0.1,
+        "reject": true,
+        "min_relative_F": 0.1612947065182684,
+        "response_lower": 0.005350475746326874,
+        "product_lower": 0.00017726916999329605,
+        "product_lower_eV": 0.0048237398141325796
+      },
+      "feasible_cost": null,
+      "cost_ratio_upper": null
+    },
+    {
+      "distance_A": 18.0,
+      "axis": [
+        -0.0034483190087556863,
+        0.012871477589331855,
+        0.9999112131387873
+      ],
+      "radius_bohr": 0.0,
+      "radial_quadratic_scaled_F": 357.5724473559472,
+      "directional": {
+        "axial_fourth_bohr4": 76.57559622865618,
+        "difference_axial_fourth_bohr4": 280.4201600594357,
+        "cut_bohr": 22.294749052701295,
+        "tilt_per_bohr": 3.290838371243101,
+        "tilted_tail_upper": 3.9446985544402674e-08,
+        "quadratic_scaled_F": 0.06960377425798366
+      },
+      "max_cost_ratio": 1.05,
+      "stop_network_search": false,
+      "one_fragment_tail": 1.0,
+      "min_F_Eh": 51.22578750999105,
+      "cosine_lower": 0.9873061469764424,
+      "quadratic_scaled_F": 0.06960377425798366,
+      "monopole_rel_upper": 0.1658977488383219,
+      "product_rel_upper": 0.07685934300453963,
+      "preferred": "dipole_product",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 38090.60099644428,
+        "cosine_lower": 0.9873061469764424,
+        "rtol": 0.1,
+        "reject": true,
+        "min_relative_F": 0.22026579206289162,
+        "response_lower": 0.006199609153809648,
+        "product_lower": 0.0002054022148840026,
+        "product_lower_eV": 0.0055892789585715846
+      },
+      "feasible_cost": 40779.05629835265,
+      "cost_ratio_upper": 1.0705805430100548
+    },
+    {
+      "distance_A": 21.0,
+      "axis": [
+        -0.0034483190087556863,
+        0.012871477589331855,
+        0.9999112131387873
+      ],
+      "radius_bohr": 19.736211162797826,
+      "radial_quadratic_scaled_F": 103.69742871415056,
+      "directional": {
+        "axial_fourth_bohr4": 76.57559622865618,
+        "difference_axial_fourth_bohr4": 280.4201600594357,
+        "cut_bohr": 22.8336806455783,
+        "tilt_per_bohr": 3.423667116006087,
+        "tilted_tail_upper": 6.527320561359182e-09,
+        "quadratic_scaled_F": 0.049376715482421826
+      },
+      "max_cost_ratio": 1.05,
+      "stop_network_search": false,
+      "one_fragment_tail": 0.05996798880075718,
+      "min_F_Eh": 44.4018274978953,
+      "cosine_lower": 0.9920486136151053,
+      "quadratic_scaled_F": 0.049376715482421826,
+      "monopole_rel_upper": 0.12999414030277176,
+      "product_rel_upper": 0.05402117592377586,
+      "preferred": "dipole_product",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 38725.076497719805,
+        "cosine_lower": 0.9920486136151053,
+        "rtol": 0.1,
+        "reject": true,
+        "min_relative_F": 0.2526336843906546,
+        "response_lower": 0.0061634050958635,
+        "product_lower": 0.00020420272093116883,
+        "product_lower_eV": 0.005556639065592369
+      },
+      "feasible_cost": 40779.05629835265,
+      "cost_ratio_upper": 1.053040045014599
+    },
+    {
+      "distance_A": 24.0,
+      "axis": [
+        -0.0034483190087556863,
+        0.012871477589331855,
+        0.9999112131387873
+      ],
+      "radius_bohr": 22.177219063086344,
+      "radial_quadratic_scaled_F": 4.656303511768525,
+      "directional": {
+        "axial_fourth_bohr4": 76.57559622865618,
+        "difference_axial_fourth_bohr4": 280.4201600594357,
+        "cut_bohr": 23.2213331948407,
+        "tilt_per_bohr": 3.423667116006087,
+        "tilted_tail_upper": 1.7311799814802177e-09,
+        "quadratic_scaled_F": 0.03717581139434163
+      },
+      "max_cost_ratio": 1.05,
+      "stop_network_search": true,
+      "one_fragment_tail": 5.092331574976565e-05,
+      "min_F_Eh": 39.14008557978873,
+      "cosine_lower": 0.9945674064237646,
+      "quadratic_scaled_F": 0.03717581139434163,
+      "monopole_rel_upper": 0.10672532233866637,
+      "product_rel_upper": 0.04041100063893628,
+      "preferred": "dipole_product",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 39098.10365254143,
+        "cosine_lower": 0.9945674064237646,
+        "rtol": 0.1,
+        "reject": true,
+        "min_relative_F": 0.27376722211423354,
+        "response_lower": 0.005887512364006665,
+        "product_lower": 0.00019506198692877303,
+        "product_lower_eV": 0.005307907024147037
+      },
+      "feasible_cost": 40779.05629835265,
+      "cost_ratio_upper": 1.0429932014286312
+    },
+    {
+      "distance_A": 30.0,
+      "axis": [
+        -0.0034483190087556863,
+        0.012871477589331855,
+        0.9999112131387873
+      ],
+      "radius_bohr": 24.22085358425812,
+      "radial_quadratic_scaled_F": 0.3207522526590714,
+      "directional": {
+        "axial_fourth_bohr4": 76.57559622865618,
+        "difference_axial_fourth_bohr4": 280.4201600594357,
+        "cut_bohr": 23.82644936929909,
+        "tilt_per_bohr": 3.561857253048161,
+        "tilted_tail_upper": 2.1117345084756384e-10,
+        "quadratic_scaled_F": 0.023424201593254656
+      },
+      "max_cost_ratio": 1.05,
+      "stop_network_search": true,
+      "one_fragment_tail": 2.529159267830129e-08,
+      "min_F_Eh": 31.590168564367996,
+      "cosine_lower": 0.9970342438645318,
+      "quadratic_scaled_F": 0.023424201593254656,
+      "monopole_rel_upper": 0.07820955191151882,
+      "product_rel_upper": 0.025261056568505004,
+      "preferred": "dipole_product",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 39511.90716766789,
+        "cosine_lower": 0.9970342438645318,
+        "rtol": 0.1,
+        "reject": true,
+        "min_relative_F": 0.29986946521460633,
+        "response_lower": 0.005204904919470494,
+        "product_lower": 0.0001724461933318686,
+        "product_lower_eV": 0.004692499934433026
+      },
+      "feasible_cost": 40779.05629835265,
+      "cost_ratio_upper": 1.0320700573958033
+    },
+    {
+      "distance_A": 40.0,
+      "axis": [
+        -0.0034483190087556863,
+        0.012871477589331855,
+        0.9999112131387873
+      ],
+      "radius_bohr": 25.230055816935543,
+      "radial_quadratic_scaled_F": 0.0767667702311448,
+      "directional": {
+        "axial_fourth_bohr4": 76.57559622865618,
+        "difference_axial_fourth_bohr4": 280.4201600594357,
+        "cut_bohr": 24.456778717693243,
+        "tilt_per_bohr": 3.561857253048161,
+        "tilted_tail_upper": 2.2365882080572416e-11,
+        "quadratic_scaled_F": 0.013043369499151101
+      },
+      "max_cost_ratio": 1.05,
+      "stop_network_search": true,
+      "one_fragment_tail": 3.3597874898313646e-10,
+      "min_F_Eh": 23.858750100030722,
+      "cosine_lower": 0.9985841644899415,
+      "quadratic_scaled_F": 0.013043369499151101,
+      "monopole_rel_upper": 0.053682466599414294,
+      "product_rel_upper": 0.013976446198279976,
+      "preferred": "dipole_product",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 39827.123090715635,
+        "cosine_lower": 0.9985841644899415,
+        "rtol": 0.1,
+        "reject": true,
+        "min_relative_F": 0.32250192197510386,
+        "response_lower": 0.004227743276474511,
+        "product_lower": 0.00014007138376057014,
+        "product_lower_eV": 0.003811536493864433
+      },
+      "feasible_cost": 40779.05629835265,
+      "cost_ratio_upper": 1.0239016311941176
+    },
+    {
+      "distance_A": 60.0,
+      "axis": [
+        -0.0034483190087556863,
+        0.012871477589331855,
+        0.9999112131387873
+      ],
+      "radius_bohr": 26.302333189155302,
+      "radial_quadratic_scaled_F": 0.020823495264471983,
+      "directional": {
+        "axial_fourth_bohr4": 76.57559622865618,
+        "difference_axial_fourth_bohr4": 280.4201600594357,
+        "cut_bohr": 25.339239805445064,
+        "tilt_per_bohr": 3.705625185281367,
+        "tilted_tail_upper": 8.899263846718639e-13,
+        "quadratic_scaled_F": 0.005757167619881082
+      },
+      "max_cost_ratio": 1.05,
+      "stop_network_search": true,
+      "one_fragment_tail": 2.266644508867028e-12,
+      "min_F_Eh": 15.986381601346949,
+      "cosine_lower": 0.9994709332692947,
+      "quadratic_scaled_F": 0.005757167619881082,
+      "monopole_rel_upper": 0.032657570187491686,
+      "product_rel_upper": 0.0061404071464759855,
+      "preferred": "dipole_product",
+      "model": [
+        86,
+        43,
+        43
+      ],
+      "crossed": {
+        "cost": 35123.815766204774,
+        "necessary": 40065.19453469207,
+        "cosine_lower": 0.9994709332692947,
+        "rtol": 0.1,
+        "reject": true,
+        "min_relative_F": 0.34201537898222945,
+        "response_lower": 0.003004169429636932,
+        "product_lower": 9.953257365507511e-05,
+        "product_lower_eV": 0.002708419283292331
+      },
+      "feasible_cost": 40779.05629835265,
+      "cost_ratio_upper": 1.017817503994457
+    }
+  ],
+  "scope": "Exact-arithmetic bounds evaluated numerically. ATG cost is conditional."
+}
