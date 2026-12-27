@@ -4,6 +4,8 @@
 
 ## Start with the saved data
 
+**Article snapshot.** Use [coulomb-v1](https://github.com/ShokouP/Sk-pyscf-delta-k/tree/coulomb-v1), which includes the 0.2.0 solver and a portable record checker. The original v0.2.0 release stored five input hashes calculated on Windows files with CRLF line endings. Git distributes their JSON with LF, so that version of the checker can report `moment input hash` even when every value agrees. The current checker restores the recorded CRLF convention for those five hashes only, rejects mixed endings and still checks every other byte. The calculation inputs, results and wheel are unchanged.
+
 From the repository root run
 
 ~~~sh

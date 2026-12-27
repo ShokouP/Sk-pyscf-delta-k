@@ -24,8 +24,14 @@ def run(root):
     def row(name, distance):
         return next(q for q in read(name)["rows"] if q["distance_A"] == distance)
 
-    def digest(name):
-        return hashlib.sha256((root/(name+".json")).read_bytes()).hexdigest()
+    def saved_input_digest(name):
+        # These five inputs were hashed with CRLF when the Windows runs wrote
+        # them. Git ships LF. Restore only the recorded newline convention.
+        raw = (root/(name+".json")).read_bytes()
+        lf = raw.replace(b"\r\n", b"\n")
+        original = lf.replace(b"\n", b"\r\n")
+        check(raw in (lf, original) and b"\r" not in lf, "unexpected line endings")
+        return hashlib.sha256(original).hexdigest()
 
     score = read("no-floor")
     scores = [q["released"]["budget_floor"] for q in score["fixed"]]
@@ -95,7 +101,7 @@ def run(root):
     file = read("centered-beta")
     raw = file["materialized"]
     dec = row("centered-beta",80)["budgets"][0]
-    check(file["input_sha256"]==digest("fifth-beta"), "moment input hash")
+    check(file["input_sha256"]==saved_input_digest("fifth-beta"), "moment input hash")
     check(dec["two_cycles_MB"] <= dec["cap_MB"] < dec["required_MB_lower"],"centered storage")
     check(raw["relative_upper_after_rounding"] < .1 and raw["retained_bytes"] == 8*3880**2,
           "saved product")
@@ -108,8 +114,9 @@ def run(root):
     small_basis = read("active22")
     for name in ("sign88","slim88"):
         m, v = read(name), read(name+"-probes")
-        check(m["large_sha256"]==digest("active88") and m["small_sha256"]==digest("active22")
-              and v["report_sha256"]==digest(name), "local inputs")
+        check(m["large_sha256"]==saved_input_digest("active88")
+              and m["small_sha256"]==saved_input_digest("active22")
+              and v["report_sha256"]==saved_input_digest(name), "local inputs")
         err = m["saved_delta_error_Eh"]+active["final_loss_F_Eh"]
         check(math.isclose(err/active["active_centered_F_Eh"],m["final_local_relative_range"][1])
               and m["crosscheck_difference_Eh"] <= active["final_loss_F_Eh"]
