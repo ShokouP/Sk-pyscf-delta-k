@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for the methods and report the software version or commit used in your calculations."
+type: software
+title: "Sk-pyscf-delta-k"
+authors:
+  - name: "ShokouP and contributors"
+version: "0.2.0"
+license: MIT
+repository-code: "https://github.com/ShokouP/Sk-pyscf-delta-k"
+url: "https://shokoup.github.io/Sk-pyscf-delta-k/"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Mixed-Precision Exchange in PySCF and Storage Bounds for Coulomb Tensors"
+  authors:
+    - family-names: "Sun"
+      given-names: "Shengyuan"
+      affiliation: "Independent Research"
+    - family-names: "Wang"
+      given-names: "Yian"
+      affiliation: "Independent Research"
+  publisher:
+    name: "Zenodo"
+  year: 2026
+  date-published: "2026-12-27"
+  version: "1"
+  doi: "10.5281/zenodo.25690033"
+  url: "https://zenodo.org/records/25690033"
+  license: CC-BY-4.0
+  notes: "Shengyuan Sun and Yian Wang contributed equally as co-first authors."

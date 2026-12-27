@@ -10,6 +10,20 @@ A CPU research implementation of mixed-precision exchange updates for molecular 
 
 The default method uses a coarse grid for trial iterations, updates a density-fitted exchange matrix using signed low-rank increments when useful, and tests the result on the requested fine grid with native J/K. It returns to native fine-grid iterations when the trial fails. The optional four-center target checks the full conventional J/K at the fine-grid density. Both paths include nuclear repulsion.
 
+## [Mixed-Precision Exchange in PySCF and Storage Bounds for Coulomb Tensors](https://doi.org/10.5281/zenodo.25690033)
+
+Shengyuan Sun and Yian Wang contributed equally. [Zenodo preprint and Supporting Information](https://zenodo.org/records/25690033) · [Code and data used in the paper](https://github.com/ShokouP/Sk-pyscf-delta-k/tree/coulomb-v1) · [Reproduce the calculations](https://github.com/ShokouP/Sk-pyscf-delta-k/blob/coulomb-v1/experiments/README.md)
+
+| Calculation | Native PySCF | This work | Speedup | Largest absolute energy difference |
+|---|---:|---:|---:|---:|
+| [Caffeine](results/core-4.json), full PBE0/def2-SVP SCF | 41.54 s | 20.72 s | **2.00×** | 2.14 × 10⁻¹¹ hartree |
+| [Trans-azobenzene](experiments/observations/sector-diffuse.json), five singlets | 337.02 s | 144.66 s | **2.33×** | 2.01 × 10⁻⁸ eV |
+| [Estradiol](experiments/observations/estr-packed.json), three singlets | 1031.26 s | 461.08 s | **2.24×** | 8.88 × 10⁻⁸ eV |
+
+**Ground state.** The median speedup across 14 repeated one-thread settings was **1.77×**. On caffeine, grid correction alone took 29.49 s. Incremental exchange provided a further 1.42×. On four threads the grid control was faster than the combined method for both caffeine and toluene.
+
+**Excited states.** The last two rows are single four-thread CAM-B3LYP TDA runs with fixed orbitals. Times include setup and a native residual check and exclude the shared ground state. The exchange arrays fit a 384 MB cap using parity sectors or pair symmetry. Differences measure agreement with the same numerical target. The ATG result below concerns storage.
+
 ## New in 0.2.0
 
 **Decide which tensor layouts can reach a target.** At 80 Å, calculations on two translated copies of β-carotene give a concrete example. We remove all one-body terms, ask for 10% relative Frobenius error on the remaining direct Coulomb block and choose a 200 MB storage budget. Two explicit cycles occupy 198.66 MB. Assuming the cited ATG correlation theorem, even a sum of dense four-core networks needs **at least 202.42 MB** under the stated diagonal constraint. This test can rule out a fit before forming the full integral table. It does not predict a CPU speedup.
@@ -24,7 +38,7 @@ The default method uses a coarse grid for trial iterations, updates a density-fi
 
 **Ground-state speed.** Reuse the represented density, apply the important changes in FP32, accumulate in FP64 and verify the result with native PySCF. [Caffeine](results/core-4.json) took **20.72 s instead of 41.54 s** for a full PBE0 calculation. The default path uses incremental exchange and grid corrections.
 
-**Projection and precision.** At fixed orbitals, [trans-azobenzene](results/photo-azobenzene.json) took 405 s for five singlet states with projection and a native residual check. The corresponding native solver and check took 842 s. The [partial-trace split](THEORY.md) changed the largest numerical discrepancy on [acrolein](results/photo-control-acrolein.json) from roughly 2.9e-7 to 1.3e-8 eV. A scalar shift did even better there. These are sub-microelectronvolt numerical effects. No improved agreement with experiment follows.
+**Earlier single-thread projection test (v0.1.0).** At fixed orbitals, [trans-azobenzene](results/photo-azobenzene.json) took 405 s for five singlet states with projection and a native residual check. The corresponding native solver and check took 842 s. The [partial-trace split](THEORY.md) changed the largest numerical discrepancy on [acrolein](results/photo-control-acrolein.json) from roughly 2.9e-7 to 1.3e-8 eV. A scalar shift did even better there. These are sub-microelectronvolt numerical effects. No improved agreement with experiment follows.
 
 **Ablating the original score.** The optional v0.1 TDA score exceeded 16 in every tested case. On eight fixed tables, removing the score and always protecting both partial traces gave bitwise-identical coefficients and exchange actions on the tested inputs. The default ground-state path never calls that score. See [the controls](FINDINGS.md) for the attribution and [the conditional bound](THEORY.md) for its scope.
 

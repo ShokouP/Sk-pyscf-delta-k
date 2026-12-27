@@ -2,11 +2,25 @@
 
 **PySCF 杂化 DFT、单重态 TDA 与实验性的张量算术几何界** · [三分钟读懂算法](ALGORITHM.zh-CN.md) · [下载 wheel 安装包](https://github.com/ShokouP/Sk-pyscf-delta-k/releases)
 
-反式偶氮苯的五个单重激发态，在两边都计入原生残差检查时，原生求解用时 842 秒，带偏迹保护的投影算法用时 405 秒。与整表单精度相比，最大能级差缩小约 1.9 倍，振子强度最大偏差缩小约 4.7 倍。见[原始记录](results/photo-azobenzene.json)。这里是一轮计时，基态轨道已固定。
-
 [英文入口](README.md) · [实测数据](RESULTS.md) · [复现步骤](BENCHMARKS.md) · [推导与边界](THEORY.md) · [先例与数据许可](REFERENCES.md) · [MIT 许可证](LICENSE)
 
 这个项目给 PySCF 增加了一个实数闭壳层分子杂化 DFT 求解器，还提供固定轨道上的单重态 TDA 垂直激发计算。给出核坐标后，可以得到单点总能量、密度矩阵、轨道梯度、回退状态和分段耗时。需要比较分子取向、氢键或离子对时，可以直接对同一输入再跑一次原生 PySCF。
+
+## [Mixed-Precision Exchange in PySCF and Storage Bounds for Coulomb Tensors](https://doi.org/10.5281/zenodo.25690033)
+
+Shengyuan Sun 与 Yian Wang 共同第一作者。[Zenodo 预印本和补充材料](https://zenodo.org/records/25690033) · [论文对应的代码和数据](https://github.com/ShokouP/Sk-pyscf-delta-k/tree/coulomb-v1) · [复算步骤](https://github.com/ShokouP/Sk-pyscf-delta-k/blob/coulomb-v1/experiments/README.md)
+
+| 计算 | 原生 PySCF | 本文方法 | 加速比 | 最大绝对能量差 |
+|---|---:|---:|---:|---:|
+| [咖啡因](results/core-4.json)，完整 PBE0/def2-SVP 自洽计算 | 41.54 秒 | 20.72 秒 | **2.00 倍** | 2.14 × 10⁻¹¹ Hartree |
+| [反式偶氮苯](experiments/observations/sector-diffuse.json)，五个单重态 | 337.02 秒 | 144.66 秒 | **2.33 倍** | 2.01 × 10⁻⁸ eV |
+| [雌二醇](experiments/observations/estr-packed.json)，三个单重态 | 1031.26 秒 | 461.08 秒 | **2.24 倍** | 8.88 × 10⁻⁸ eV |
+
+**基态。** 14 组单线程重复测试的加速比中位数为 **1.77 倍**。咖啡因只做网格校正需要 29.49 秒，加入增量交换又加速了 1.42 倍。四线程下，咖啡因和甲苯都以单用网格校正更快。
+
+**激发态。** 后两行是固定基态轨道的四线程 CAM-B3LYP 单重态 TDA，每种方法各计时一次，计入预计算与原生残差检查，扣除两者共用的基态计算。利用对称分块或轨道对的交换对称性，保留的交换数组均能放进 384 MB。表中误差衡量与相同数值目标的一致程度。下文的 ATG 结果回答存储问题。
+
+**早期单线程对照（v0.1.0）。** 反式偶氮苯的五个单重激发态，在两边都计入原生残差检查时，原生求解用时 842 秒，带偏迹保护的投影算法用时 405 秒。与整表单精度相比，最大能级差缩小约 1.9 倍，振子强度最大偏差缩小约 4.7 倍。见[原始记录](results/photo-azobenzene.json)。这里是一轮计时，基态轨道已固定。
 
 ## 0.2.0 版的张量算术几何能做什么
 
