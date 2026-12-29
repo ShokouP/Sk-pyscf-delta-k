@@ -1,0 +1,17 @@
+# Moving-grid nuclear Hessians for molecular hybrid DFT
+
+29 December 2026 · Public literature and source inspection only. No calculations were run for this note.
+
+## What the existing implementations cover
+
+1. **CPU PySCF v2.15.1.** The [RKS gradient](https://github.com/pyscf/pyscf/blob/v2.15.1/pyscf/grad/rks.py#L352-L379) includes derivatives of partition weights and grid coordinates. The meta-GGA branch explicitly applies the factor of one half in the kinetic energy density τ. The [conventional RKS Hessian](https://github.com/pyscf/pyscf/blob/v2.15.1/pyscf/hessian/rks.py#L41-L113) and [density-fitted RKS Hessian](https://github.com/pyscf/pyscf/blob/v2.15.1/pyscf/df/hessian/rks.py#L34-L124) raise `NotImplementedError` for `grid_response=True` in both `partial_hess_elec` and `make_h1`. The latter file's `auxbasis_response=2` controls the fitting basis. [PR 3502](https://github.com/pyscf/pyscf/pull/3502) documents the earlier silent omission. This check establishes a release-specific gap. A separate CPU patch remains unverified.
+
+2. **GPU4PySCF v1.7.6.** The [DF-RKS driver](https://github.com/pyscf/gpu4pyscf/blob/v1.7.6/gpu4pyscf/df/hessian/rks.py#L46-L93) combines density-fitted Coulomb and hybrid exchange derivatives with the XC contributions. The [weight routines](https://github.com/pyscf/gpu4pyscf/blob/v1.7.6/gpu4pyscf/hessian/rks.py#L1990-L2126) evaluate first and second partition derivatives. For an XC energy density per volume e and grid weight w, the [meta-GGA partial Hessian](https://github.com/pyscf/gpu4pyscf/blob/v1.7.6/gpu4pyscf/hessian/rks.py#L3522-L3599) sums w_AB e + w_A e_B + w_B e_A + w e_AB over grid points. Here A and B denote nuclear Cartesian derivatives at fixed AO density matrix. The code differentiates density, density gradient and τ under basis and point motion and uses AO spatial derivatives through third order. Orbital relaxation enters separately. The [first XC operator derivative](https://github.com/pyscf/gpu4pyscf/blob/v1.7.6/gpu4pyscf/hessian/rks.py#L1860-L1987) accumulates AO × occupied blocks, transforms to MO × occupied and adds both on-center basis terms using an AO intermediate.
+
+3. **Lehtola (2026).** [Automatic generation of exchange–correlation response kernels](https://doi.org/10.1063/5.0358101), [§V.D.3 and Table VII, pp. 20–21](https://arxiv.org/pdf/2608.26440#page=21), reports a maximum absolute TPSS water Hessian difference of 3 × 10⁻⁹ Hartree/bohr² against five-point differences of analytic gradients. Both derivatives include grid response. The study used pcseg-0 and a 30 × 110 grid. Table VII does not test TPSSh or M06-2X. The associated [Psi4 PR 3458](https://github.com/psi4/psi4/pull/3458) was open at inspection. Its optional response mode requires atomic blocks and disabled grid reorientation.
+
+4. **Johnson and Frisch (1993).** The [original abstract, Chem. Phys. Lett. 216, 133–140](https://doi.org/10.1016/0009-2614%2893%29E1238-C) reports B-LYP analytic frequencies and the importance of weight derivatives on coarse grids. This precedes the τ-dependent models.
+
+The directly testable question is whether the CPU implementation reproduces fully relaxed gradient differences with matched quadrature, partition, orientation and fitting settings. The response formulas and occupied-block contraction have public precedents.
+
+Original text licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Linked works retain their own licenses.

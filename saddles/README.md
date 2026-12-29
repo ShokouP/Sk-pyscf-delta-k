@@ -1,5 +1,6 @@
 # Molecular saddle frequencies on a finite angular grid
 
+* **CPU analytic Hessian with grid response** · [Algorithm and checks](response/) · [Variational correction](response/VARIATIONAL.md) · [Which directions to solve](response/DIRECTIONS.md)
 * **Hybrid meta-GGA gradients** · [Test protocol](meta/PLAN.md) · [Energy and derivative code](meta/fifth.py) · [Three-step pilot](meta/pilot/) · [Correction algorithm](meta/correction.py)
 * **Adaptive isotope shifts** · [Seven Hessian replays](local/EXTREMA.md) · [Code](local/extrema.py) · [Full comparison](local/results/challenge.json)
 * **How much of the Hessian is necessary?** · [Sharp bounds at minima](math/completion.md) · [A comparison of two unstable modes](math/shared_roots.md) · [Inexact products](math/noisy_local.md) · [Comparison protocol](local/EXTENSION-PLAN.md)
