@@ -1,6 +1,6 @@
 # Molecular saddle frequencies on a finite angular grid
 
-[Reproduce](RUN.md) · [Independent stencil check](audit/README.md) · [All orientations](audit/geometry.md) · [Error bounds](math/README.md) · [One-sided limits](math/onesided.md) · [Prior work](literature/README.md) · [CC BY 4.0](LICENSE.md)
+[End-to-end timings](TIMING.md) · [Reproduce](RUN.md) · [Independent stencil check](audit/README.md) · [All orientations](audit/geometry.md) · [Error bounds](math/README.md) · [One-sided limits](math/onesided.md) · [Prior work](literature/README.md) · [Related calculations](literature/nearby.md) · [CC BY 4.0](LICENSE.md)
 
 A molecule with a threefold axis can lose that symmetry on a numerical integration grid. We orient the axis along a **body diagonal of the cube** and a specific equatorial bond along a **face diagonal**. This places the required rotations among the signed coordinate permutations of the grid. In two small closed-shell test cases this reduced the number of displaced gradients needed to recover the entire internal vibrational spectrum.
 
@@ -33,6 +33,8 @@ The underlying technique of packing many symmetry components into one displaceme
 * Each [reference stencil](data/cart/) starts each displaced SCF from MINAO with orbital residual at most 3 × 10⁻⁹ hartree and positive occupied–virtual block gap. Use the signed square root of the mass-weighted eigenvalues and a 0.003 bohr central step. The independent rational checker finds exactly one negative and no zero internal eigenvalues in all six stored stencils, including two at half step. The physical reaction-coordinate overlaps are 1.0000 and about 0.9836. The substitution mode lengthens one C–F bond and shortens the other.
 * On halving the Cartesian reference step, the largest changes were 0.02021 and 0.00782 cm⁻¹. Comparing the original mixed directions to these tighter-step stencils gives errors of 0.01390 and 0.01396 cm⁻¹. This sets a scale for finite-step uncertainty. Conventional axes using their actual subgroup gave errors of 0.02815 and 0.00925 cm⁻¹ at the nominal step.
 * A **one-sided control** reuses the center gradient. At 0.003 bohr the positive side gives errors of 6.59 and 8.48 cm⁻¹. At 0.0003 bohr these fall to 0.665 and 0.840 cm⁻¹, both inside the original 2 cm⁻¹ test. This costs just one or two displaced gradients. Smaller steps amplify noise. The [one-sided analysis](math/onesided.md) explains why energies cannot uniformly cancel every cubic bias at that count.
+
+The [one-axis decision study](audit/continuous.md) asks how many additional measurements can be saved if only the number of negative modes is needed and one already has a reliable bound on all other curvatures. Its [prior-work note](audit/prior.md) separates the existing scalar approximation results from the full-matrix query model. Those assumptions have not been certified for these molecules.
 
 ## What the algebra recovers
 
