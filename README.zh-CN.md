@@ -4,7 +4,7 @@
 
 [英文入口](README.md) · [实测数据](RESULTS.md) · [复现步骤](BENCHMARKS.md) · [推导与边界](THEORY.md) · [先例与数据许可](REFERENCES.md) · [MIT 许可证](LICENSE)
 
-**[氢氘同位素效应](saddles/RATES.md)**　氟离子与氯甲烷在 302 K 的速率比，用 14 次位移梯度得到 0.97120，完整 66 次为 0.97123，实测为 0.90 ± 0.02。模型低估了同位素效应。[复算与原始数据](saddles/RATES.md#reproduce-the-comparison)
+**[氢氘同位素效应](saddles/RATES.md)**　氟离子与氯甲烷在 302 K 的速率比，用 14 次位移梯度得到 0.97120，完整 66 次为 0.97123，实测为 0.90 ± 0.02。模型低估了同位素效应。[复算与原始数据](saddles/RATES.md#reproduce-the-comparison) · [溴甲烷两项事前固定的预测与实验对照](saddles/SCORE.md)
 
 **[过渡态与振动频率](saddles/README.md)** 调整积分网格与分子的相对朝向，平面氨与对称氟取代反应分别用 2 和 4 次位移梯度得到全部内部频率。[复算方法](saddles/RUN.md) · [许可](saddles/LICENSE.md)
 

@@ -6,7 +6,7 @@
 
 [中文使用说明](README.zh-CN.md) · [Numerical results](RESULTS.md) · [Reproduction protocol](BENCHMARKS.md) · [Derivation](THEORY.md) · [Prior work and sources](REFERENCES.md) · [MIT](LICENSE)
 
-**[Kinetic isotope test](saddles/RATES.md)** · F⁻ + CH₃Cl at 302 K gives 0.97120 from 14 displaced gradients, 0.97123 from 66 and 0.90 ± 0.02 in experiment. [Data and independent checks](saddles/RATES.md#reproduce-the-comparison)
+**[Kinetic isotope test](saddles/RATES.md)** · F⁻ + CH₃Cl at 302 K gives 0.97120 from 14 displaced gradients, 0.97123 from 66 and 0.90 ± 0.02 in experiment. [Data and independent checks](saddles/RATES.md#reproduce-the-comparison) · [Two fixed predictions versus methyl bromide experiments](saddles/SCORE.md)
 
 **[Grid orientation and saddle frequencies](saddles/README.md)** · Two displaced gradients for planar ammonia and four for symmetric fluoride substitution. [Raw stencils and independent checks](saddles/RUN.md) · [Reuse](saddles/LICENSE.md)
 
