@@ -2,6 +2,8 @@
 
 29 December 2026 · [Target and the 13 elementary tests](NETWORK.md) · [Integer checks](cutoff.py) · [Molecular scan](results/atg0.json) · [License](../LICENSE.md)
 
+**Scope update.** The cutoff 15 below refers to the original controls. Adding a [joint rank test](SUPPORT.md) shifts the [first possible smaller dimension to 33](PROFILE.md). The 15 by 26 example remains a separation from the first 13 tests alone.
+
 **Result.** For the two-orientation architecture defined below, the square ATG correlation bound cannot improve the specified elementary distance bound when either projected leg dimension is at most **14**. The comparison holds for every real target and every positive integer wire size in this family. A projected 15 by 26 example separates these particular bounds. Whether the extra exclusion is valid for actual networks depends on the cited arithmetic tensor geometry assumptions. The small-dimension comparison between the two numerical formulas requires no such assumption.
 
 This is a threshold for the smaller of two dimensions, allowing the other dimension to vary. It does not say that every pair of dimensions at or above 15 admits a separation. Nor is this a lower bound on runtime or on the number of SCF iterations.

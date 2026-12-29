@@ -2,6 +2,8 @@
 
 29 December 2026 · [Small-system test](atg_orbital.py) · [Network convention](../../NETWORK.md) · [Existing conditional gate](../../deltak/atg.py) · [License](../LICENSE.md)
 
+**Update.** [Tests that account for shared local factors](PROFILE.md) dominate the conditional angle test whenever the smaller projected dimension is at most 32, in this two-orientation equal-wire family.
+
 ## A physical target and an important restriction
 
 Let $H$ be a positive definite real static restricted electronic Hessian in the conventions of [the response derivation](VARIATIONAL.md). Take positive canonical gaps $P_{ai,ai}=\epsilon_a-\epsilon_i$ and put

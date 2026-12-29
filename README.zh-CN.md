@@ -4,7 +4,7 @@
 
 [英文入口](README.md) · [实测数据](RESULTS.md) · [复现步骤](BENCHMARKS.md) · [推导与边界](THEORY.md) · [先例与数据许可](REFERENCES.md) · [MIT 许可证](LICENSE)
 
-**[杂化 meta-GGA 的能量和核梯度](saddles/meta/README.md)**　甲醛、尿嘧啶和硝基苯，分别采用 M06-2X 和 TPSSh。相对各组五种对照中的最快者，完整流程提速 1.39–1.86 倍。144 次冷启动全部通过数值检查。新方法可[读取自己的 XYZ](saddles/meta/README.md#use-the-method-on-one-molecule)。计时与 [ATG 存储判据的适用边界](saddles/response/CUTOFF.md)分开验证。
+**[杂化 meta-GGA 的能量和核梯度](saddles/meta/README.md)**　甲醛、尿嘧啶和硝基苯，分别采用 M06-2X 和 TPSSh。相对各组五种对照中的最快者，完整流程提速 1.39–1.86 倍。144 次冷启动全部通过数值检查。新方法可[读取自己的 XYZ](saddles/meta/README.md#use-the-method-on-one-molecule)。计时与 [ATG 张量网络判据的适用边界](saddles/response/PROFILE.md)分开验证。
 
 **[按误差选择同位素计算方向](saddles/local/EXTREMA.md)**　在公开核振动矩阵上，铑催化从 396 个方向降至 283 个，氧同位素从 120 个降至 99 个。完整矩阵分别为 1,584 和 300 列。计数只反映矩阵作用次数。
 

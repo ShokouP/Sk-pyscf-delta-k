@@ -2,6 +2,8 @@
 
 29 December 2026 · [One-step test](NETWORK.md) · [Dimension cutoff](CUTOFF.md) · [DF normalization](STIFFNESS.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+**Scope update.** [A stronger joint rank test](SUPPORT.md) gives larger unconditional bounds on both of the main examples. [Local fields](FIELDS.md) describes reachability and its cost. [New dimension thresholds](PROFILE.md) specify the comparison on larger examples.
+
 **Result.** The strict comparison with the 13 specified rank tests survives a point-nucleus Hamiltonian, the ordinary $1/r$ interaction, a globally minimizing finite-basis closed-shell Hartree–Fock solution and exact Coulomb-metric density fitting in a finite contracted Gaussian basis. The construction is an existence proof. It uses high-kinetic-energy radial functions in hollow shells surrounding the whole nuclear geometry. It gives no evidence for a useful basis, a bound molecule, a semilocal functional, or faster solution of nuclear response equations.
 
 The physical constructions and the rank comparisons below are unconditional. Interpreting the extra tensor bound as an exclusion of an actual network retains [the ATG assumptions of the one-step test](NETWORK.md#from-a-residual-to-a-tensor-constraint). This note reports a paper derivation and no numerical experiment.
