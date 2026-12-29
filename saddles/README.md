@@ -2,7 +2,7 @@
 
 * **When can ATG add information?** · [A sharp dimension cutoff in one network family](response/CUTOFF.md) · [8,640 formaldehyde comparisons](response/results/atg0.json)
 * **CPU analytic Hessian with grid response** · [Algorithm and checks](response/) · [Variational correction](response/VARIATIONAL.md) · [Which directions to solve](response/DIRECTIONS.md)
-* **Hybrid meta-GGA gradients** · [Test protocol](meta/PLAN.md) · [Energy and derivative code](meta/fifth.py) · [Three-step pilot](meta/pilot/) · [Correction algorithm](meta/correction.py)
+* **Hybrid meta-GGA gradients** · [Six comparisons, 144 solves and XYZ instructions](meta/README.md) · [Test protocol](meta/PLAN.md) · [Energy and derivative code](meta/fifth.py) · [Three-step pilot](meta/pilot/) · [Correction algorithm](meta/correction.py)
 * **Adaptive isotope shifts** · [Seven Hessian replays](local/EXTREMA.md) · [Code](local/extrema.py) · [Full comparison](local/results/challenge.json)
 * **How much of the Hessian is necessary?** · [Sharp bounds at minima](math/completion.md) · [A comparison of two unstable modes](math/shared_roots.md) · [Inexact products](math/noisy_local.md) · [Comparison protocol](local/EXTENSION-PLAN.md)
 * **Rhodium catalysis** · [Four 132-atom structures and measured carbon isotope effects](local/RHODIUM.md) · [Finite conversion](math/conversion.md) · [Paired carbon sites](math/contrast.md)
