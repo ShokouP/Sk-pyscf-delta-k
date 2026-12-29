@@ -4,6 +4,8 @@
 
 [**Response precision tests**](RESULTS.md) · A CG tolerance of 1e-4 per nuclear direction passed the component test with a matched stationary evaluation in all three formaldehyde cases. At 1e-3 all three missed. [Inspect the raw checks](results/) · [Recompute with the standard library](diagnostics.py)
 
+[**Which rank checks are being compared?**](SIDE.md) · [Two cuts without wire assumptions](BICUT.md) · [Relation to product vector theorems](BICUT-PRIOR.md) · [A test on the whole virtual sector](ROWS.md)
+
 [**Stronger rank tests**](PROFILE.md) · [Joint rank proof](SUPPORT.md) · [Localized electric fields](FIELDS.md) · [Fragment response precedents](TRANSFER-PRIOR.md)
 
 **Two theory questions.** [Can a finite Coulomb system realize the separation?](REALIZATION.md) · [Which residual correction is already in the literature?](VARIATIONAL-PRIOR.md)
