@@ -3,7 +3,7 @@
 * **Rhodium catalysis** · [Four 132-atom structures and measured carbon isotope effects](local/RHODIUM.md) · [Finite conversion](math/conversion.md) · [Paired carbon sites](math/contrast.md)
 * **Organic catalysis** · [Two 43-atom transition structures](local/README.md) · [Complementary-block error bound](local/BOUND.md) · [Mass projection](audit/local_projection.md) · [Negative-mode ratio](audit/negative_ratio.md) · [Thermal product bounds](math/local_saddle.md)
 * **Precision and storage** · [39 coefficients and a 78-byte test](STORAGE.md) · [Certified reversal](CERTIFICATE.md) · [39 force-constant coordinates](JOINT.md) · [When FP16 reverses a ratio](PRECISION.md)
-* **Kinetic isotope effects** · [Cold-start ratio timings](PAIR.md) · [14-gradient H/D rate ratio](RATES.md) · [Full bromide stencils and error budgets](GAP.md) · [Experimental scores](SCORE.md) · [Two methyl bromide predictions](BROMIDE.md) · [Bromide test protocol](BROMIDE-PLAN.md) · [Isotope probes](PACKING.md)
+* **Kinetic isotope effects** · [Chloromethane timing](PAIR.md) · [Methyl bromide timings](REUSE.md) · [14-gradient H/D rate ratio](RATES.md) · [Full bromide stencils and error budgets](GAP.md) · [Experimental scores](SCORE.md) · [Two methyl bromide predictions](BROMIDE.md) · [Bromide test protocol](BROMIDE-PLAN.md) · [Isotope probes](PACKING.md)
 * **Vibrational calculations** · [Diffuse anions and F⁻ + CH₃Cl](CHEMISTRY.md) · [End-to-end timings](TIMING.md) · [Reproduce](RUN.md) · [Independent stencil check](audit/README.md) · [All orientations](audit/geometry.md) · [Error bounds](math/README.md) · [One-sided limits](math/onesided.md)
 * **Sources** · [Prior work](literature/README.md) · [Related calculations](literature/nearby.md) · [CC BY 4.0](LICENSE.md)
 
