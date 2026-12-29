@@ -1,5 +1,7 @@
 # Molecular Hessians on a moving integration grid
 
+[**Stacked uracil**](PANEL-PLAN.md) · [Two RHF reference spectra](transfer/) · [Counting the directions that need a correction](ROW-PLUS.md) · [Original comparison](CHOOSE-PLAN.md)
+
 Also in this directory · [A separate far-field Coulomb storage calculation at 75 Å](MOMENT.md)
 
 29 December 2026 · [Numerical targets](PLAN.md) · [Uracil network protocol](TRANSFER-PLAN.md) · [Implementation](engine.py) · [Quadrature](grid2.py) · [Input and output convention](PARTITION.md) · [Related methods](PRIOR.md) · [License](../LICENSE.md)
