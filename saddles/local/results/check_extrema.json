@@ -1,0 +1,18 @@
+{
+  "seed": 29124,
+  "repeats": 240,
+  "cases": 792,
+  "models": 528,
+  "saddle": 264,
+  "identical": 48,
+  "positive_order": 120,
+  "narrow": 789,
+  "root_narrow": 303,
+  "worst_miss": 0.0,
+  "end_error": 0.0,
+  "stable_sine_cases": 155,
+  "example_ratio": [
+    0.4999999999999998,
+    0.7499999999999999
+  ]
+}

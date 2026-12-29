@@ -6,6 +6,8 @@
 
 [中文使用说明](README.zh-CN.md) · [Numerical results](RESULTS.md) · [Reproduction protocol](BENCHMARKS.md) · [Derivation](THEORY.md) · [Prior work and sources](REFERENCES.md) · [MIT](LICENSE)
 
+**[Adaptive isotope shifts](saddles/local/EXTREMA.md)** · A tighter stopping rule reduced the rhodium replay from 396 to 283 of 1,584 directions and the oxygen replay from 120 to 99 of 300. These are product counts on archived Hessians.
+
 **[Rhodium catalysis and carbon-13](saddles/local/RHODIUM.md)** · Four 132-atom structures, 396 of 1,584 directions in replay. [Paired experimental samples](saddles/local/RHODIUM.md#which-of-the-three-samples-drives-the-c1c6-discrepancy) show where changing the pathway weight fails.
 
 **[Oxygen isotope effects in organic catalysis](saddles/local/README.md)** · For two 43-atom transition structures, 49 and 47 of 129 force-matrix directions sufficed to resolve both oxygen positions and the double label in a replay. [Numerical bounds](saddles/local/BOUND.md) · [Comparison to experiment](saddles/local/README.md#the-chemistry)

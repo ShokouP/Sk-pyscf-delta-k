@@ -1,6 +1,7 @@
 # Molecular saddle frequencies on a finite angular grid
 
 * **Hybrid meta-GGA gradients** · [Test protocol](meta/PLAN.md) · [Energy and derivative code](meta/fifth.py) · [Three-step pilot](meta/pilot/) · [Correction algorithm](meta/correction.py)
+* **Adaptive isotope shifts** · [Seven Hessian replays](local/EXTREMA.md) · [Code](local/extrema.py) · [Full comparison](local/results/challenge.json)
 * **How much of the Hessian is necessary?** · [Sharp bounds at minima](math/completion.md) · [A comparison of two unstable modes](math/shared_roots.md) · [Inexact products](math/noisy_local.md) · [Comparison protocol](local/EXTENSION-PLAN.md)
 * **Rhodium catalysis** · [Four 132-atom structures and measured carbon isotope effects](local/RHODIUM.md) · [Finite conversion](math/conversion.md) · [Paired carbon sites](math/contrast.md)
 * **Organic catalysis** · [Two 43-atom transition structures](local/README.md) · [Complementary-block error bound](local/BOUND.md) · [Mass projection](audit/local_projection.md) · [Negative-mode ratio](audit/negative_ratio.md) · [Thermal product bounds](math/local_saddle.md)
