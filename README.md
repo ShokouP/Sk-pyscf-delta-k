@@ -6,6 +6,8 @@
 
 [中文使用说明](README.zh-CN.md) · [Numerical results](RESULTS.md) · [Reproduction protocol](BENCHMARKS.md) · [Derivation](THEORY.md) · [Prior work and sources](REFERENCES.md) · [MIT](LICENSE)
 
+**[Energy and nuclear gradients](gradients/README.md)** · 365 runs and a standard-library checker. The single-thread geometric mean is 1.37× over the fastest measured eligible control on eight geometries. [CC BY 4.0 research records](gradients/LICENSE.md). The released wheel is unchanged.
+
 A CPU research implementation of mixed-precision exchange updates for molecular hybrid DFT. It runs on top of PySCF. Given a closed-shell XYZ structure, the program returns a single-point total energy, the spin-summed AO density on request, and JSON diagnostics.
 
 The default method uses a coarse grid for trial iterations, updates a density-fitted exchange matrix using signed low-rank increments when useful, and tests the result on the requested fine grid with native J/K. It returns to native fine-grid iterations when the trial fails. The optional four-center target checks the full conventional J/K at the fine-grid density. Both paths include nuclear repulsion.

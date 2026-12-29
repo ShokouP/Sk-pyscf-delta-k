@@ -4,6 +4,8 @@
 
 [英文入口](README.md) · [实测数据](RESULTS.md) · [复现步骤](BENCHMARKS.md) · [推导与边界](THEORY.md) · [先例与数据许可](REFERENCES.md) · [MIT 许可证](LICENSE)
 
+**[能量与核梯度研究](gradients/README.md)** 已提供 365 次计时及标准库复核脚本。八个构型对各自最快达标对照的单线程几何平均加速为 1.37 倍。[新增研究记录采用 CC BY 4.0](gradients/LICENSE.md)。已发布的安装包保持不变。
+
 这个项目给 PySCF 增加了一个实数闭壳层分子杂化 DFT 求解器，还提供固定轨道上的单重态 TDA 垂直激发计算。给出核坐标后，可以得到单点总能量、密度矩阵、轨道梯度、回退状态和分段耗时。需要比较分子取向、氢键或离子对时，可以直接对同一输入再跑一次原生 PySCF。
 
 ## [Mixed-Precision Exchange in PySCF and Storage Bounds for Coulomb Tensors](https://doi.org/10.5281/zenodo.25690033)
