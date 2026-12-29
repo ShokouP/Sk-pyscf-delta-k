@@ -68,6 +68,12 @@ H, stats = matrix(mf)
 print(H.shape, electronic["residual"], stats["residual"])
 ~~~
 
+## Bounds under study
+
+* [Electronic stiffness from a coarse matrix](STIFFNESS.md) gives a one-sided remainder using a fine-grid sweep. A counterexample shows why an orbital gap and a coarse spectrum cannot suffice for the stated class.
+* [Signed XC moments](SIGNED.md) give exact directional endpoints in a relaxed information model. The [test program](signed.py) includes a separate full audit. [Selecting directions](directions.py) simulates the inverse update with a prescribed stiffness range.
+* [ATG and a uniform one-step solver](NETWORK.md) compares a conditional tensor exclusion with specified elementary rank tests in [a small-matrix scan](atg_orbital.py). It makes a stronger demand than reproducing a few molecular displacements. No timing or independent advantage is implied by these proposed tests.
+
 ## Restrictions
 
 Use a converged real restricted state with a full, square canonical orbital basis and positive occupied–virtual gap. Keep the same DF model for both J and K. The implementation assumes the default spherical Gaussian AO basis convention, original Becke partition, Treutler radius adjustment and a fixed nonrotating rule per atom. Turn off density-based point removal. Open shells, range separation, effective core potentials, Laplacian functionals, nonlocal correlation, externally modified grids and moving basis rank are outside this test. The code calls private PySCF interfaces and does not validate every unsupported customization.
