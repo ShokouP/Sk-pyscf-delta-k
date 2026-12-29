@@ -2,6 +2,8 @@
 
 29 December 2026 · [Numerical targets](PLAN.md) · [Uracil network protocol](TRANSFER-PLAN.md) · [Implementation](engine.py) · [Quadrature](grid2.py) · [Input and output convention](PARTITION.md) · [Related methods](PRIOR.md) · [License](../LICENSE.md)
 
+[**Response precision tests**](RESULTS.md) · A CG tolerance of 1e-4 per nuclear direction passed the component test with a matched stationary evaluation in all three formaldehyde cases. At 1e-3 all three missed. [Inspect the raw checks](results/) · [Recompute with the standard library](diagnostics.py)
+
 **Two theory questions.** [Can a finite Coulomb system realize the separation?](REALIZATION.md) · [Which residual correction is already in the literature?](VARIATIONAL-PRIOR.md)
 
 This research implementation computes a full Cartesian second derivative on the CPU for a selected family of density-fitted closed-shell hybrid functionals. The integration points follow their parent nuclei. Their partition weights change as the molecule moves. Both changes matter for the force constants used in molecular vibrations and transition state calculations.

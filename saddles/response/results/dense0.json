@@ -1,0 +1,1516 @@
+{
+ "cases": [
+  {
+   "case": {
+    "basis": "def2-svp",
+    "conv_tol_grad": 3e-10,
+    "cpu": "22",
+    "h": null,
+    "key": "formaldehyde",
+    "level": 0,
+    "libxc": "7.1.2",
+    "mass": [
+     12,
+     16,
+     1,
+     1
+    ],
+    "nao": 38,
+    "numpy": "2.5.4",
+    "pyscf": "2.15.1",
+    "python": "3.12.10",
+    "sources": {
+     "../meta/fifth.py": "393c4d4505ec83d3a6d521f6f14e86224ca821ec1250f6a9ae9d9fafb07e4891",
+     "../meta/validate.py": "c3f54219e6f1f1dee412285d88c3fc090a057157636d5914a2e40830aa9214b0",
+     "engine.py": "fa097284551f2e3b3aab705a0d0efc59b19a929e5b0eb3206a4eae57a0ffae4c",
+     "full.py": "c4932616564a976b3cfb1171ef852b8d1e3ad8336a05b665133444d1e3dc9d87",
+     "grid2.py": "f73f906d9af8d5442dbeb5a40f214999a6c5892d007c84768fb5dedaa4c651f7",
+     "partition.c": "e0d3e278a85aed9904e50e0061d4d35b9476b397739047fda3c1d702cfcb478b",
+     "partition.py": "a6bb505913e1a57b32c20e05e20fe92be8ad3d3e2a37e9c5dbcb6b0e2ea23e5b",
+     "probe.py": "ec5428b1c6c104729988b58a938a2da94b9eba5341dfadaed35a2739da963b8f"
+    },
+    "symbols": [
+     "C",
+     "O",
+     "H",
+     "H"
+    ],
+    "threads": 1,
+    "xc": "PBE0",
+    "xyz_bohr": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      2.2827891584745945
+     ],
+     [
+      1.776342557091158,
+      0.0,
+      -1.1111589612442563
+     ],
+     [
+      -1.776342557091158,
+      0.0,
+      -1.1111589612442563
+     ]
+    ]
+   },
+   "details": {
+    "asym": 3.3306690738754696e-16,
+    "jk_s": 0.007302399986656383,
+    "level": 0,
+    "matrix_MB": 0.739328,
+    "pair_dim": 304,
+    "points": 3402,
+    "precision": "float64",
+    "xc_s": 0.12321620000875555
+   },
+   "difference32": 3.7110989631328195e-07,
+   "difference64": 3.0531133177191805e-16,
+   "maximum": 22.588670431335117,
+   "minimum": 0.15927192341952018,
+   "orbitals": {
+    "E": -114.26138438362638,
+    "gap": 0.24208952087410715,
+    "residual": 1.41546513613514e-10
+   },
+   "partial_norm": 0.3563645592486091,
+   "passed": true,
+   "single": {
+    "asym": 5.261972557679684e-08,
+    "jk_s": 0.012276800000108778,
+    "level": 0,
+    "matrix_MB": 0.739328,
+    "pair_dim": 304,
+    "points": 3402,
+    "precision": "float32",
+    "xc_s": 0.13196290002088062
+   },
+   "stats": {
+    "explicit_s": 0.8893555999966338,
+    "grid_s": 0.060519899998325855,
+    "points": 3412,
+    "rhs_s": 0.1221114999789279
+   },
+   "trial": {
+    "cg0.0001": {
+     "action": 4.440892098500626e-16,
+     "check": {
+      "correction_max": 1.536584474742808e-05,
+      "max_residual": 3.495693874308592e-05,
+      "raw_skew": 1.1583424484221116e-05,
+      "residual": 0.00017583504885953336,
+      "response_skew": 3.3306690738754696e-16
+     },
+     "linear": 9.573738115338515e-06,
+     "matched": {
+      "correction_max": 1.536584474743502e-05,
+      "max_residual": 3.495693874307204e-05,
+      "raw_skew": 1.1583424484241933e-05,
+      "residual": 0.00017583504885949073,
+      "response_skew": 8.952304392381955e-17
+     },
+     "predicted": 1.6340735070082413e-08,
+     "quadratic": 1.634073520939694e-08,
+     "solver": {
+      "batch_sizes": [
+       12,
+       12,
+       12,
+       12,
+       9,
+       4
+      ],
+      "calls": 6,
+      "converged": true,
+      "failed": [],
+      "fallback": false,
+      "iterations": [
+       4,
+       4,
+       6,
+       4,
+       5,
+       6,
+       6,
+       5,
+       5,
+       6,
+       5,
+       5
+      ],
+      "products": 61,
+      "residual_norm": [
+       9.651841271604225e-05,
+       5.3347362904782915e-05,
+       3.5883347309194345e-05,
+       2.8425561205551855e-05,
+       8.917638150443981e-06,
+       3.069853122872439e-05,
+       1.7510512499348298e-05,
+       2.1526114794903513e-05,
+       8.395456043622464e-05,
+       1.751045205887603e-05,
+       2.1526107080552406e-05,
+       8.395414281775094e-05
+      ],
+      "status": [
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged"
+      ]
+     },
+     "theorem_difference": 4.2780798115046026e-16,
+     "uncorrected": 9.573738115331576e-06,
+     "verified": 1.634073520939694e-08
+    },
+    "cg0.001": {
+     "action": 6.106226635438361e-16,
+     "check": {
+      "correction_max": 0.00013510373379815865,
+      "max_residual": 0.0003313717586120382,
+      "raw_skew": 0.0001245294101912403,
+      "residual": 0.0023336290971599366,
+      "response_skew": 6.938893903907228e-17
+     },
+     "linear": 0.000135498286561897,
+     "matched": {
+      "correction_max": 0.00013510373379815865,
+      "max_residual": 0.0003313717586120382,
+      "raw_skew": 0.00012452941019128194,
+      "residual": 0.0023336290971599184,
+      "response_skew": 1.1796119636642288e-16
+     },
+     "predicted": 1.8734105285987407e-06,
+     "quadratic": 1.8734105285689306e-06,
+     "solver": {
+      "batch_sizes": [
+       12,
+       12,
+       12,
+       6,
+       2
+      ],
+      "calls": 5,
+      "converged": true,
+      "failed": [],
+      "fallback": false,
+      "iterations": [
+       3,
+       3,
+       5,
+       3,
+       3,
+       5,
+       4,
+       3,
+       4,
+       4,
+       3,
+       4
+      ],
+      "products": 44,
+      "residual_norm": [
+       0.0006468559762493536,
+       0.0007396311638122126,
+       0.00023833235899627624,
+       0.00019659940886322948,
+       0.0008843231857539381,
+       0.00018943043081242575,
+       0.0007397389913259247,
+       0.0009382735851155507,
+       0.0005965841637216114,
+       0.0007397389757964059,
+       0.0009382732192181059,
+       0.0005965846357454937
+      ],
+      "status": [
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged"
+      ]
+     },
+     "theorem_difference": 4.492439611994767e-16,
+     "uncorrected": 0.00013549828656186924,
+     "verified": 1.8734105285689306e-06
+    },
+    "cg0.01": {
+     "action": 3.903127820947816e-16,
+     "check": {
+      "correction_max": 0.0008785560046977448,
+      "max_residual": 0.0027095610453061053,
+      "raw_skew": 0.0013270524625302316,
+      "residual": 0.015391184029135387,
+      "response_skew": 5.551115123125783e-17
+     },
+     "linear": 0.00035556385028806536,
+     "matched": {
+      "correction_max": 0.0008785560046977448,
+      "max_residual": 0.002709561045306119,
+      "raw_skew": 0.0013270524625302038,
+      "residual": 0.015391184029135382,
+      "response_skew": 1.249000902703301e-16
+     },
+     "predicted": 0.00015037989973547063,
+     "quadratic": 0.0001503798997355421,
+     "solver": {
+      "batch_sizes": [
+       12,
+       12,
+       6,
+       2
+      ],
+      "calls": 4,
+      "converged": true,
+      "failed": [],
+      "fallback": false,
+      "iterations": [
+       2,
+       2,
+       4,
+       2,
+       2,
+       4,
+       3,
+       2,
+       3,
+       3,
+       2,
+       3
+      ],
+      "products": 32,
+      "residual_norm": [
+       0.004876069422867112,
+       0.0067489213433966225,
+       0.002273528872556095,
+       0.00356579226175939,
+       0.0074801405923471094,
+       0.0017981496909765596,
+       0.003890044406978243,
+       0.004611263118371854,
+       0.0029751139115020307,
+       0.003890044254513189,
+       0.004611261875808863,
+       0.0029751147779162692
+      ],
+      "status": [
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged"
+      ]
+     },
+     "theorem_difference": 8.422743161566257e-16,
+     "uncorrected": 0.0003555638502880584,
+     "verified": 0.0001503798997355421
+    },
+    "fp32": {
+     "action": 4.440892098500626e-16,
+     "check": {
+      "correction_max": 1.3537273524377724e-08,
+      "max_residual": 4.106685512483832e-08,
+      "raw_skew": 1.3672508819562168e-09,
+      "residual": 7.900893563962136e-08,
+      "response_skew": 2.220446049250313e-16
+     },
+     "linear": 1.3537289067500069e-08,
+     "matched": {
+      "correction_max": 1.3537273524377724e-08,
+      "max_residual": 4.106685518034947e-08,
+      "raw_skew": 1.3672508403228534e-09,
+      "residual": 7.900893571958182e-08,
+      "response_skew": 2.220446049250313e-16
+     },
+     "predicted": 1.5783497504955297e-14,
+     "quadratic": 1.554312234475219e-14,
+     "solver": {
+      "calls": 0,
+      "fallback": false
+     },
+     "theorem_difference": 3.7542400683289954e-16,
+     "uncorrected": 1.3537289400566976e-08,
+     "unverified_fp32": 4.371405826208985e-08,
+     "verified": 1.587618925213974e-14
+    },
+    "full": {
+     "action": 4.163336342344337e-16,
+     "check": {
+      "correction_max": 1.1102230246251565e-16,
+      "max_residual": 5.898059818321144e-17,
+      "raw_skew": 2.220446049250313e-16,
+      "residual": 2.146531824138638e-16,
+      "response_skew": 1.1102230246251565e-16
+     },
+     "linear": 1.1102230246251565e-16,
+     "matched": {
+      "correction_max": 1.1102230246251565e-16,
+      "max_residual": 4.440892098500626e-16,
+      "raw_skew": 2.220446049250313e-16,
+      "residual": 1.2263372140657542e-15,
+      "response_skew": 2.220446049250313e-16
+     },
+     "predicted": 4.8985659533276047e-32,
+     "quadratic": 0.0,
+     "solver": {
+      "calls": 0,
+      "fallback": false
+     },
+     "theorem_difference": 4.8985659533276047e-32,
+     "uncorrected": 4.440892098500626e-16,
+     "verified": 4.440892098500626e-16
+    },
+    "native-1e-10": {
+     "action": 4.996003610813204e-16,
+     "check": {
+      "correction_max": 5.533628416598546e-10,
+      "max_residual": 1.6419944570689182e-09,
+      "raw_skew": 3.940795120782603e-10,
+      "residual": 7.30192981555669e-09,
+      "response_skew": 1.1102230246251565e-16
+     },
+     "linear": 3.563230960290653e-10,
+     "matched": {
+      "correction_max": 5.533628416598546e-10,
+      "max_residual": 1.6419944605383652e-09,
+      "raw_skew": 3.940795190171542e-10,
+      "residual": 7.301929842861263e-09,
+      "response_skew": 1.1102230246251565e-16
+     },
+     "predicted": 2.035456765525678e-17,
+     "quadratic": 3.3306690738754696e-16,
+     "solver": {
+      "calls": 117,
+      "pre_post_max": 5.916128698046919e-10
+     },
+     "theorem_difference": 3.5342147504280375e-16,
+     "uncorrected": 3.563230960290653e-10,
+     "verified": 2.220446049250313e-16
+    },
+    "native-1e-3": {
+     "action": 4.996003610813204e-16,
+     "check": {
+      "correction_max": 9.657719532245312e-05,
+      "max_residual": 0.0005766097364341416,
+      "raw_skew": 9.234409566863389e-05,
+      "residual": 0.002962006932458245,
+      "response_skew": 2.220446049250313e-16
+     },
+     "linear": 7.134153213131378e-05,
+     "matched": {
+      "correction_max": 9.657719532245312e-05,
+      "max_residual": 0.0005766097364342457,
+      "raw_skew": 9.234409566864776e-05,
+      "residual": 0.0029620069324582192,
+      "response_skew": 8.326672684688674e-17
+     },
+     "predicted": 2.9898486100444655e-06,
+     "quadratic": 2.989848610246426e-06,
+     "solver": {
+      "calls": 5,
+      "pre_post_max": 0.00025553248386746275
+     },
+     "theorem_difference": 2.0914662247895326e-16,
+     "uncorrected": 7.134153213136929e-05,
+     "verified": 2.989848610135404e-06
+    }
+   }
+  },
+  {
+   "case": {
+    "basis": "def2-svp",
+    "conv_tol_grad": 3e-10,
+    "cpu": "22",
+    "h": null,
+    "key": "formaldehyde",
+    "level": 0,
+    "libxc": "7.1.2",
+    "mass": [
+     12,
+     16,
+     1,
+     1
+    ],
+    "nao": 38,
+    "numpy": "2.5.4",
+    "pyscf": "2.15.1",
+    "python": "3.12.10",
+    "sources": {
+     "../meta/fifth.py": "393c4d4505ec83d3a6d521f6f14e86224ca821ec1250f6a9ae9d9fafb07e4891",
+     "../meta/validate.py": "c3f54219e6f1f1dee412285d88c3fc090a057157636d5914a2e40830aa9214b0",
+     "engine.py": "fa097284551f2e3b3aab705a0d0efc59b19a929e5b0eb3206a4eae57a0ffae4c",
+     "full.py": "c4932616564a976b3cfb1171ef852b8d1e3ad8336a05b665133444d1e3dc9d87",
+     "grid2.py": "f73f906d9af8d5442dbeb5a40f214999a6c5892d007c84768fb5dedaa4c651f7",
+     "partition.c": "e0d3e278a85aed9904e50e0061d4d35b9476b397739047fda3c1d702cfcb478b",
+     "partition.py": "a6bb505913e1a57b32c20e05e20fe92be8ad3d3e2a37e9c5dbcb6b0e2ea23e5b",
+     "probe.py": "ec5428b1c6c104729988b58a938a2da94b9eba5341dfadaed35a2739da963b8f"
+    },
+    "symbols": [
+     "C",
+     "O",
+     "H",
+     "H"
+    ],
+    "threads": 1,
+    "xc": "M06-2X",
+    "xyz_bohr": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      2.2827891584745945
+     ],
+     [
+      1.776342557091158,
+      0.0,
+      -1.1111589612442563
+     ],
+     [
+      -1.776342557091158,
+      0.0,
+      -1.1111589612442563
+     ]
+    ]
+   },
+   "details": {
+    "asym": 5.342948306008566e-16,
+    "jk_s": 0.006943699991097674,
+    "level": 0,
+    "matrix_MB": 0.739328,
+    "pair_dim": 304,
+    "points": 3402,
+    "precision": "float64",
+    "xc_s": 0.18697760000941344
+   },
+   "difference32": 3.5185887525823745e-07,
+   "difference64": 5.3915205633359164e-15,
+   "maximum": 22.86769774052013,
+   "minimum": 0.16850688821639873,
+   "orbitals": {
+    "E": -114.3628275214099,
+    "gap": 0.33661563249787957,
+    "residual": 2.565493324576429e-10
+   },
+   "partial_norm": 0.379182238739567,
+   "passed": true,
+   "single": {
+    "asym": 7.462221773835154e-08,
+    "jk_s": 0.0071764999884180725,
+    "level": 0,
+    "matrix_MB": 0.739328,
+    "pair_dim": 304,
+    "points": 3402,
+    "precision": "float32",
+    "xc_s": 0.17644040001323447
+   },
+   "stats": {
+    "explicit_s": 0.3860949999943841,
+    "grid_s": 0.07134350002161227,
+    "points": 3412,
+    "rhs_s": 0.11295899999095127
+   },
+   "trial": {
+    "cg0.0001": {
+     "action": 4.765285388508289e-15,
+     "check": {
+      "correction_max": 1.1206530012949911e-05,
+      "max_residual": 2.3387905589110358e-05,
+      "raw_skew": 1.229667149290313e-05,
+      "residual": 0.0001485083476527716,
+      "response_skew": 5.551115123125783e-17
+     },
+     "linear": 5.0861430266595925e-06,
+     "matched": {
+      "correction_max": 1.120653001296032e-05,
+      "max_residual": 2.338790558911643e-05,
+      "raw_skew": 1.2296671492917008e-05,
+      "residual": 0.00014850834765171899,
+      "response_skew": 2.220446049250313e-16
+     },
+     "predicted": 8.860048194267056e-09,
+     "quadratic": 8.860048191644543e-09,
+     "solver": {
+      "batch_sizes": [
+       12,
+       12,
+       12,
+       12,
+       12,
+       6
+      ],
+      "calls": 6,
+      "converged": true,
+      "failed": [],
+      "fallback": false,
+      "iterations": [
+       5,
+       5,
+       6,
+       5,
+       5,
+       6,
+       6,
+       5,
+       6,
+       6,
+       5,
+       6
+      ],
+      "products": 66,
+      "residual_norm": [
+       2.883750982372027e-05,
+       4.2716230558273396e-05,
+       5.301519305606393e-05,
+       1.4555790805359766e-05,
+       2.0733155919615065e-05,
+       4.702468198931767e-05,
+       3.437936920226092e-05,
+       7.043984208621958e-05,
+       2.6894161111251205e-05,
+       3.4379364267922396e-05,
+       7.043986580968699e-05,
+       2.6894134224524972e-05
+      ],
+      "status": [
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged"
+      ]
+     },
+     "theorem_difference": 4.3243583478649513e-16,
+     "uncorrected": 5.086143026654388e-06,
+     "verified": 8.860048184705649e-09
+    },
+    "cg0.001": {
+     "action": 4.799979858027825e-15,
+     "check": {
+      "correction_max": 0.00024718876576832263,
+      "max_residual": 0.00030981262802194653,
+      "raw_skew": 0.0002449182480299336,
+      "residual": 0.001702974332193001,
+      "response_skew": 3.3306690738754696e-16
+     },
+     "linear": 0.00012490227653770905,
+     "matched": {
+      "correction_max": 0.00024718876576814916,
+      "max_residual": 0.00030981262802198123,
+      "raw_skew": 0.0002449182480299336,
+      "residual": 0.0017029743321938305,
+      "response_skew": 2.220446049250313e-16
+     },
+     "predicted": 1.711077869020603e-06,
+     "quadratic": 1.7110778690321293e-06,
+     "solver": {
+      "batch_sizes": [
+       12,
+       12,
+       12,
+       11,
+       4
+      ],
+      "calls": 5,
+      "converged": true,
+      "failed": [],
+      "fallback": false,
+      "iterations": [
+       4,
+       4,
+       5,
+       3,
+       4,
+       5,
+       5,
+       4,
+       4,
+       5,
+       4,
+       4
+      ],
+      "products": 51,
+      "residual_norm": [
+       0.00026600200412872215,
+       0.00029257343469491805,
+       0.0005486208751657334,
+       0.0007273858321428189,
+       0.0001810657924292941,
+       0.00041044152620080786,
+       0.00017238704601866547,
+       0.0003728575077802117,
+       0.0008291379271905632,
+       0.00017238704336990055,
+       0.00037285752780841724,
+       0.0008291379421434607
+      ],
+      "status": [
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged"
+      ]
+     },
+     "theorem_difference": 2.5725502338856373e-16,
+     "uncorrected": 0.0001249022765377958,
+     "verified": 1.7110778700035745e-06
+    },
+    "cg0.01": {
+     "action": 4.7704895589362195e-15,
+     "check": {
+      "correction_max": 0.0016146906778039677,
+      "max_residual": 0.0027690240693428103,
+      "raw_skew": 0.0007525511503170407,
+      "residual": 0.0169580816727333,
+      "response_skew": 3.3306690738754696e-16
+     },
+     "linear": 0.0013037876402618442,
+     "matched": {
+      "correction_max": 0.0016146906778036763,
+      "max_residual": 0.002769024069342741,
+      "raw_skew": 0.0007525511503169852,
+      "residual": 0.0169580816727328,
+      "response_skew": 4.163336342344337e-17
+     },
+     "predicted": 0.0001390000124225568,
+     "quadratic": 0.00013900001242228566,
+     "solver": {
+      "batch_sizes": [
+       12,
+       12,
+       8,
+       2
+      ],
+      "calls": 4,
+      "converged": true,
+      "failed": [],
+      "fallback": false,
+      "iterations": [
+       2,
+       3,
+       4,
+       2,
+       3,
+       4,
+       3,
+       2,
+       3,
+       3,
+       2,
+       3
+      ],
+      "products": 34,
+      "residual_norm": [
+       0.008125295391266017,
+       0.0023752386446879484,
+       0.0032061496875281092,
+       0.005370367306316709,
+       0.002279701796802109,
+       0.002341270773613767,
+       0.004969771086815531,
+       0.006692629505239502,
+       0.003683474745465301,
+       0.004969771280921443,
+       0.006692628694555382,
+       0.0036834749507918345
+      ],
+      "status": [
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged"
+      ]
+     },
+     "theorem_difference": 3.203072030701082e-16,
+     "uncorrected": 0.001303787640261872,
+     "verified": 0.0001390000124235069
+    },
+    "fp32": {
+     "action": 4.749672877224498e-15,
+     "check": {
+      "correction_max": 1.2006119515239888e-08,
+      "max_residual": 2.151074653816698e-08,
+      "raw_skew": 5.760726520809278e-09,
+      "residual": 7.259275081669542e-08,
+      "response_skew": 6.245004513516506e-17
+     },
+     "linear": 1.2006117738883049e-08,
+     "matched": {
+      "correction_max": 1.2006119515239888e-08,
+      "max_residual": 2.1510749799447115e-08,
+      "raw_skew": 5.760726770609459e-09,
+      "residual": 7.259275305984779e-08,
+      "response_skew": 2.220446049250313e-16
+     },
+     "predicted": 7.693241203136107e-15,
+     "quadratic": 7.771561172376096e-15,
+     "solver": {
+      "calls": 0,
+      "fallback": false
+     },
+     "theorem_difference": 3.1012835663315415e-16,
+     "uncorrected": 1.2006117738883049e-08,
+     "unverified_fp32": 6.036421251742752e-08,
+     "verified": 7.993605777301127e-15
+    },
+    "full": {
+     "action": 4.723652025084846e-15,
+     "check": {
+      "correction_max": 2.7755575615628914e-17,
+      "max_residual": 4.163336342344337e-17,
+      "raw_skew": 1.1102230246251565e-16,
+      "residual": 2.244544180439468e-16,
+      "response_skew": 1.1102230246251565e-16
+     },
+     "linear": 2.7755575615628914e-17,
+     "matched": {
+      "correction_max": 2.470613795091056e-15,
+      "max_residual": 4.718447854656915e-15,
+      "raw_skew": 2.636779683484747e-16,
+      "residual": 2.297988902474205e-14,
+      "response_skew": 1.1102230246251565e-16
+     },
+     "predicted": 4.62024129554352e-32,
+     "quadratic": 0.0,
+     "solver": {
+      "calls": 0,
+      "fallback": false
+     },
+     "theorem_difference": 4.62024129554352e-32,
+     "uncorrected": 9.694490329011576e-16,
+     "verified": 3.3612137839761818e-15
+    },
+    "native-1e-10": {
+     "action": 4.7618159415563355e-15,
+     "check": {
+      "correction_max": 2.347922911649647e-09,
+      "max_residual": 2.7232602534121852e-08,
+      "raw_skew": 1.5313963430685362e-09,
+      "residual": 5.599300305079453e-08,
+      "response_skew": 9.020562075079397e-17
+     },
+     "linear": 2.347924354939579e-09,
+     "matched": {
+      "correction_max": 2.347922967160798e-09,
+      "max_residual": 2.7232602499427383e-08,
+      "raw_skew": 1.5313963430685362e-09,
+      "residual": 5.5993003053656237e-08,
+      "response_skew": 4.440892098500626e-16
+     },
+     "predicted": 1.3588377529364888e-15,
+     "quadratic": 1.4432899320127035e-15,
+     "solver": {
+      "calls": 75,
+      "pre_post_max": 4.686826239608255e-09
+     },
+     "theorem_difference": 2.1562118246366899e-16,
+     "uncorrected": 2.3479242994284277e-09,
+     "verified": 3.3401946617390994e-15
+    },
+    "native-1e-3": {
+     "action": 4.796510411075872e-15,
+     "check": {
+      "correction_max": 0.00013346282539578036,
+      "max_residual": 0.0005611894651033275,
+      "raw_skew": 8.197026925138573e-05,
+      "residual": 0.003468029501970523,
+      "response_skew": 7.632783294297951e-17
+     },
+     "linear": 0.00012887672816902507,
+     "matched": {
+      "correction_max": 0.00013346282539622445,
+      "max_residual": 0.000561189465103383,
+      "raw_skew": 8.197026925149675e-05,
+      "residual": 0.0034680295019703235,
+      "response_skew": 2.220446049250313e-16
+     },
+     "predicted": 4.586097226728101e-06,
+     "quadratic": 4.586097226755292e-06,
+     "solver": {
+      "calls": 6,
+      "pre_post_max": 0.0004802999197106167
+     },
+     "theorem_difference": 9.782912903431949e-17,
+     "uncorrected": 0.0001288767281681369,
+     "verified": 4.58609722808756e-06
+    }
+   }
+  },
+  {
+   "case": {
+    "basis": "def2-svp",
+    "conv_tol_grad": 3e-10,
+    "cpu": "22",
+    "h": null,
+    "key": "formaldehyde",
+    "level": 0,
+    "libxc": "7.1.2",
+    "mass": [
+     12,
+     16,
+     1,
+     1
+    ],
+    "nao": 38,
+    "numpy": "2.5.4",
+    "pyscf": "2.15.1",
+    "python": "3.12.10",
+    "sources": {
+     "../meta/fifth.py": "393c4d4505ec83d3a6d521f6f14e86224ca821ec1250f6a9ae9d9fafb07e4891",
+     "../meta/validate.py": "c3f54219e6f1f1dee412285d88c3fc090a057157636d5914a2e40830aa9214b0",
+     "engine.py": "fa097284551f2e3b3aab705a0d0efc59b19a929e5b0eb3206a4eae57a0ffae4c",
+     "full.py": "c4932616564a976b3cfb1171ef852b8d1e3ad8336a05b665133444d1e3dc9d87",
+     "grid2.py": "f73f906d9af8d5442dbeb5a40f214999a6c5892d007c84768fb5dedaa4c651f7",
+     "partition.c": "e0d3e278a85aed9904e50e0061d4d35b9476b397739047fda3c1d702cfcb478b",
+     "partition.py": "a6bb505913e1a57b32c20e05e20fe92be8ad3d3e2a37e9c5dbcb6b0e2ea23e5b",
+     "probe.py": "ec5428b1c6c104729988b58a938a2da94b9eba5341dfadaed35a2739da963b8f"
+    },
+    "symbols": [
+     "C",
+     "O",
+     "H",
+     "H"
+    ],
+    "threads": 1,
+    "xc": "TPSSh",
+    "xyz_bohr": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      2.2827891584745945
+     ],
+     [
+      1.776342557091158,
+      0.0,
+      -1.1111589612442563
+     ],
+     [
+      -1.776342557091158,
+      0.0,
+      -1.1111589612442563
+     ]
+    ]
+   },
+   "details": {
+    "asym": 4.440892098500626e-16,
+    "jk_s": 0.00713089999044314,
+    "level": 0,
+    "matrix_MB": 0.739328,
+    "pair_dim": 304,
+    "points": 3402,
+    "precision": "float64",
+    "xc_s": 0.16133120001177303
+   },
+   "difference32": 3.602385491296989e-07,
+   "difference64": 5.828670879282072e-16,
+   "maximum": 22.54981527657379,
+   "minimum": 0.15934951083967902,
+   "orbitals": {
+    "E": -114.39393548051494,
+    "gap": 0.1891196321686838,
+    "residual": 1.7439923977542415e-10
+   },
+   "partial_norm": 0.387890173189466,
+   "passed": true,
+   "single": {
+    "asym": 6.705465657730336e-08,
+    "jk_s": 0.005475400015711784,
+    "level": 0,
+    "matrix_MB": 0.739328,
+    "pair_dim": 304,
+    "points": 3402,
+    "precision": "float32",
+    "xc_s": 0.15678849999676459
+   },
+   "stats": {
+    "explicit_s": 0.4081450999947265,
+    "grid_s": 0.06944130000192672,
+    "points": 3412,
+    "rhs_s": 0.10560340000665747
+   },
+   "trial": {
+    "cg0.0001": {
+     "action": 3.0184188481996443e-16,
+     "check": {
+      "correction_max": 1.4366471950806592e-05,
+      "max_residual": 2.7414187740614632e-05,
+      "raw_skew": 1.344143886217175e-05,
+      "residual": 0.0002101233894953264,
+      "response_skew": 6.938893903907228e-17
+     },
+     "linear": 7.644740283134499e-06,
+     "matched": {
+      "correction_max": 1.4366471950803122e-05,
+      "max_residual": 2.7414187740611162e-05,
+      "raw_skew": 1.3441438862196037e-05,
+      "residual": 0.0002101233894953173,
+      "response_skew": 6.938893903907228e-17
+     },
+     "predicted": 1.428346995050753e-08,
+     "quadratic": 1.4283469920717273e-08,
+     "solver": {
+      "batch_sizes": [
+       12,
+       12,
+       12,
+       12,
+       6,
+       2
+      ],
+      "calls": 6,
+      "converged": true,
+      "failed": [],
+      "fallback": false,
+      "iterations": [
+       4,
+       4,
+       6,
+       4,
+       4,
+       6,
+       5,
+       4,
+       5,
+       5,
+       4,
+       5
+      ],
+      "products": 56,
+      "residual_norm": [
+       6.701812485440934e-05,
+       5.744337018391183e-05,
+       2.4990417938949463e-05,
+       2.4097158623907676e-05,
+       5.190233280407701e-05,
+       2.0432040349478435e-05,
+       8.73978495738508e-05,
+       6.23411741215034e-05,
+       6.706632430763343e-05,
+       8.73978737951905e-05,
+       6.234120483265793e-05,
+       6.706649546328632e-05
+      ],
+      "status": [
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged"
+      ]
+     },
+     "theorem_difference": 1.6138980931203448e-16,
+     "uncorrected": 7.644740283148377e-06,
+     "verified": 1.428346987908391e-08
+    },
+    "cg0.001": {
+     "action": 4.683753385137379e-16,
+     "check": {
+      "correction_max": 0.00011804330467692081,
+      "max_residual": 0.0002794326575587241,
+      "raw_skew": 0.00012698968006272238,
+      "residual": 0.0017639128839561403,
+      "response_skew": 1.1102230246251565e-16
+     },
+     "linear": 0.00011831792958821169,
+     "matched": {
+      "correction_max": 0.00011804330467692775,
+      "max_residual": 0.000279432657558731,
+      "raw_skew": 0.00012698968006275013,
+      "residual": 0.001763912883956163,
+      "response_skew": 5.551115123125783e-17
+     },
+     "predicted": 1.6708219245986565e-06,
+     "quadratic": 1.6708219245931133e-06,
+     "solver": {
+      "batch_sizes": [
+       12,
+       12,
+       12,
+       6,
+       2
+      ],
+      "calls": 5,
+      "converged": true,
+      "failed": [],
+      "fallback": false,
+      "iterations": [
+       3,
+       3,
+       5,
+       3,
+       3,
+       5,
+       4,
+       3,
+       4,
+       4,
+       3,
+       4
+      ],
+      "products": 44,
+      "residual_norm": [
+       0.0005565593103776458,
+       0.0005495943943615264,
+       0.00016678435582757588,
+       0.0001936990589901399,
+       0.0008236486234189911,
+       0.00013218543078734953,
+       0.000692302080855439,
+       0.00035619358404890433,
+       0.0005128633799790254,
+       0.0006923019922431776,
+       0.0003561937445856477,
+       0.0005128630913398997
+      ],
+      "status": [
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged"
+      ]
+     },
+     "theorem_difference": 4.685512103468565e-16,
+     "uncorrected": 0.00011831792958823945,
+     "verified": 1.6708219245931133e-06
+    },
+    "cg0.01": {
+     "action": 4.440892098500626e-16,
+     "check": {
+      "correction_max": 0.0004823912922635801,
+      "max_residual": 0.0014872901860670529,
+      "raw_skew": 0.0007248300406747232,
+      "residual": 0.010642366345283233,
+      "response_skew": 1.1102230246251565e-16
+     },
+     "linear": 0.0003160033064767559,
+     "matched": {
+      "correction_max": 0.000482391292263587,
+      "max_residual": 0.0014872901860670668,
+      "raw_skew": 0.0007248300406747787,
+      "residual": 0.010642366345283203,
+      "response_skew": 1.1102230246251565e-16
+     },
+     "predicted": 4.893239294375281e-05,
+     "quadratic": 4.893239294384566e-05,
+     "solver": {
+      "batch_sizes": [
+       12,
+       12,
+       6,
+       2
+      ],
+      "calls": 4,
+      "converged": true,
+      "failed": [],
+      "fallback": false,
+      "iterations": [
+       2,
+       2,
+       4,
+       2,
+       2,
+       4,
+       3,
+       2,
+       3,
+       3,
+       2,
+       3
+      ],
+      "products": 32,
+      "residual_norm": [
+       0.003727174851644116,
+       0.003466651033153241,
+       0.0019486346904865092,
+       0.0021505077592145552,
+       0.003959226305805939,
+       0.0015218261469036418,
+       0.004022362766547736,
+       0.002329059437723232,
+       0.0029773588503934022,
+       0.0040223623612000705,
+       0.0023290600122501236,
+       0.0029773582761999
+      ],
+      "status": [
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged",
+       "converged"
+      ]
+     },
+     "theorem_difference": 2.791058264497645e-16,
+     "uncorrected": 0.00031600330647674896,
+     "verified": 4.893239294384566e-05
+    },
+    "fp32": {
+     "action": 3.3306690738754696e-16,
+     "check": {
+      "correction_max": 2.1777914027687473e-08,
+      "max_residual": 1.558175700966391e-08,
+      "raw_skew": 5.247234757810304e-09,
+      "residual": 6.231316025981576e-08,
+      "response_skew": 5.551115123125783e-17
+     },
+     "linear": 2.1777907366349325e-08,
+     "matched": {
+      "correction_max": 2.177791391666517e-08,
+      "max_residual": 1.5581757051297274e-08,
+      "raw_skew": 5.247234757810304e-09,
+      "residual": 6.231316021897283e-08,
+      "response_skew": 2.220446049250313e-16
+     },
+     "predicted": 6.590410516876784e-15,
+     "quadratic": 6.661338147750939e-15,
+     "solver": {
+      "calls": 0,
+      "fallback": false
+     },
+     "theorem_difference": 1.934923771318101e-16,
+     "uncorrected": 2.1777907366349325e-08,
+     "unverified_fp32": 7.943709312563385e-08,
+     "verified": 6.5503158452884236e-15
+    },
+    "full": {
+     "action": 4.440892098500626e-16,
+     "check": {
+      "correction_max": 1.1102230246251565e-16,
+      "max_residual": 2.862293735361732e-17,
+      "raw_skew": 5.551115123125783e-17,
+      "residual": 1.8864873231068948e-16,
+      "response_skew": 4.85722573273506e-17
+     },
+     "linear": 1.1102230246251565e-16,
+     "matched": {
+      "correction_max": 1.1102230246251565e-16,
+      "max_residual": 2.498001805406602e-16,
+      "raw_skew": 1.1102230246251565e-16,
+      "residual": 9.063629694074302e-16,
+      "response_skew": 9.71445146547012e-17
+     },
+     "predicted": 1.8287308071817132e-32,
+     "quadratic": 0.0,
+     "solver": {
+      "calls": 0,
+      "fallback": false
+     },
+     "theorem_difference": 1.8287308071817132e-32,
+     "uncorrected": 2.220446049250313e-16,
+     "verified": 2.220446049250313e-16
+    },
+    "native-1e-10": {
+     "action": 6.661338147750939e-16,
+     "check": {
+      "correction_max": 1.2578223931164478e-09,
+      "max_residual": 7.2732654482488e-09,
+      "raw_skew": 1.256978622750371e-09,
+      "residual": 1.851084292515882e-08,
+      "response_skew": 2.220446049250313e-16
+     },
+     "linear": 6.293330804402197e-10,
+     "matched": {
+      "correction_max": 1.2578223948511713e-09,
+      "max_residual": 7.273265450850885e-09,
+      "raw_skew": 1.2569786244850945e-09,
+      "residual": 1.8510842930187133e-08,
+      "response_skew": 8.326672684688674e-17
+     },
+     "predicted": 2.3726388509617745e-16,
+     "quadratic": 3.3306690738754696e-16,
+     "solver": {
+      "calls": 128,
+      "pre_post_max": 2.217712104235492e-09
+     },
+     "theorem_difference": 3.333016027515355e-16,
+     "uncorrected": 6.293330804402197e-10,
+     "verified": 2.5673907444456745e-16
+    },
+    "native-1e-3": {
+     "action": 4.3368086899420177e-16,
+     "check": {
+      "correction_max": 6.989304558892469e-05,
+      "max_residual": 0.0005143281980714738,
+      "raw_skew": 4.892020318802981e-05,
+      "residual": 0.0022576546436867185,
+      "response_skew": 2.220446049250313e-16
+     },
+     "linear": 6.861445766447906e-05,
+     "matched": {
+      "correction_max": 6.989304558892469e-05,
+      "max_residual": 0.0005143281980714747,
+      "raw_skew": 4.892020318791879e-05,
+      "residual": 0.0022576546436867424,
+      "response_skew": 3.3306690738754696e-16
+     },
+     "predicted": 2.0328259657376474e-06,
+     "quadratic": 2.0328259656698933e-06,
+     "solver": {
+      "calls": 5,
+      "pre_post_max": 0.0004857713431816943
+     },
+     "theorem_difference": 3.6153991990950027e-16,
+     "uncorrected": 6.861445766447906e-05,
+     "verified": 2.0328259656698933e-06
+    }
+   }
+  }
+ ],
+ "synthetic": {
+  "curvature": {
+   "batch_sizes": [
+    2
+   ],
+   "calls": 1,
+   "converged": false,
+   "failed": [
+    1
+   ],
+   "fallback": true,
+   "iterations": [
+    1,
+    1
+   ],
+   "products": 2,
+   "residual_norm": [
+    0.0,
+    1.0
+   ],
+   "status": [
+    "converged",
+    "nonpositive_curvature"
+   ]
+  },
+  "float32": {
+   "error": 5.729246708163771e-07,
+   "info": {
+    "batch_sizes": [
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "calls": 13,
+    "converged": true,
+    "failed": [],
+    "fallback": false,
+    "iterations": [
+     0,
+     13,
+     6,
+     13,
+     13,
+     13,
+     13,
+     13,
+     13
+    ],
+    "products": 97,
+    "residual_norm": [
+     0.0,
+     3.973986223730711e-07,
+     6.247410163748718e-07,
+     5.002479683717013e-07,
+     4.5093246385094287e-07,
+     6.450186927896918e-07,
+     7.023801140983456e-07,
+     7.952064245944557e-07,
+     6.587415384781176e-07
+    ],
+    "status": [
+     "converged",
+     "converged",
+     "converged",
+     "converged",
+     "converged",
+     "converged",
+     "converged",
+     "converged",
+     "converged"
+    ]
+   }
+  },
+  "float64": {
+   "error": 3.1199647899937677e-12,
+   "info": {
+    "batch_sizes": [
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     7,
+     7,
+     7,
+     7,
+     6
+    ],
+    "calls": 20,
+    "converged": true,
+    "failed": [],
+    "fallback": false,
+    "iterations": [
+     0,
+     20,
+     15,
+     19,
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "products": 154,
+    "residual_norm": [
+     0.0,
+     1.5901985392719166e-12,
+     3.20040211123366e-12,
+     7.188555278619413e-12,
+     1.825615383357135e-12,
+     1.3852365554656786e-12,
+     2.415219389422858e-12,
+     2.10840348428017e-12,
+     1.481937666907278e-12
+    ],
+    "status": [
+     "converged",
+     "converged",
+     "converged",
+     "converged",
+     "converged",
+     "converged",
+     "converged",
+     "converged",
+     "converged"
+    ]
+   }
+  },
+  "nan": {
+   "batch_sizes": [
+    2
+   ],
+   "calls": 1,
+   "converged": false,
+   "failed": [
+    0,
+    1
+   ],
+   "fallback": true,
+   "iterations": [
+    1,
+    1
+   ],
+   "products": 2,
+   "residual_norm": [
+    1.0,
+    1.0
+   ],
+   "status": [
+    "nonfinite_action",
+    "nonfinite_action"
+   ]
+  }
+ }
+}
