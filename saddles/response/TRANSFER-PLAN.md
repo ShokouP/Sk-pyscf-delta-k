@@ -2,6 +2,8 @@
 
 29 December 2026 · Protocol before the molecular test · [Two-orientation model](NETWORK.md) · [Dimension cutoff](CUTOFF.md) · [License](../LICENSE.md)
 
+**Follow-up.** [Tests using shared factors](PROFILE.md) change what can be claimed from the original list. [The costed second comparison](CHOOSE-PLAN.md) was specified after seeing two RHF cases. [Prior work on the selected response](TRANSFER-PRIOR.md) places the physical target in context.
+
 Can the conditional tensor test force a larger *uniform residual* than every one of the 13 rank tests in the same frame, using a standard atom-centred basis on a known molecular geometry? Can an explicit, inexpensive product representation pass a tolerance in the intervening range? These are separate questions. All distances refer to the same restricted matrix. An inverse assembled for this comparison is too expensive to serve as a production optimizer.
 
 ## Chemical model
