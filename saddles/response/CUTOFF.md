@@ -95,7 +95,7 @@ $$
 
 with blocks of size 390. This is positive definite. Project the output onto the first 26 virtual coordinates and the input onto the last 26. This kills every $I_v\otimes D_o$ term. The target becomes $I/2$ and the denominator in (2) of the response test is $\sqrt{5\cdot390/4}$. The conditional residual lower bound is $\sqrt{(1-q)/5}$ with zero elementary distance on that projection.
 
-These are constructed positive electronic operators. No molecular realization of either witness is asserted. Stronger rank tests, different projections, several wire menus or other compression models may change the comparison. More importantly, the target is a guarantee over **all** one-electron perturbations. No extra exclusion for a measured vibrational frequency follows from these examples.
+These are constructed positive electronic operators. A [separate existence proof](REALIZATION.md) now gives finite-basis Coulomb realizations. The constructed basis is deliberately artificial. Stronger rank tests, different projections, several wire menus or other compression models may change the comparison. More importantly, the target is a guarantee over **all** one-electron perturbations. No extra exclusion for a measured vibrational frequency follows from these examples.
 
 ## Reproduce
 

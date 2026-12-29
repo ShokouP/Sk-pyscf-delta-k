@@ -2,6 +2,8 @@
 
 29 December 2026 · [Numerical targets](PLAN.md) · [Uracil network protocol](TRANSFER-PLAN.md) · [Implementation](engine.py) · [Quadrature](grid2.py) · [Input and output convention](PARTITION.md) · [Related methods](PRIOR.md) · [License](../LICENSE.md)
 
+**Two theory questions.** [Can a finite Coulomb system realize the separation?](REALIZATION.md) · [Which residual correction is already in the literature?](VARIATIONAL-PRIOR.md)
+
 This research implementation computes a full Cartesian second derivative on the CPU for a selected family of density-fitted closed-shell hybrid functionals. The integration points follow their parent nuclei. Their partition weights change as the molecule moves. Both changes matter for the force constants used in molecular vibrations and transition state calculations.
 
 In [CPU PySCF 2.15.1](https://github.com/pyscf/pyscf/blob/v2.15.1/pyscf/df/hessian/rks.py#L34-L38) the DF-RKS Hessian rejects a request for grid response. The [gradient](https://github.com/pyscf/pyscf/blob/v2.15.1/pyscf/grad/rks.py#L358-L379) has that option and supplies our finite difference comparison. Other implementations already treat these terms, including [GPU4PySCF](https://github.com/pyscf/gpu4pyscf/blob/v1.7.6/gpu4pyscf/hessian/rks.py#L3522-L3599). The task here is to assemble the terms with CPU PySCF, keep the analytic target fixed, and test their numerical cost and accuracy.
