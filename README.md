@@ -6,6 +6,8 @@
 
 [中文使用说明](README.zh-CN.md) · [Numerical results](RESULTS.md) · [Reproduction protocol](BENCHMARKS.md) · [Derivation](THEORY.md) · [Prior work and sources](REFERENCES.md) · [MIT](LICENSE)
 
+**[Grid orientation and saddle frequencies](saddles/README.md)** · Two displaced gradients for planar ammonia and four for symmetric fluoride substitution. [Raw stencils and independent checks](saddles/RUN.md) · [Reuse](saddles/LICENSE.md)
+
 **[Energy and nuclear gradients](gradients/README.md)** · 365 runs and a standard-library checker. The single-thread geometric mean is 1.37× over the fastest measured eligible control on eight geometries. [CC BY 4.0 research records](gradients/LICENSE.md). The released wheel is unchanged.
 
 A CPU research implementation of mixed-precision exchange updates for molecular hybrid DFT. It runs on top of PySCF. Given a closed-shell XYZ structure, the program returns a single-point total energy, the spin-summed AO density on request, and JSON diagnostics.
