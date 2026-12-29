@@ -6,7 +6,7 @@
 
 [中文使用说明](README.zh-CN.md) · [Numerical results](RESULTS.md) · [Reproduction protocol](BENCHMARKS.md) · [Derivation](THEORY.md) · [Prior work and sources](REFERENCES.md) · [MIT](LICENSE)
 
-**[Which Coulomb tables fit in 200 MB?](saddles/response/MOMENT.md)** · At 75 Å a signed moment estimate moves the conditional ATG lower bound for a specified dense network class from 197.51 to 200.10 MB. A separate two-matrix layout uses 120.44 MB with a 7.831% estimated global error bound. [Assumptions and replay](saddles/response/MOMENT.md#where-the-geometry-enters)
+**[Which Coulomb tables fit in 200 MB?](saddles/response/MOMENT.md)** · At 75 Å the [signed moment and covariance bounds](saddles/response/MOMENT-PLUS.md) move the conditional ATG lower estimate for a specified dense network class from 197.51 to 200.81 MB. A separate two-matrix layout uses 120.44 MB with a 7.413% estimated global error bound. [Assumptions and replay](saddles/response/MOMENT.md#where-the-geometry-enters)
 
 **[Hybrid meta-GGA energy and gradient](saddles/meta/README.md)** · M06-2X and TPSSh on formaldehyde, uracil and nitrobenzene. The complete workflow took 13.61 s versus 21.59 s for the fastest of five controls on TPSSh nitrobenzene. All 144 cold solves met the numerical tests. [Run on your XYZ](saddles/meta/README.md#use-the-method-on-one-molecule) · [When ATG adds information to a separate network test](saddles/response/PROFILE.md)
 

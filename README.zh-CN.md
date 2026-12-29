@@ -4,7 +4,7 @@
 
 [英文入口](README.md) · [实测数据](RESULTS.md) · [复现步骤](BENCHMARKS.md) · [推导与边界](THEORY.md) · [先例与数据许可](REFERENCES.md) · [MIT 许可证](LICENSE)
 
-**[哪些库仑积分表能装进 200 MB？](saddles/response/MOMENT.md)**　在相距 75 Å 的两份 β-胡萝卜素上，保留矩交叉项的符号，把指定稠密网络的 ATG 条件性存储下界从 197.51 MB 提高到 200.10 MB。另一种双矩阵存法占 120.44 MB，整体相对误差上界估计为 7.831%。[假设与复算](saddles/response/MOMENT.md#where-the-geometry-enters)
+**[哪些库仑积分表能装进 200 MB？](saddles/response/MOMENT.md)**　在相距 75 Å 的两份 β-胡萝卜素上，利用[有号矩与协方差](saddles/response/MOMENT-PLUS.md)，把指定稠密网络的 ATG 条件性存储下界从 197.51 MB 提高到 200.81 MB。另一种双矩阵存法占 120.44 MB，整体相对误差上界估计为 7.413%。[假设与复算](saddles/response/MOMENT.md#where-the-geometry-enters)
 
 **[杂化 meta-GGA 的能量和核梯度](saddles/meta/README.md)**　甲醛、尿嘧啶和硝基苯，分别采用 M06-2X 和 TPSSh。相对各组五种对照中的最快者，完整流程提速 1.39–1.86 倍。144 次冷启动全部通过数值检查。新方法可[读取自己的 XYZ](saddles/meta/README.md#use-the-method-on-one-molecule)。计时与 [ATG 张量网络判据的适用边界](saddles/response/PROFILE.md)分开验证。
 

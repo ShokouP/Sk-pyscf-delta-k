@@ -9,6 +9,8 @@ For two identical and equally oriented copies of β-carotene with 3,880 real spa
 
 The test concerns all ordered entries after removing the two one-body contributions. The fragments are far apart. A global norm bound of 10% alone says little about the relative error of a weak transition, a DFT energy or a reaction barrier.
 
+**Follow-up.** [Two shared square estimates and a covariance correction](MOMENT-PLUS.md) take the 75 Å lower estimate to 200.811 MB and give a [ceiling for this test at 70 Å](MOMENT-PLUS.md#6-a-ceiling-for-the-old-rule-at-70-å). See also [related work and an odd-moment counterexample](MOMENT-PRIOR.md).
+
 ## A bound using only the stored even moments
 
 Let $X,Y$ be independent points drawn from $\rho=\sum_i\phi_i^2/n$, with $\phi_i$ the same orthonormal real monomer orbitals in both copies. Center at the mean, so $\mu_1=0$. Put $S=|X|^2$, $m_{2j}=\mathbb E S^j$, $\mu_{2j+1}=\mathbb E[XS^j]$ and $M_{12}=\mathbb E|X-Y|^{12}$. The length unit here is bohr. At fixed radii the sixth power of $S+|Y|^2-2|X||Y|\cos\theta$ is convex in $\cos\theta$. Bound it by the chord through $-1,1$ and expand the endpoint powers. Even terms give products of scalar moments. Odd terms carry a minus sign times the dot product of the vector moments. Zero radii follow by continuity. Thus
