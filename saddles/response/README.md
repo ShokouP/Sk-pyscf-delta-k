@@ -1,6 +1,6 @@
 # Molecular Hessians on a moving integration grid
 
-29 December 2026 · [Numerical targets](PLAN.md) · [Implementation](engine.py) · [Quadrature](grid2.py) · [Input and output convention](PARTITION.md) · [Related methods](PRIOR.md) · [License](../LICENSE.md)
+29 December 2026 · [Numerical targets](PLAN.md) · [Uracil network protocol](TRANSFER-PLAN.md) · [Implementation](engine.py) · [Quadrature](grid2.py) · [Input and output convention](PARTITION.md) · [Related methods](PRIOR.md) · [License](../LICENSE.md)
 
 This research implementation computes a full Cartesian second derivative on the CPU for a selected family of density-fitted closed-shell hybrid functionals. The integration points follow their parent nuclei. Their partition weights change as the molecule moves. Both changes matter for the force constants used in molecular vibrations and transition state calculations.
 
