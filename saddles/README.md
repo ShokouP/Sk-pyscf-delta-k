@@ -1,6 +1,6 @@
 # Molecular saddle frequencies on a finite angular grid
 
-[Bromide test protocol](BROMIDE-PLAN.md) · [Isotope probes](PACKING.md) · [Diffuse anions and F⁻ + CH₃Cl](CHEMISTRY.md) · [End-to-end timings](TIMING.md) · [Reproduce](RUN.md) · [Independent stencil check](audit/README.md) · [All orientations](audit/geometry.md) · [Error bounds](math/README.md) · [One-sided limits](math/onesided.md) · [Prior work](literature/README.md) · [Related calculations](literature/nearby.md) · [CC BY 4.0](LICENSE.md)
+[14-gradient H/D rate ratio](RATES.md) · [Bromide test protocol](BROMIDE-PLAN.md) · [Isotope probes](PACKING.md) · [Diffuse anions and F⁻ + CH₃Cl](CHEMISTRY.md) · [End-to-end timings](TIMING.md) · [Reproduce](RUN.md) · [Independent stencil check](audit/README.md) · [All orientations](audit/geometry.md) · [Error bounds](math/README.md) · [One-sided limits](math/onesided.md) · [Prior work](literature/README.md) · [Related calculations](literature/nearby.md) · [CC BY 4.0](LICENSE.md)
 
 A molecule with a threefold axis can lose that symmetry on a numerical integration grid. We orient the axis along a **body diagonal of the cube** and a specific equatorial bond along a **face diagonal**. This places the required rotations among the signed coordinate permutations of the grid. In two small closed-shell test cases this reduced the number of displaced gradients needed to recover the entire internal vibrational spectrum.
 
@@ -21,7 +21,7 @@ For planar ammonia, put N at the origin. For the substitution geometry put C at 
 | (1,1,1) | (2,−1,−1) | C₃ᵥ | 2 | 4 |
 | (1,1,1) | (1,−1,0) | D₃ | **1** | **2** |
 
-The middle row is an algebraic control. The first and last rows have electronic calculations. Body-diagonal alignment alone is insufficient. Rotating about a bond can exchange the two axial atoms. A vertical reflection fixes them. Their actions on the vibrations differ even though the two order-six groups are isomorphic. The [classification and exact rank check](audit/geometry.md) cover all orientations.
+The first and last rows have electronic calculations on both molecules. The [vertical C₃ᵥ control](RATES.md) also has an electronic calculation on F–CH₃–F⁻. Body-diagonal alignment alone is insufficient. Rotating about a bond can exchange the two axial atoms. A vertical reflection fixes them. Their actions on the vibrations differ even though the two order-six groups are isomorphic. The [classification and exact rank check](audit/geometry.md) cover all orientations.
 
 The underlying technique of packing many symmetry components into one displacement is known as **bundled irreducible derivatives**. See [Fu et al. (2019)](https://doi.org/10.1103/PhysRevB.100.014303) and [Bandi and Marianetti (2023), Section II](https://www.chrismarianetti.org/static/publications/prb_107_174302_2023_bandi.pdf#page=3). The present tests combine a grid-compatible choice of axes, a well-conditioned set of internal directions and a same-grid numerical check. No priority claim is made. The count and reconstruction rely on point-group representations and linear algebra. The arithmetic tensor geometry storage result for electron integrals does not enter this calculation.
 
