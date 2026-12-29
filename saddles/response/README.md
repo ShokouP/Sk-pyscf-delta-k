@@ -6,6 +6,8 @@ This research implementation computes a full Cartesian second derivative on the 
 
 In [CPU PySCF 2.15.1](https://github.com/pyscf/pyscf/blob/v2.15.1/pyscf/df/hessian/rks.py#L34-L38) the DF-RKS Hessian rejects a request for grid response. The [gradient](https://github.com/pyscf/pyscf/blob/v2.15.1/pyscf/grad/rks.py#L358-L379) has that option and supplies our finite difference comparison. Other implementations already treat these terms, including [GPU4PySCF](https://github.com/pyscf/gpu4pyscf/blob/v1.7.6/gpu4pyscf/hessian/rks.py#L3522-L3599). The task here is to assemble the terms with CPU PySCF, keep the analytic target fixed, and test their numerical cost and accuracy.
 
+The [response test protocol](SOLVE-PLAN.md) covers [full Cartesian comparisons](full.py) and an [experimental explicit response](dense.py) for small systems. The scripts [check_dense.py](check_dense.py) and [many.py](many.py) are included for reproducibility. Initial tests below concern the native-response path.
+
 ## First checks
 
 Formaldehyde, def2-SVP, PySCF grid level 0, one unit Cartesian vector from seed 3107. The same normalized random vector was used for all three functionals. Both displaced SCFs start from the same central density. Each cell gives a maximum absolute component difference against a two-sided stencil with step 0.0003 bohr. The first two checks keep the AO coefficients fixed. The last column uses fully relaxed native analytic gradients with moving grids and auxiliary-basis response.
