@@ -4,6 +4,8 @@
 
 [英文入口](README.md) · [实测数据](RESULTS.md) · [复现步骤](BENCHMARKS.md) · [推导与边界](THEORY.md) · [先例与数据许可](REFERENCES.md) · [MIT 许可证](LICENSE)
 
+**[铑催化与碳同位素效应](saddles/local/RHODIUM.md)**　四个 132 原子的公开结构，回放共用 396 个方向，完整矩阵合计 1,584 列。逐次还原实验数据后，第一组碳位点差异超出两条路径任意加权可达的范围。计算只考虑公开数值的末位舍入，实验噪声仍需另计。
+
 **[有机催化与氧同位素效应](saddles/local/README.md)**　两个 43 原子过渡态的完整力常数矩阵各有 129 列。用公开矩阵回放，分别查 49 和 47 个方向就能同时解析两种单标位置和双标。这里统计方向数，实际 DFT 耗时另计。[误差推导](saddles/local/BOUND.md) · [与实验比较](saddles/local/README.md#the-chemistry)
 
 **[半精度存储会改变同位素效应的方向吗？](saddles/CERTIFICATE.md)**　同样的 [78 字节系数](saddles/STORAGE.md)，协调舍入在三组 PBE0 测试中均保留了氢氘反应快慢的方向。几何与质量另存。[读取样例](saddles/transfer/archives/)

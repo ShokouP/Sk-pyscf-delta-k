@@ -6,6 +6,8 @@
 
 [中文使用说明](README.zh-CN.md) · [Numerical results](RESULTS.md) · [Reproduction protocol](BENCHMARKS.md) · [Derivation](THEORY.md) · [Prior work and sources](REFERENCES.md) · [MIT](LICENSE)
 
+**[Rhodium catalysis and carbon-13](saddles/local/RHODIUM.md)** · Four 132-atom structures, 396 of 1,584 directions in replay. [Paired experimental samples](saddles/local/RHODIUM.md#which-of-the-three-samples-drives-the-c1c6-discrepancy) show where changing the pathway weight fails.
+
 **[Oxygen isotope effects in organic catalysis](saddles/local/README.md)** · For two 43-atom transition structures, 49 and 47 of 129 force-matrix directions sufficed to resolve both oxygen positions and the double label in a replay. [Numerical bounds](saddles/local/BOUND.md) · [Comparison to experiment](saddles/local/README.md#the-chemistry)
 
 **[Can FP16 reverse an isotope effect?](saddles/CERTIFICATE.md)** · [Read and verify the 78-byte coefficient payloads](saddles/STORAGE.md). With the same storage cost, coordinated rounding preserved the side of one in all three PBE0 tests.
