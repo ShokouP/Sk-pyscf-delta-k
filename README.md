@@ -6,6 +6,8 @@
 
 [中文使用说明](README.zh-CN.md) · [Numerical results](RESULTS.md) · [Reproduction protocol](BENCHMARKS.md) · [Derivation](THEORY.md) · [Prior work and sources](REFERENCES.md) · [MIT](LICENSE)
 
+**[Can FP16 reverse an isotope effect?](saddles/CERTIFICATE.md)** · [Read and verify the 78-byte coefficient payloads](saddles/STORAGE.md). With the same storage cost, coordinated rounding preserved the side of one in all three PBE0 tests.
+
 **[From two geometries to a rate ratio](saddles/PAIR.md)** · 17.20 to 12.04 s (1.43×) versus the fastest measured native-center control on one F⁻ + CH₃Cl case. The same seven displacements and the same acceptance tests are used.
 
 **[Kinetic isotope test](saddles/RATES.md)** · F⁻ + CH₃Cl at 302 K gives 0.97120 from 14 displaced gradients, 0.97123 from 66 and 0.90 ± 0.02 in experiment. [Data and independent checks](saddles/RATES.md#reproduce-the-comparison) · [Two fixed predictions versus methyl bromide experiments](saddles/SCORE.md)
