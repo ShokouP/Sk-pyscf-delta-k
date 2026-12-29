@@ -1,5 +1,6 @@
 # Molecular saddle frequencies on a finite angular grid
 
+* **Separate far-field Coulomb study** · [Revised conditional storage test at 75 Å](response/MOMENT.md) · [Filed inputs and scope](../CENTERED.md)
 * **When can ATG add information?** · [How three lists of controls give 15, 23 and 33](response/PROFILE.md) · [Adding side-bond tests gives 143](response/SIDE.md) · [Original rank controls](response/CUTOFF.md) · [8,640 formaldehyde comparisons](response/results/atg0.json)
 * **CPU analytic Hessian with grid response** · [Algorithm and checks](response/) · [Numerical precision](response/RESULTS.md) · [Variational correction](response/VARIATIONAL.md) · [Which directions to solve](response/DIRECTIONS.md)
 * **Hybrid meta-GGA gradients** · [Six comparisons, 144 solves and XYZ instructions](meta/README.md) · [Test protocol](meta/PLAN.md) · [Energy and derivative code](meta/fifth.py) · [Three-step pilot](meta/pilot/) · [Correction algorithm](meta/correction.py)

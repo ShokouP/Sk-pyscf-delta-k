@@ -1,5 +1,7 @@
 # Molecular Hessians on a moving integration grid
 
+Also in this directory · [A separate far-field Coulomb storage calculation at 75 Å](MOMENT.md)
+
 29 December 2026 · [Numerical targets](PLAN.md) · [Uracil network protocol](TRANSFER-PLAN.md) · [Implementation](engine.py) · [Quadrature](grid2.py) · [Input and output convention](PARTITION.md) · [Related methods](PRIOR.md) · [License](../LICENSE.md)
 
 [**Response precision tests**](RESULTS.md) · A CG tolerance of 1e-4 per nuclear direction passed the component test with a matched stationary evaluation in all three formaldehyde cases. At 1e-3 all three missed. [Inspect the raw checks](results/) · [Recompute with the standard library](diagnostics.py)
