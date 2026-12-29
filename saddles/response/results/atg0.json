@@ -1,0 +1,596 @@
+[
+ {
+  "config": {
+   "basis": "def2-svp",
+   "conv_tol_grad": 3e-10,
+   "cpu": "22",
+   "h": null,
+   "key": "formaldehyde",
+   "level": 0,
+   "libxc": "7.1.2",
+   "mass": [
+    12,
+    16,
+    1,
+    1
+   ],
+   "nao": 38,
+   "numpy": "2.5.4",
+   "pyscf": "2.15.1",
+   "python": "3.12.10",
+   "sources": {
+    "../meta/fifth.py": "393c4d4505ec83d3a6d521f6f14e86224ca821ec1250f6a9ae9d9fafb07e4891",
+    "../meta/validate.py": "c3f54219e6f1f1dee412285d88c3fc090a057157636d5914a2e40830aa9214b0",
+    "engine.py": "fa097284551f2e3b3aab705a0d0efc59b19a929e5b0eb3206a4eae57a0ffae4c",
+    "full.py": "c4932616564a976b3cfb1171ef852b8d1e3ad8336a05b665133444d1e3dc9d87",
+    "grid2.py": "f73f906d9af8d5442dbeb5a40f214999a6c5892d007c84768fb5dedaa4c651f7",
+    "partition.c": "e0d3e278a85aed9904e50e0061d4d35b9476b397739047fda3c1d702cfcb478b",
+    "partition.py": "a6bb505913e1a57b32c20e05e20fe92be8ad3d3e2a37e9c5dbcb6b0e2ea23e5b",
+    "probe.py": "ec5428b1c6c104729988b58a938a2da94b9eba5341dfadaed35a2739da963b8f"
+   },
+   "symbols": [
+    "C",
+    "O",
+    "H",
+    "H"
+   ],
+   "threads": 1,
+   "xc": "PBE0",
+   "xyz_bohr": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     2.2827891584745945
+    ],
+    [
+     1.776342557091158,
+     0.0,
+     -1.1111589612442563
+    ],
+    [
+     -1.776342557091158,
+     0.0,
+     -1.1111589612442563
+    ]
+   ]
+  },
+  "metadata": {
+   "asym": 3.3306690738754696e-16,
+   "jk_s": 0.012004699994577095,
+   "level": 0,
+   "matrix_MB": 0.739328,
+   "pair_dim": 304,
+   "points": 3402,
+   "precision": "float64",
+   "xc_s": 0.1272748000046704
+  },
+  "operator_error": 3.0531133177191805e-16,
+  "results": {
+   "damped": {
+    "best_difference": [
+     6,
+     2,
+     4,
+     52.21103468549653,
+     0.0,
+     0.0
+    ],
+    "cosine": 0.22269396560635915,
+    "delta": 0.0,
+    "denominator": 11.384934432059245,
+    "dimension": 120,
+    "max_conditional": 0.0,
+    "network_options": 960,
+    "occupied": 8,
+    "projected": 0.7386386334741484,
+    "summary": {
+     "0.0": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 671
+     },
+     "0.001": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 553
+     },
+     "0.01": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 400
+     },
+     "0.025": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 253
+     },
+     "0.05": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 120
+     },
+     "0.1": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 0
+     }
+    },
+    "virtual": 15
+   },
+   "eigenvalues": [
+    0.641587864019179,
+    3.082604096511824
+   ],
+   "fixed": {
+    "best_difference": [
+     6,
+     2,
+     8,
+     85.2359196157922,
+     0.0,
+     0.0
+    ],
+    "cosine": 0.3538947175041728,
+    "delta": 0.0,
+    "denominator": 16.10196115010704,
+    "dimension": 240,
+    "max_conditional": 0.014926800863814536,
+    "network_options": 1920,
+    "occupied": 8,
+    "projected": 1.541097216712878,
+    "summary": {
+     "0.0": {
+      "atg": 10,
+      "example": null,
+      "increment": 0,
+      "simple": 1356
+     },
+     "0.001": {
+      "atg": 9,
+      "example": null,
+      "increment": 0,
+      "simple": 1339
+     },
+     "0.01": {
+      "atg": 1,
+      "example": null,
+      "increment": 0,
+      "simple": 877
+     },
+     "0.025": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 791
+     },
+     "0.05": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 494
+     },
+     "0.1": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 0
+     }
+    },
+    "virtual": 30
+   },
+   "inverse_error": 8.881784197001252e-16
+  },
+  "scf": {
+   "E": -114.26138438362638,
+   "gap": 0.24208952087410715,
+   "residual": 1.41546513613514e-10
+  }
+ },
+ {
+  "config": {
+   "basis": "def2-svp",
+   "conv_tol_grad": 3e-10,
+   "cpu": "22",
+   "h": null,
+   "key": "formaldehyde",
+   "level": 0,
+   "libxc": "7.1.2",
+   "mass": [
+    12,
+    16,
+    1,
+    1
+   ],
+   "nao": 38,
+   "numpy": "2.5.4",
+   "pyscf": "2.15.1",
+   "python": "3.12.10",
+   "sources": {
+    "../meta/fifth.py": "393c4d4505ec83d3a6d521f6f14e86224ca821ec1250f6a9ae9d9fafb07e4891",
+    "../meta/validate.py": "c3f54219e6f1f1dee412285d88c3fc090a057157636d5914a2e40830aa9214b0",
+    "engine.py": "fa097284551f2e3b3aab705a0d0efc59b19a929e5b0eb3206a4eae57a0ffae4c",
+    "full.py": "c4932616564a976b3cfb1171ef852b8d1e3ad8336a05b665133444d1e3dc9d87",
+    "grid2.py": "f73f906d9af8d5442dbeb5a40f214999a6c5892d007c84768fb5dedaa4c651f7",
+    "partition.c": "e0d3e278a85aed9904e50e0061d4d35b9476b397739047fda3c1d702cfcb478b",
+    "partition.py": "a6bb505913e1a57b32c20e05e20fe92be8ad3d3e2a37e9c5dbcb6b0e2ea23e5b",
+    "probe.py": "ec5428b1c6c104729988b58a938a2da94b9eba5341dfadaed35a2739da963b8f"
+   },
+   "symbols": [
+    "C",
+    "O",
+    "H",
+    "H"
+   ],
+   "threads": 1,
+   "xc": "M06-2X",
+   "xyz_bohr": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     2.2827891584745945
+    ],
+    [
+     1.776342557091158,
+     0.0,
+     -1.1111589612442563
+    ],
+    [
+     -1.776342557091158,
+     0.0,
+     -1.1111589612442563
+    ]
+   ]
+  },
+  "metadata": {
+   "asym": 5.342948306008566e-16,
+   "jk_s": 0.006680799997411668,
+   "level": 0,
+   "matrix_MB": 0.739328,
+   "pair_dim": 304,
+   "points": 3402,
+   "precision": "float64",
+   "xc_s": 0.14509249999537133
+  },
+  "operator_error": 6.699502064222429e-15,
+  "results": {
+   "damped": {
+    "best_difference": [
+     6,
+     2,
+     4,
+     52.21103468549653,
+     0.0,
+     0.0
+    ],
+    "cosine": 0.35100201474495046,
+    "delta": 0.0,
+    "denominator": 11.932315541674525,
+    "dimension": 120,
+    "max_conditional": 0.008040990864960502,
+    "network_options": 960,
+    "occupied": 8,
+    "projected": 1.0078385370881406,
+    "summary": {
+     "0.0": {
+      "atg": 3,
+      "example": null,
+      "increment": 0,
+      "simple": 671
+     },
+     "0.001": {
+      "atg": 3,
+      "example": null,
+      "increment": 0,
+      "simple": 651
+     },
+     "0.01": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 412
+     },
+     "0.025": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 270
+     },
+     "0.05": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 121
+     },
+     "0.1": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 0
+     }
+    },
+    "virtual": 15
+   },
+   "eigenvalues": [
+    0.4892719606821556,
+    2.6229645602603417
+   ],
+   "fixed": {
+    "best_difference": [
+     6,
+     2,
+     8,
+     85.2359196157922,
+     0.0,
+     0.0
+    ],
+    "cosine": 0.5366423278487074,
+    "delta": 0.0,
+    "denominator": 16.87574809049125,
+    "dimension": 240,
+    "max_conditional": 0.04941816884493945,
+    "network_options": 1920,
+    "occupied": 8,
+    "projected": 2.359107728788965,
+    "summary": {
+     "0.0": {
+      "atg": 58,
+      "example": null,
+      "increment": 0,
+      "simple": 1356
+     },
+     "0.001": {
+      "atg": 55,
+      "example": null,
+      "increment": 0,
+      "simple": 1345
+     },
+     "0.01": {
+      "atg": 38,
+      "example": null,
+      "increment": 0,
+      "simple": 924
+     },
+     "0.025": {
+      "atg": 14,
+      "example": null,
+      "increment": 0,
+      "simple": 847
+     },
+     "0.05": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 557
+     },
+     "0.1": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 13
+     }
+    },
+    "virtual": 30
+   },
+   "inverse_error": 8.881784197001252e-16
+  },
+  "scf": {
+   "E": -114.3628275214099,
+   "gap": 0.33661563249787957,
+   "residual": 2.565493324576429e-10
+  }
+ },
+ {
+  "config": {
+   "basis": "def2-svp",
+   "conv_tol_grad": 3e-10,
+   "cpu": "22",
+   "h": null,
+   "key": "formaldehyde",
+   "level": 0,
+   "libxc": "7.1.2",
+   "mass": [
+    12,
+    16,
+    1,
+    1
+   ],
+   "nao": 38,
+   "numpy": "2.5.4",
+   "pyscf": "2.15.1",
+   "python": "3.12.10",
+   "sources": {
+    "../meta/fifth.py": "393c4d4505ec83d3a6d521f6f14e86224ca821ec1250f6a9ae9d9fafb07e4891",
+    "../meta/validate.py": "c3f54219e6f1f1dee412285d88c3fc090a057157636d5914a2e40830aa9214b0",
+    "engine.py": "fa097284551f2e3b3aab705a0d0efc59b19a929e5b0eb3206a4eae57a0ffae4c",
+    "full.py": "c4932616564a976b3cfb1171ef852b8d1e3ad8336a05b665133444d1e3dc9d87",
+    "grid2.py": "f73f906d9af8d5442dbeb5a40f214999a6c5892d007c84768fb5dedaa4c651f7",
+    "partition.c": "e0d3e278a85aed9904e50e0061d4d35b9476b397739047fda3c1d702cfcb478b",
+    "partition.py": "a6bb505913e1a57b32c20e05e20fe92be8ad3d3e2a37e9c5dbcb6b0e2ea23e5b",
+    "probe.py": "ec5428b1c6c104729988b58a938a2da94b9eba5341dfadaed35a2739da963b8f"
+   },
+   "symbols": [
+    "C",
+    "O",
+    "H",
+    "H"
+   ],
+   "threads": 1,
+   "xc": "TPSSh",
+   "xyz_bohr": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     2.2827891584745945
+    ],
+    [
+     1.776342557091158,
+     0.0,
+     -1.1111589612442563
+    ],
+    [
+     -1.776342557091158,
+     0.0,
+     -1.1111589612442563
+    ]
+   ]
+  },
+  "metadata": {
+   "asym": 4.440892098500626e-16,
+   "jk_s": 0.006522300012875348,
+   "level": 0,
+   "matrix_MB": 0.739328,
+   "pair_dim": 304,
+   "points": 3402,
+   "precision": "float64",
+   "xc_s": 0.17911430000094697
+  },
+  "operator_error": 1.5959455978986625e-16,
+  "results": {
+   "damped": {
+    "best_difference": [
+     6,
+     2,
+     4,
+     52.21103468549653,
+     0.0,
+     0.0
+    ],
+    "cosine": 0.19554378623777988,
+    "delta": 0.0,
+    "denominator": 11.101058367151849,
+    "dimension": 120,
+    "max_conditional": 0.0,
+    "network_options": 960,
+    "occupied": 8,
+    "projected": 0.6488738184206945,
+    "summary": {
+     "0.0": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 671
+     },
+     "0.001": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 547
+     },
+     "0.01": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 400
+     },
+     "0.025": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 253
+     },
+     "0.05": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 1
+     },
+     "0.1": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 0
+     }
+    },
+    "virtual": 15
+   },
+   "eigenvalues": [
+    0.8145607184684852,
+    3.478446829363129
+   ],
+   "fixed": {
+    "best_difference": [
+     6,
+     2,
+     8,
+     85.2359196157922,
+     0.0,
+     0.0
+    ],
+    "cosine": 0.18351194878266708,
+    "delta": 0.0,
+    "denominator": 15.697970873778909,
+    "dimension": 240,
+    "max_conditional": 0.0,
+    "network_options": 1920,
+    "occupied": 8,
+    "projected": 1.2770582527119265,
+    "summary": {
+     "0.0": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 1356
+     },
+     "0.001": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 1320
+     },
+     "0.01": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 838
+     },
+     "0.025": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 765
+     },
+     "0.05": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 481
+     },
+     "0.1": {
+      "atg": 0,
+      "example": null,
+      "increment": 0,
+      "simple": 0
+     }
+    },
+    "virtual": 30
+   },
+   "inverse_error": 1.1102230246251565e-15
+  },
+  "scf": {
+   "E": -114.39393548051494,
+   "gap": 0.1891196321686838,
+   "residual": 1.7439923977542415e-10
+  }
+ }
+]

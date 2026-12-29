@@ -72,7 +72,7 @@ print(H.shape, electronic["residual"], stats["residual"])
 
 * [Electronic stiffness from a coarse matrix](STIFFNESS.md) gives a one-sided remainder using a fine-grid sweep. A counterexample shows why an orbital gap and a coarse spectrum cannot suffice for the stated class.
 * [Signed XC moments](SIGNED.md) give exact directional endpoints in a relaxed information model. The [test program](signed.py) includes a separate full audit. [Selecting directions](directions.py) simulates the inverse update with a prescribed stiffness range.
-* [ATG and a uniform one-step solver](NETWORK.md) compares a conditional tensor exclusion with specified elementary rank tests in [a small-matrix scan](atg_orbital.py). It makes a stronger demand than reproducing a few molecular displacements. No timing or independent advantage is implied by these proposed tests.
+* [ATG and a uniform one-step solver](NETWORK.md) compares a conditional tensor exclusion with specified elementary rank tests in [a small-matrix scan](atg_orbital.py). The [dimension cutoff and molecular counts](CUTOFF.md) explain why this test gave no additional exclusions on formaldehyde. Its uniform target is stronger than reproducing the few perturbations used in a molecular Hessian.
 
 ## Restrictions
 

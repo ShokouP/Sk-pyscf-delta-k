@@ -158,7 +158,7 @@ def assemble(ao, C, phi, owner, sl, w, dw, H, eps, v, f, second):
     return vc, G, W
 
 
-def xc2(mf, C, block=384, second=True):
+def xc2(mf, C, block=384, second=True, capture=None):
     kind, _ = parameters(mf)
     g = mf.grids
     m = mf.mol
@@ -187,6 +187,8 @@ def xc2(mf, C, block=384, second=True):
             phi = ao[:4] @ C
             eps, v, f = kernel(mf, kind, phi, 2 if second else 1)
             w, dw, H0 = partition(owner, atoms, R, vol[a : a + block], inv, adj, eps)
+            if second and capture is not None:
+                capture(mf, ao[:4], phi, w, f)
             vc, grad, W0 = assemble(ao, C, phi, owner, sl, w, dw, H0, eps, v, f, second)
             E += w @ eps
             V += vc

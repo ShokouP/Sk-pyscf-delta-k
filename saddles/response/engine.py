@@ -87,7 +87,7 @@ def variational(e, occ, F1, S1, X, Y):
     return (block + block.T) * 0.5, info, (naive + naive.T) * 0.5
 
 
-def reference_partial(mf, block=384):
+def reference_partial(mf, block=384, capture=None):
     """Explicit integral, overlap and grid terms. The XC potential is applied to Cocc."""
     if not mf.converged:
         raise ValueError("Converge the electronic state first")
@@ -127,7 +127,7 @@ def reference_partial(mf, block=384):
     p = 3 * mol.natm
     H = partial.transpose(0, 2, 1, 3).reshape(p, p)
     t1 = now()
-    grid = xc2(mf, C[:, :no], block=block)
+    grid = xc2(mf, C[:, :no], block=block, capture=capture)
     H += grid["hessian"]
     t2 = now()
     F1, S1 = orbital_inputs(mf, hess, C, e, occ, grid["dvc"], hyb)
@@ -144,7 +144,7 @@ def reference_partial(mf, block=384):
 def matrix(mf, block=384, tol=1e-10, response=native_response, keep=False):
     room()
     start = now()
-    H, F1, S1, stats = reference_partial(mf, block)
+    H, F1, S1, stats = reference_partial(mf, block, getattr(response, "capture", None))
     frame = (mf.mo_coeff, mf.mo_energy, mf.mo_occ)
     t = now()
     X, Y, info = response(mf, *frame, F1, S1, tol)

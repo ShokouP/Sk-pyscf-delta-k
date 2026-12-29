@@ -64,7 +64,7 @@ def grid_for(mf, level):
     return m.build(with_non0tab=True)
 
 
-def dense(mf, C, no, level=None, dtype=np.float32, cap=1600):
+def dense(mf, C, no, level=None, dtype=np.float32, cap=1600, base=None):
     """Induced potential on all (a,i) columns. The gap is added separately."""
     n = C.shape[1]
     k = n * no
@@ -75,7 +75,9 @@ def dense(mf, C, no, level=None, dtype=np.float32, cap=1600):
     if dtype not in (np.float32, np.float64):
         raise ValueError("precision")
     t = perf_counter()
-    A = packed_jk(mf, C, no, hyb, dtype)
+    if base is not None and (base.shape != (k, k) or base.dtype != np.float64):
+        raise ValueError("Invalid cached J/K matrix")
+    A = packed_jk(mf, C, no, hyb, dtype) if base is None else base.copy()
     t1 = perf_counter()
     grid = grid_for(mf, level)
     count = 0
