@@ -4,6 +4,8 @@
 
 [英文入口](README.md) · [实测数据](RESULTS.md) · [复现步骤](BENCHMARKS.md) · [推导与边界](THEORY.md) · [先例与数据许可](REFERENCES.md) · [MIT 许可证](LICENSE)
 
+**[有机催化与氧同位素效应](saddles/local/README.md)**　两个 43 原子过渡态的完整力常数矩阵各有 129 列。用公开矩阵回放，分别查 49 和 47 个方向就能同时解析两种单标位置和双标。这里统计方向数，实际 DFT 耗时另计。[误差推导](saddles/local/BOUND.md) · [与实验比较](saddles/local/README.md#the-chemistry)
+
 **[半精度存储会改变同位素效应的方向吗？](saddles/CERTIFICATE.md)**　同样的 [78 字节系数](saddles/STORAGE.md)，协调舍入在三组 PBE0 测试中均保留了氢氘反应快慢的方向。几何与质量另存。[读取样例](saddles/transfer/archives/)
 
 **[从两个给定结构算到速率比](saddles/PAIR.md)**　氟离子与氯甲烷的单线程计时，最快的原生中心对照为 17.20 秒，改进后 12.04 秒，约快 1.43 倍。两者都用 7 次位移梯度，不含过渡态搜索。
