@@ -45,7 +45,7 @@ This prototype assumes nonrelativistic real closed-shell DF-JK, a global hybrid 
 python -B gradients/optimize_xyz.py --xyz examples/water.xyz --out runs/water-check --compare all
 ~~~
 
-Choose a new output directory. This uses a small-molecule Cartesian BFGS driver. The default carry option transfers a grid correction across geometries. Use --method fixed1 for a control that computes the correction afresh. Use --compare all for a tight native check at each electronic evaluation, end for just the last point, or none for a candidate without that check. Read trajectory.json and accuracy.json. The stopping condition on the largest gradient component is 3 × 10⁻⁵ hartree/bohr. A gradient threshold alone cannot classify a stationary point.
+Choose a new output directory. This uses a small-molecule Cartesian BFGS driver. The default carry option transfers a grid correction across geometries. Use --method pre for the intermediate-grid control, or --method zero to omit the shift. See [complete optimizer comparisons](PATHS.md). Use --compare all for a tight native check at each electronic evaluation, end for just the last point, or none for a candidate without that check. Read trajectory.json and accuracy.json. The stopping condition on the largest gradient component is 3 × 10⁻⁵ hartree/bohr. A gradient threshold alone cannot classify a stationary point.
 
 ## Repeat the interleaved benchmarks
 

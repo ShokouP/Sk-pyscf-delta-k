@@ -1,6 +1,6 @@
 # Hybrid DFT energy and nuclear gradients
 
-[Install, run an XYZ or optimize](RUN.md) · [Check the measurements](check.py) · [Numerical records](observations/) · [Project](../README.md) · [Reuse](LICENSE.md)
+[Install, run an XYZ or optimize](RUN.md) · [Check the measurements](check.py) · [Numerical records](observations/) · [90 geometry optimizations](PATHS.md) · [Project](../README.md) · [Reuse](LICENSE.md)
 
 Computing the energy is only part of an optimization step. One also needs its derivative with respect to every nuclear position. Here the inexpensive grid supplies approximate changes to the occupied orbitals. A correction uses the residual on the requested grid. The last evaluation can build the potential and the nuclear gradient together. The gradient includes motion of quadrature points, Becke partition weights and the density fitting auxiliary basis. The exchange cache stores expanded factors in single precision. Final tests use double precision.
 
